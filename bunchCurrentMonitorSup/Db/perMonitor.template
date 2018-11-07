@@ -27,6 +27,43 @@ record(fanout, "$(P)$(R)reconnA_") {
 }
 
 #
+# Waveforms
+#
+record(longin, "$(P)$(R)waveformPoll_") {
+    field(DESC, "Poll for new waveform data")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT) 0xF200 0)")
+    field(SCAN, ".5 second")
+}
+record(waveform, "$(P)$(R)ADC_WF") {
+    field(DESC, "Raw ADC waveform")
+    field(DTYP, "asynInt16ArrayIn")
+    field(TSE,  "-2")
+    field(INP,  "@asyn($(PORT), 0xF200, 1)")
+    field(NELM, "$(BCM_SAMPLES_PER_TURN)")
+    field(FTVL, "SHORT")
+    field(SCAN, "I/O Intr")
+}
+record(waveform, "$(P)$(R)SREOCC_WF") {
+    field(DESC, "Raw trigger (SROC) waveform")
+    field(DTYP, "asynInt16ArrayIn")
+    field(TSE,  "-2")
+    field(INP,  "@asyn($(PORT), 0xF201, 1)")
+    field(NELM, "$(BCM_SAMPLES_PER_TURN)")
+    field(FTVL, "SHORT")
+    field(SCAN, "I/O Intr")
+}
+record(waveform, "$(P)$(R)bunchNumbers") {
+    field(DESC, "X-axis waveform")
+    field(DTYP, "asynInt16ArrayIn")
+    field(INP,  "@asyn($(PORT), 0xF000, 1)")
+    field(NELM, "$(BCM_BUNCHES_PER_TURN)")
+    field(FTVL, "SHORT")
+    field(SCAN, "Passive")
+    field(PINI, "YES")
+}
+
+#
 # I/O statistics
 #
 record(longin, "$(P)$(R)Cmd0RetryCount") {
