@@ -1,0 +1,49 @@
+TOP=../..
+
+include $(TOP)/configure/CONFIG
+#----------------------------------------
+#  ADD MACRO DEFINITIONS AFTER THIS LINE
+#=============================
+
+#=============================
+# Build the IOC application
+
+PROD_IOC = bunchCurrentMonitor
+# bunchCurrentMonitor.dbd will be created and installed
+DBD += bunchCurrentMonitor.dbd
+
+# bunchCurrentMonitor.dbd will be made up from these files:
+bunchCurrentMonitor_DBD += base.dbd
+
+# Include dbd files from all support applications:
+bunchCurrentMonitor_DBD += bunchCurrentMonitorSup.dbd
+bunchCurrentMonitor_DBD += drvAsynIPPort.dbd
+bunchCurrentMonitor_DBD += asyn.dbd
+bunchCurrentMonitor_DBD += asSupport.dbd
+bunchCurrentMonitor_DBD += iocExit.dbd
+
+# Add all the support libraries needed by this IOC
+bunchCurrentMonitor_LIBS += bunchCurrentMonitorSup
+bunchCurrentMonitor_LIBS += asyn
+bunchCurrentMonitor_LIBS += autosave
+bunchCurrentMonitor_LIBS += iocExit
+
+# bunchCurrentMonitor_registerRecordDeviceDriver.cpp derives from bunchCurrentMonitor.dbd
+bunchCurrentMonitor_SRCS += bunchCurrentMonitor_registerRecordDeviceDriver.cpp
+
+# Build the main IOC entry point on workstation OSs.
+bunchCurrentMonitor_SRCS_DEFAULT += bunchCurrentMonitorMain.cpp
+bunchCurrentMonitor_SRCS_vxWorks += -nil-
+
+# Add support from base/src/vxWorks if needed
+#bunchCurrentMonitor_OBJS_vxWorks += $(EPICS_BASE_BIN)/vxComLibrary
+
+# Finally link to the EPICS Base libraries
+bunchCurrentMonitor_LIBS += $(EPICS_BASE_IOC_LIBS)
+
+#===========================
+
+include $(TOP)/configure/RULES
+#----------------------------------------
+#  ADD RULES AFTER THIS LINE
+
