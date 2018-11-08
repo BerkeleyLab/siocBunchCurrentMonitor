@@ -581,7 +581,7 @@ processMonitorPacket(drvPvt *pdpvt, asynStatus status, int replyArgCount)
         alo = int32Interrupt->addr & BCM_PROTOCOL_CMD_MASK_LO;
         idx = int32Interrupt->addr & BCM_PROTOCOL_CMD_MASK_IDX;
         if (ahi == BCM_PROTOCOL_CMD_HI_SYSMON) {
-            uint32_t v = 0;
+            int32_t v = 0;
             int32Interrupt->pasynUser->auxStatus = status;
             int32Interrupt->pasynUser->timestamp = when;
             if (status == asynSuccess) {
@@ -591,11 +591,19 @@ processMonitorPacket(drvPvt *pdpvt, asynStatus status, int replyArgCount)
                 else if (alo == BCM_PROTOCOL_CMD_SYSMON_LO_INT32) {
                     v = pdpvt->replyPacket.args[idx];
                     }
+                else if (alo == BCM_PROTOCOL_CMD_SYSMON_LO_UINT16_LO) {
+                    v = pdpvt->replyPacket.args[idx] & 0xFFFF;
+                }
+                else if (alo == BCM_PROTOCOL_CMD_SYSMON_LO_UINT16_HI) {
+                    v = (pdpvt->replyPacket.args[idx] >> 16) & 0xFFFF;
+                }
                 else if (alo == BCM_PROTOCOL_CMD_SYSMON_LO_INT16_LO) {
                     v = pdpvt->replyPacket.args[idx] & 0xFFFF;
+                    if (v & 0x8000) v -= 0x10000;
                 }
                 else if (alo == BCM_PROTOCOL_CMD_SYSMON_LO_INT16_HI) {
                     v = (pdpvt->replyPacket.args[idx] >> 16) & 0xFFFF;
+                    if (v & 0x8000) v -= 0x10000;
                 }
                 else {
                     int32Interrupt->pasynUser->auxStatus = asynError;
