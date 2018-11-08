@@ -535,67 +535,78 @@ readWaveforms(drvPvt *pdpvt, asynUser *pasynUser, int nRead)
     return asynSuccess;
 }
 
+static void
+setTimeStamp(epicsTimeStamp *ts, drvPvt *pdpvt, asynStatus status)
+{
+    if (status == asynSuccess) {
+        ts->secPastEpoch = pdpvt->replyPacket.args[0] -
+                                                   POSIX_SECONDS_AT_EPICS_EPOCH;
+        ts->nsec = pdpvt->replyPacket.args[1] * NOMINAL_SECONDS_PER_EVR_TICK;
+    }
+    else {
+        epicsTimeGetCurrent(ts);
+    }
+}
+
 static asynStatus
 processWaveforms(drvPvt *pdpvt, asynStatus status)
 {
-    if (status == asynSuccess) {
-        pdpvt->whenAcquired.secPastEpoch = pdpvt->replyPacket.args[0] -
-                                                   POSIX_SECONDS_AT_EPICS_EPOCH;
-        pdpvt->whenAcquired.nsec = pdpvt->replyPacket.args[1] *
-                                                   NOMINAL_SECONDS_PER_EVR_TICK;
-    }
-    else {
-        epicsTimeGetCurrent(&pdpvt->whenAcquired);
-    }
+    setTimeStamp(&pdpvt->whenAcquired, pdpvt, status);
     /* Find Trigger, Find Peaks, Find currents */
     pushWaveforms(pdpvt, status);
     return status;
 }
 
-#if 0
 /*
  * asynInt32 methods
  */
 static void
-processMonitorPacket(drvPvt *pdpvt, asynStatus status, int dataCount)
+processMonitorPacket(drvPvt *pdpvt, asynStatus status, int replyArgCount)
 {
     ELLLIST *pclientList;
     interruptNode *pnode;
-    epicsTimeStamp now;
+    epicsTimeStamp when;
 
-    /*
-     * Push data into records
-     */
-    epicsTimeGetCurrent(&now);
+    if ((status == asynSuccess) && (replyArgCount < 2)) {
+        status = asynError;
+    }
+    setTimeStamp(&when, pdpvt, status);
     pasynManager->interruptStart(pdpvt->asynInterfaces.int32InterruptPvt, &pclientList);
     pnode = (interruptNode *)ellFirst(pclientList);
     while (pnode) {
         asynInt32Interrupt *int32Interrupt = pnode->drvPvt;
-        int ahi, alo;
+        int ahi, alo, idx;
         pnode = (interruptNode *)ellNext(&pnode->node);
-        ahi = int32Interrupt->addr & A_HI_MASK;
-        alo = int32Interrupt->addr & A_LO_MASK;
-        if (ahi == A_HI_MONITOR) {
-            int v;
-            if (alo == 0) {
-                v = (pdpvt->monitorPacket.value[1] << 16) |
-                     pdpvt->monitorPacket.value[0];
-            }
-            else if (alo < dataCount) {
-                v = pdpvt->monitorPacket.value[alo];
-            }
-            else {
-                continue;
-            }
+        ahi = int32Interrupt->addr & BCM_PROTOCOL_CMD_MASK_HI;
+        alo = int32Interrupt->addr & BCM_PROTOCOL_CMD_MASK_LO;
+        idx = int32Interrupt->addr & BCM_PROTOCOL_CMD_MASK_IDX;
+        if (ahi == BCM_PROTOCOL_CMD_HI_SYSMON) {
+            uint32_t v = 0;
             int32Interrupt->pasynUser->auxStatus = status;
-            int32Interrupt->pasynUser->timestamp = now;
+            int32Interrupt->pasynUser->timestamp = when;
+            if (status == asynSuccess) {
+                if ((idx < 2) || (idx >= replyArgCount)) {
+                    int32Interrupt->pasynUser->auxStatus = asynError;
+                }
+                else if (alo == BCM_PROTOCOL_CMD_SYSMON_LO_INT32) {
+                    v = pdpvt->replyPacket.args[idx];
+                    }
+                else if (alo == BCM_PROTOCOL_CMD_SYSMON_LO_INT16_LO) {
+                    v = pdpvt->replyPacket.args[idx] & 0xFFFF;
+                }
+                else if (alo == BCM_PROTOCOL_CMD_SYSMON_LO_INT16_HI) {
+                    v = (pdpvt->replyPacket.args[idx] >> 16) & 0xFFFF;
+                }
+                else {
+                    int32Interrupt->pasynUser->auxStatus = asynError;
+                }
+            }
             int32Interrupt->callback(int32Interrupt->userPvt,
                                      int32Interrupt->pasynUser, v);
         }
     }
     pasynManager->interruptEnd(pdpvt->asynInterfaces.int32InterruptPvt);
 }
-#endif
 
 static asynStatus
 int32Write(void *pvt, asynUser *pasynUser, epicsInt32 value)
@@ -651,78 +662,25 @@ int32Read(void *pvt, asynUser *pasynUser, epicsInt32 *value)
     alo = address & BCM_PROTOCOL_CMD_MASK_LO;
     idx = address & BCM_PROTOCOL_CMD_MASK_IDX;
     switch (ahi) {
+    case BCM_PROTOCOL_CMD_HI_SYSMON:
+        pdpvt->commandPacket.command = address;
+        status = cmdWriteRead (pdpvt, pasynUser, 0, &nRead);
+        processMonitorPacket(pdpvt, status, nRead);
+        *value = 0;
+        break;
+
     case BCM_PROTOCOL_CMD_HI_LONGIN:
         pdpvt->commandPacket.command = address;
         status = cmdWriteRead (pdpvt, pasynUser, 0, &nRead);
-        if (status != asynSuccess) return status;
-        if (nRead != 1) {
+        if ((status == asynSuccess) && (nRead != 1)) {
             epicsSnprintf(pasynUser->errorMessage, pasynUser->errorMessageSize,
                                                                "Bad read size");
-            return asynError;
+            status = asynError;
+            break;
         }
         *value = pdpvt->replyPacket.args[0];
         break;
 
-#if 0
-    case A_HI_MONITOR:
-        pdpvt->commandPacket.magic = BCM_PROTOCOL_MAGIC_REQUEST_MONITOR;
-        status = cmdWriteRead (pdpvt, pasynUser, (char *)&pdpvt->monitorPacket,
-                                                 sizeof pdpvt->monitorPacket,
-                                                 BCM_DATA_COUNT_TO_SIZE(2),
-                                                 &pkSize);
-        processMonitorPacket(pdpvt, status, BCM_SIZE_TO_DATA_COUNT(pkSize));
-        break;
-
-    case A_HI_RECORDER:
-        pdpvt->commandPacket.magic = BCM_PROTOCOL_MAGIC_POLL_RECORDER;
-        status = cmdWriteRead (pdpvt, pasynUser,
-                                            (char *)&pdpvt->recorderPacket,
-                                            sizeof pdpvt->recorderPacket,
-                                            sizeof pdpvt->recorderPacket,
-                                            &pkSize);
-        if (status == asynSuccess) {
-            asynPrint(pasynUser, ASYN_TRACEIO_DRIVER,
-                                        "Polled waveform %d have %d\n",
-                                           pdpvt->recorderPacket.waveformNumber,
-                                           pdpvt->waveformNumber);
-            if (pdpvt->recorderPacket.waveformNumber == pdpvt->waveformNumber)
-                break;
-            pdpvt->waveformNumber = pdpvt->recorderPacket.waveformNumber;
-            pdpvt->whenAcquired.secPastEpoch =
-                                    (pdpvt->recorderPacket.secondsHi << 16) |
-                                     pdpvt->recorderPacket.secondsLo;
-            if (pdpvt->whenAcquired.secPastEpoch == 0) {
-                epicsTimeGetCurrent(&pdpvt->whenAcquired);
-            }
-            else {
-                pdpvt->whenAcquired.nsec =
-                                     ((pdpvt->recorderPacket.ticksHi << 16) |
-                                       pdpvt->recorderPacket.ticksLo) *
-                                                   NOMINAL_SECONDS_PER_EVR_TICK;
-            }
-            status = readWaveforms(pdpvt, pasynUser);
-        }
-        if (status == asynSuccess) {
-            pdpvt->commandPacket.magic = BCM_PROTOCOL_MAGIC_POLL_RECORDER;
-            status = cmdWriteRead (pdpvt, pasynUser,
-                                            (char *)&pdpvt->recorderPacket,
-                                            sizeof pdpvt->recorderPacket,
-                                            sizeof pdpvt->recorderPacket,
-                                            &pkSize);
-        }
-        /* See if waveforms were overwritten while being read */
-        if (status == asynSuccess) {
-            asynPrint(pasynUser, ASYN_TRACEIO_DRIVER, "waveform %d still %d?\n",
-                                           pdpvt->recorderPacket.waveformNumber,
-                                           pdpvt->waveformNumber);
-            if (pdpvt->recorderPacket.waveformNumber != pdpvt->waveformNumber)
-                status = asynError;
-        }
-        if (status == asynSuccess)
-           determineBunchCharges(pdpvt, pasynUser);
-        pushWaveforms(pdpvt, status);
-        break;
-#endif
     case A_HI_IOC:
         if (alo == A_IOC_LO_STATISTICS) {
             if (idx <= COMMAND_RETRY_LIMIT)
@@ -758,7 +716,7 @@ int32Read(void *pvt, asynUser *pasynUser, epicsInt32 *value)
                                                         "Invalid read address");
         return asynError;
     }
-    return asynSuccess;
+    return status;
 }
 static asynInt32 int32Methods = { int32Write, int32Read };
 

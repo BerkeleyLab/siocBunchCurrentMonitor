@@ -1,3 +1,9 @@
+file "perMonitor.template"
+{ pattern
+{ P,     R,       PORT           }
+  { "\$(P)", "\$(R)", "\$(PORT)" }
+}
+
 file "perBuildDate.template"
 { pattern
 { P,     R,       PORT,                NAME,  A }
@@ -5,58 +11,11 @@ file "perBuildDate.template"
   { "\$(P)", "\$(R)", "\$(PORT)",  "softwareBuildDate", 1 }
 }
 
-file "perMonitor.template"
+file "perSysmonChan.template"
 { pattern
-{    P,        R,      PORT  }
-{"\$(P)","\$(R)", "\$(PORT)" }
+{ P  R,    PORT,                      NAME,    A,       EGU,            ESLO,    EOFF, PREC, LOPR,  HOPR,   LOLO,    LOW,   HIGH,   HIHI,  LLSV,   LSV,   HSV,  HHSV,       DESC }
+ { \$(P),\$(R),\$(PORT)         "VccINT:V", 0x2102,      "V",        1.25e-3,       0,    4,    0,     2,   0.75,   0.80,   0.95,    1.0, MAJOR, MINOR, MINOR, MAJOR, "VccINT Voltage" }
+ { \$(P),\$(R),\$(PORT)         "VccINT:I", 0x2202,      "I",        1.25e-3,       0,    4,    0,     5,   0.40,   0.60,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "VccINT Current" }
+ { \$(P),\$(R),\$(PORT)      "VccINT_IO:V", 0x2103,      "V",        1.25e-3,       0,    4,    0,     2,   0.75,   0.80,   0.95,    1.0, MAJOR, MINOR, MINOR, MAJOR, "VccINT I/O BRAM Voltage" }
+ { \$(P),\$(R),\$(PORT)      "VccINT_IO:I", 0x2203,      "I",         500e-6,       0,    4,    0,     5,   0.10,   0.20,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "VccINT I/O BRAM Current" }
 }
-#
-#file "sysmon.template"
-#{ pattern
-#{    P,        R,      PORT  }
-#{"\$(P)","\$(R)", "\$(PORT)" }
-#}
-#
-#file "perPlane.template"
-#{ pattern
-#{    P,        R,      PORT,        PLANE,  WIDX, }
-#{"\$(P)","\$(R)", "\$(PORT)",   "vertical",    0, }
-#{"\$(P)","\$(R)", "\$(PORT)", "horizontal",    1, }
-#}
-#
-#file "perEvent.template"
-#{ pattern { P, R,      PORT,  EVENT, EVNT,      DESC }
-#{"\$(P)","\$(R)","\$(PORT)",   10,   0A, "Booster start" }
-#{"\$(P)","\$(R)","\$(PORT)",   22,   16, "Wall Current & TWE Scope" }
-#{"\$(P)","\$(R)","\$(PORT)",   36,   24, "Gun on" }
-#{"\$(P)","\$(R)","\$(PORT)",   48,   30, "BR extraction kicker" }
-#{"\$(P)","\$(R)","\$(PORT)",   68,   44, "Post SR Injection" }
-#{"\$(P)","\$(R)","\$(PORT)",   70,   46, "Post SR Injection, continuous" }
-#{"\$(P)","\$(R)","\$(PORT)",  122,   7A, "Heartbeat" }
-#}
-#
-#file "perTrigger.template"
-#{ pattern { P, R,      PORT,  TRIG }
-#{"\$(P)","\$(R)","\$(PORT)",   4 }
-#{"\$(P)","\$(R)","\$(PORT)",   5 }
-#{"\$(P)","\$(R)","\$(PORT)",   6 }
-#{"\$(P)","\$(R)","\$(PORT)",   7 }
-#}
-#
-##
-## 16-bit results from analog power monitors
-## Vdd sense full scale = 102.4 V      102.4V/65536 = 1.5625 mV/count
-## Isense full scale = 102.4 mV
-## With Rsense = 0.05 ohms  (102.4e-03 / 0.05) / 65536 = 31.25 uA/count
-## With Rsense = 0.02 ohms  (102.4e-03 / 0.02) / 65536 = 78.125 uA/count
-##
-## Values follow recorder status in sytem monitor packet
-## Packet holds power monitor general purpose ADC values, currently ignored.
-##
-#file "perAnalogPowerMonitor.template"
-#{ pattern
-#{    P,        R,     PORT,        NAME,    A, EGU,      ESLO,LOLO, LOW,HIGH,HIHI }
-#{"\$(P)","\$(R)","\$(PORT)", "analog:P12V",107, "V",1.5625e-3,11.2,11.5,12.5,12.8 }
-#{"\$(P)","\$(R)","\$(PORT)", "analog:P12I",207, "A",78.125e-6,0.10,0.15,0.60,0.80 }
-#{"\$(P)","\$(R)","\$(PORT)", "analog:PV", 208, "V",1.5625e-3,14.30,14.60,15.30,15.60}
-#{"\$(P)","\$(R)","\$(PORT)", "analog:PI", 109, "A",78.125e-6,0.05,0.10,0.60,0.80}

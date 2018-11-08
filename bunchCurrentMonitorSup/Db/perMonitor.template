@@ -1,28 +1,30 @@
-#record (bi, "$(P)$(R)sysmonTrig_") {
-#    field(DESC, "Trigger system monitor readback")
-#    field(DTYP, "asynInt32")
-#    field(INP,  "@asyn($(PORT) 0x1000 0)")
-#    field(SCAN, "1 second")
-#    field(PINI, "YES")
-#    field(FLNK, "$(P)$(R)reconnChk_")
-#}
+record (bi, "$(P)$(R)sysmonTrig_") {
+    field(DESC, "Trigger system monitor readback")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT) 0x2000 0)")
+    field(SCAN, "2 second")
+    field(PINI, "YES")
+    field(FLNK, "$(P)$(R)reconnChk_")
+}
+
 #
-##
-## Push values to FPGA on reconnection.
-## Monitor the status of a periodically-scanned readback to detect reconnection.
-## Fanout records with more links would certainly have been nice!
-##
-#record(calcout, "$(P)$(R)reconnChk_") {
-#    field(DESC, "Push on reconnect")
-#    field(INPA, "$(P)$(R)sysmonTrig_.STAT NPP")
-#    field(INPD, "0")
-#    field(CALC, "A=0&&D!=0;D:=A")
-#    field(OOPT, "When Non-zero")
-#    field(OUT,  "$(P)$(R)reconnA_.PROC")
-#}
+# Push values to FPGA on reconnection.
+# Monitor the status of a periodically-scanned readback to detect reconnection.
+# Fanout records with more links would certainly have been nice!
+#
+record(calcout, "$(P)$(R)reconnChk_") {
+    field(DESC, "Push on reconnect")
+    field(INPA, "$(P)$(R)sysmonTrig_.STAT NPP")
+    field(INPD, "0")
+    field(CALC, "A=0&&D!=0;D:=A")
+    field(OOPT, "When Non-zero")
+    field(OUT,  "$(P)$(R)reconnA_.PROC")
+}
 record(fanout, "$(P)$(R)reconnA_") {
     field(LNK1, "$(P)$(R)firmwareBuildDate")
     field(LNK2, "$(P)$(R)softwareBuildDate")
+    field(LNK3, "$(P)$(R)acq:SinglePass")
+    field(LNK4, "$(P)$(R)acq:NoInterleave")
     field(PINI, "YES")
 }
 
