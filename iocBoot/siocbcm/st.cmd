@@ -57,12 +57,3 @@ create_monitor_set("autosave.req", 300, "")
 # Update IOC data
 dbl >"/vxboot/PVnames/$(IOC)"
 epicsEnvShow >"/vxboot/PVenv/$(IOC).softioc"
-
-epicsThreadSleep(12)
-
-dbpr $(P)$(R)Cmd0RetryCount
-dbpr $(P)$(R)Cmd1RetryCount
-dbpr $(P)$(R)Cmd2RetryCount
-dbpr $(P)$(R)Cmd3RetryCount
-dbpr $(P)$(R)Cmd4RetryCount
-dbpr $(P)$(R)CmdFailedCount
