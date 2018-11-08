@@ -25,7 +25,7 @@ bunchCurrentMonitor_registerRecordDeviceDriver pdbbase
 # Port name, IP address, priority, bunchesPerTurn, samplesPerTurn, options
 bunchCurrentMonitorConfigure("BCM", "$(BCM_ADDRESS)", 0, $(BCM_BUNCHES_PER_TURN), $(BCM_SAMPLES_PER_TURN), 1)
 asynSetTraceIOMask("BCM_CMD",-1,0x4)
-asynSetTraceMask("BCM_CMD",-1,0x9)
+asynSetTraceMask("BCM_CMD",-1,0x1)
 
 ###############################################################################
 # Load record instances

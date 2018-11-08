@@ -1,2 +1,4 @@
-# autosave R5.1	Automatically generated - DO NOT MODIFY - 181107-130941
+# autosave R5.1	Automatically generated - DO NOT MODIFY - 181108-115320
+SR1:BCM:acq:SinglePass.VAL 1
+SR1:BCM:acq:NoInterleave.VAL 1
 <END>

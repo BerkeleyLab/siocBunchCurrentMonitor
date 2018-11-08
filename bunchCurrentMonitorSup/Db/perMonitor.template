@@ -27,6 +27,26 @@ record(fanout, "$(P)$(R)reconnA_") {
 }
 
 #
+# Acquisition modifiers
+#
+record(bo, "$(P)$(R)acq:SinglePass") {
+    field(DESC, "Disable acquisition averaging")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT) 0x1000 0)")
+    field(ZNAM, "Multi pass")
+    field(ONAM, "Single pass")
+    info(autosaveFields_pass0, "VAL")
+}
+record(bo, "$(P)$(R)acq:NoInterleave") {
+    field(DESC, "Disable interleaved acquisition")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT) 0x1001 0)")
+    field(ZNAM, "Interleaved")
+    field(ONAM, "Direct")
+    info(autosaveFields_pass0, "VAL")
+}
+
+#
 # Waveforms
 #
 record(longin, "$(P)$(R)waveformPoll_") {
@@ -44,7 +64,7 @@ record(waveform, "$(P)$(R)ADC_WF") {
     field(FTVL, "SHORT")
     field(SCAN, "I/O Intr")
 }
-record(waveform, "$(P)$(R)SREOCC_WF") {
+record(waveform, "$(P)$(R)SROC_WF") {
     field(DESC, "Raw trigger (SROC) waveform")
     field(DTYP, "asynInt16ArrayIn")
     field(TSE,  "-2")

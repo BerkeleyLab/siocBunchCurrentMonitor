@@ -117,7 +117,7 @@ typedef struct drvPvt {
     epicsUInt32     acquisitionPOSIXseconds;
     epicsUInt32     acquisitionTicks;
     epicsUInt16     waveformNumber;
-    epicsTimeStamp  acquisitionTime;
+    epicsTimeStamp  whenAcquired;
     epicsInt16     *rawADC;
     epicsInt16     *rawSROC;
     epicsInt16     *peakLocation;
@@ -228,7 +228,9 @@ cmdWriteRead(drvPvt *pdpvt, asynUser *pasynUser, int cmdArgCount, int *replyArgC
                  && (pdpvt->replyPacket.magic == pdpvt->commandPacket.magic)) {
                     pdpvt->cmdLink.isCommunicating = 1;
                     pdpvt->commandCount[retryCount]++;
-                    *replyArgCount = BCM_PROTOCOL_SIZE_TO_ARG_COUNT(nTrans);
+                    if (replyArgCount != NULL) {
+                        *replyArgCount = BCM_PROTOCOL_SIZE_TO_ARG_COUNT(nTrans);
+                    }
                     return asynSuccess;
                 }
                 epicsSnprintf(pasynUser->errorMessage, pasynUser->errorMessageSize,
@@ -295,7 +297,7 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
         default: continue;
         }
         float32ArrayInterrupt->pasynUser->auxStatus = status;
-        float32ArrayInterrupt->pasynUser->timestamp = pdpvt->acquisitionTime;
+        float32ArrayInterrupt->pasynUser->timestamp = pdpvt->whenAcquired;
         float32ArrayInterrupt->callback(float32ArrayInterrupt->userPvt,
                                         float32ArrayInterrupt->pasynUser,
                                         buf, pdpvt->bunchesPerTurn);
@@ -317,7 +319,7 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
         default:                                               continue;
         }
         int16ArrayInterrupt->pasynUser->auxStatus = status;
-        int16ArrayInterrupt->pasynUser->timestamp = pdpvt->acquisitionTime;
+        int16ArrayInterrupt->pasynUser->timestamp = pdpvt->whenAcquired;
         int16ArrayInterrupt->callback(int16ArrayInterrupt->userPvt,
                                       int16ArrayInterrupt->pasynUser,
                                       buf, pdpvt->samplesPerTurn);
@@ -341,7 +343,7 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
         default:                                                     continue;
         }
         float64Interrupt->pasynUser->auxStatus = status;
-        float64Interrupt->pasynUser->timestamp = pdpvt->acquisitionTime;
+        float64Interrupt->pasynUser->timestamp = pdpvt->whenAcquired;
         float64Interrupt->callback(float64Interrupt->userPvt,
                                       float64Interrupt->pasynUser, x);
     }
@@ -357,7 +359,7 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
         if ((ahi == A_HI_MONITOR) && (alo == 0xFF)) {
             int v = pdpvt->recorderPacket.flags & BCM_FLAG_ADC_CLIPPED;
             int32Interrupt->pasynUser->auxStatus = status;
-            int32Interrupt->pasynUser->timestamp = pdpvt->acquisitionTime;
+            int32Interrupt->pasynUser->timestamp = pdpvt->whenAcquired;
             int32Interrupt->callback(int32Interrupt->userPvt,
                                      int32Interrupt->pasynUser, v);
         }
@@ -533,6 +535,23 @@ readWaveforms(drvPvt *pdpvt, asynUser *pasynUser, int nRead)
     return asynSuccess;
 }
 
+static asynStatus
+processWaveforms(drvPvt *pdpvt, asynStatus status)
+{
+    if (status == asynSuccess) {
+        pdpvt->whenAcquired.secPastEpoch = pdpvt->replyPacket.args[0] -
+                                                   POSIX_SECONDS_AT_EPICS_EPOCH;
+        pdpvt->whenAcquired.nsec = pdpvt->replyPacket.args[1] *
+                                                   NOMINAL_SECONDS_PER_EVR_TICK;
+    }
+    else {
+        epicsTimeGetCurrent(&pdpvt->whenAcquired);
+    }
+    /* Find Trigger, Find Peaks, Find currents */
+    pushWaveforms(pdpvt, status);
+    return status;
+}
+
 #if 0
 /*
  * asynInt32 methods
@@ -605,11 +624,17 @@ int32Write(void *pvt, asynUser *pasynUser, epicsInt32 value)
         break;
 
     default:
+        if ((address & BCM_PROTOCOL_CMD_MASK_HI)==BCM_PROTOCOL_CMD_HI_LONGOUT) {
+            pdpvt->commandPacket.command = address;
+            pdpvt->commandPacket.args[0] = value;
+            status = cmdWriteRead(pdpvt, pasynUser, 1, NULL);
+            break;
+        }
         epicsSnprintf(pasynUser->errorMessage, pasynUser->errorMessageSize,
                                                     "Invalid write address");
         return asynError;
     }
-    return asynSuccess;
+    return status;
 }
 
 static asynStatus
@@ -663,14 +688,14 @@ int32Read(void *pvt, asynUser *pasynUser, epicsInt32 *value)
             if (pdpvt->recorderPacket.waveformNumber == pdpvt->waveformNumber)
                 break;
             pdpvt->waveformNumber = pdpvt->recorderPacket.waveformNumber;
-            pdpvt->acquisitionTime.secPastEpoch =
+            pdpvt->whenAcquired.secPastEpoch =
                                     (pdpvt->recorderPacket.secondsHi << 16) |
                                      pdpvt->recorderPacket.secondsLo;
-            if (pdpvt->acquisitionTime.secPastEpoch == 0) {
-                epicsTimeGetCurrent(&pdpvt->acquisitionTime);
+            if (pdpvt->whenAcquired.secPastEpoch == 0) {
+                epicsTimeGetCurrent(&pdpvt->whenAcquired);
             }
             else {
-                pdpvt->acquisitionTime.nsec =
+                pdpvt->whenAcquired.nsec =
                                      ((pdpvt->recorderPacket.ticksHi << 16) |
                                        pdpvt->recorderPacket.ticksLo) *
                                                    NOMINAL_SECONDS_PER_EVR_TICK;
@@ -711,26 +736,19 @@ int32Read(void *pvt, asynUser *pasynUser, epicsInt32 *value)
             pdpvt->commandPacket.args[0] = 0;
             status = cmdWriteRead (pdpvt, pasynUser, 1, &nRead);
             *value = nRead;
-            if ((status != asynSuccess)
-             || ((nRead >= 3)
-              && ((pdpvt->replyPacket.args[0] != pdpvt->acquisitionPOSIXseconds)
-               || (pdpvt->replyPacket.args[1] != pdpvt->acquisitionTicks)))) {
-                if (status == asynSuccess) {
-                    status = readWaveforms(pdpvt, pasynUser, nRead);
+            if (status == asynSuccess) {
+                if ((nRead < 3)
+                 || ((pdpvt->replyPacket.args[0] 
+                                            == pdpvt->acquisitionPOSIXseconds)
+                  && (pdpvt->replyPacket.args[1] != pdpvt->acquisitionTicks))) {
+                    /* New waveform not available */
+                    break;
                 }
-                if (status == asynSuccess) {
-                    pdpvt->acquisitionTime.secPastEpoch =
-                                                  pdpvt->replyPacket.args[0] -
-                                                   POSIX_SECONDS_AT_EPICS_EPOCH;
-                    pdpvt->acquisitionTime.nsec = pdpvt->replyPacket.args[1] *
-                                                   NOMINAL_SECONDS_PER_EVR_TICK;
-                }
-                else {
-                    epicsTimeGetCurrent(&pdpvt->acquisitionTime);
-                }
-                pushWaveforms(pdpvt, status);
-                return status;
             }
+            if (status == asynSuccess) {
+                status = readWaveforms(pdpvt, pasynUser, nRead);
+            }
+            status = processWaveforms(pdpvt, status);
             break;
         }
         /* Fall through to default case */
