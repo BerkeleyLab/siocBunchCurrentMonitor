@@ -136,6 +136,16 @@ record(waveform, "$(P)$(R)Peaks_WF") {
     field(FTVL, "SHORT")
     field(SCAN, "I/O Intr")
 }
+record(waveform, "$(P)$(R)BunchQ_WF") {
+    field(DESC, "Per-bunch charge")
+    field(DTYP, "asynFloat32ArrayIn")
+    field(TSE,  "-2")
+    field(INP,  "@asyn($(PORT), 0xF203, 1)")
+    field(NELM, "$(BCM_BUNCHES_PER_TURN)")
+    field(FTVL, "FLOAT")
+    field(EGU,  "mA")
+    field(SCAN, "I/O Intr")
+}
 
 #
 # FPGA system monitoring
