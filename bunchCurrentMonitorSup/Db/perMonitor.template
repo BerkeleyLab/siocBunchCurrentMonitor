@@ -146,6 +146,27 @@ record(waveform, "$(P)$(R)BunchQ_WF") {
     field(EGU,  "mA")
     field(SCAN, "I/O Intr")
 }
+record(waveform, "$(P)$(R)BunchQdelta_WF") {
+    field(DESC, "Change in per-bunch charge")
+    field(DTYP, "asynFloat32ArrayIn")
+    field(TSE,  "-2")
+    field(INP,  "@asyn($(PORT), 0xF204, 1)")
+    field(NELM, "$(BCM_BUNCHES_PER_TURN)")
+    field(FTVL, "FLOAT")
+    field(EGU,  "mA")
+    field(SCAN, "I/O Intr")
+}
+record(waveform, "$(P)$(R)BunchQinj_WF") {
+    field(DESC, "Change in charge from previous injection")
+    field(DTYP, "asynFloat32ArrayIn")
+    field(TSE,  "-2")
+    field(INP,  "@asyn($(PORT), 0xF205, 1)")
+    field(NELM, "$(BCM_BUNCHES_PER_TURN)")
+    field(FTVL, "FLOAT")
+    field(EGU,  "mA")
+    field(SCAN, "I/O Intr")
+    field(FLNK, "$(P)$(R)BunchQinj_SI")
+}
 
 #
 # FPGA system monitoring
