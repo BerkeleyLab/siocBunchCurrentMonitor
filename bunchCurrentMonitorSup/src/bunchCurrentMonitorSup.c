@@ -23,19 +23,22 @@
  * Augments values in bcmProtocol.h
  */
 #define A_HI_IOC                0xF000
-# define A_IOC_LO_STATISTICS        0x000
-# define A_IOC_LO_INTERNAL_VALUE    0x100
+# define A_IOC_LO_STATISTICS                0x000
+# define A_IOC_LO_INTERNAL_VALUE            0x100
 #  define A_INTERNAL_VALUE_IDX_TRIGGER_LEVEL    0x00
 #  define A_INTERNAL_VALUE_IDX_TRIGGER_DELAY    0x01
 #  define A_INTERNAL_VALUE_IDX_SQUELCH_LEVEL    0x02
 #  define A_INTERNAL_VALUE_IDX_SET_BEAM_CURRENT 0x03
-# define A_IOC_LO_POLL_WAVEFORMS    0x200
+# define A_IOC_LO_POLL_WAVEFORMS            0x200
 #  define A_WAVEFORMS_IDX_ADC                   0x00
 #  define A_WAVEFORMS_IDX_SROC                  0x01
 #  define A_WAVEFORMS_IDX_PEAK_LOCATION         0x02
 #  define A_WAVEFORMS_IDX_BUNCH_Q               0x03
 #  define A_WAVEFORMS_IDX_BUNCH_Q_DELTA         0x04
 #  define A_WAVEFORMS_IDX_BUNCH_Q_INJ           0x05
+# define A_IOC_LO_ACQ_STATUS_CLIPPING       0x300
+# define A_IOC_LO_ACQ_STATUS_OVER_VOLTAGE   0x400
+# define A_IOC_LO_ACQ_STATUS_PLL_LOCKED     0x500
 
 /*
  * Number of times to retry a command
@@ -343,7 +346,6 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
     }
     pasynManager->interruptEnd(pdpvt->asynInterfaces.int16ArrayInterruptPvt);
 
-#if 0
     /*
      * Push useful scalars, too
      */
@@ -365,16 +367,34 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
                                       float64Interrupt->pasynUser, x);
     }
     pasynManager->interruptEnd(pdpvt->asynInterfaces.float64InterruptPvt);
+
     pasynManager->interruptStart(pdpvt->asynInterfaces.int32InterruptPvt, &pclientList);
     pnode = (interruptNode *)ellFirst(pclientList);
     while (pnode) {
         asynInt32Interrupt *int32Interrupt = pnode->drvPvt;
-        int ahi, alo;
+        int ahi, alo, idx;
+        uint32_t v;
         pnode = (interruptNode *)ellNext(&pnode->node);
-        ahi = int32Interrupt->addr & A_HI_MASK;
-        alo = int32Interrupt->addr & A_LO_MASK;
-        if ((ahi == A_HI_MONITOR) && (alo == 0xFF)) {
-            int v = pdpvt->recorderPacket.flags & BCM_FLAG_ADC_CLIPPED;
+        ahi = int32Interrupt->addr & BCM_PROTOCOL_CMD_MASK_HI;
+        alo = int32Interrupt->addr & BCM_PROTOCOL_CMD_MASK_LO;
+        idx = int32Interrupt->addr & BCM_PROTOCOL_CMD_MASK_IDX;
+        if (ahi == A_HI_IOC) { 
+            switch (alo) {
+            case A_IOC_LO_ACQ_STATUS_CLIPPING:
+                v = (pdpvt->acquisitionStatus & ACQ_STATUS_CLIPPING(idx)) != 0;
+                break;
+
+            case A_IOC_LO_ACQ_STATUS_OVER_VOLTAGE:
+                v = (pdpvt->acquisitionStatus & ACQ_STATUS_OVER_VOLTAGE(idx)) != 0;
+                break;
+
+            case A_IOC_LO_ACQ_STATUS_PLL_LOCKED: 
+                v = (pdpvt->acquisitionStatus & ACQ_STATUS_TILE_PLL_LOCKED(idx)) != 0;
+                break;
+
+            default:
+                continue;
+            }
             int32Interrupt->pasynUser->auxStatus = status;
             int32Interrupt->pasynUser->timestamp = pdpvt->whenAcquired;
             int32Interrupt->callback(int32Interrupt->userPvt,
@@ -382,7 +402,6 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
         }
     }
     pasynManager->interruptEnd(pdpvt->asynInterfaces.int32InterruptPvt);
-#endif
 }
 
 static void
@@ -564,7 +583,7 @@ setTimeStamp(epicsTimeStamp *ts, drvPvt *pdpvt, asynStatus status)
     if (status == asynSuccess) {
         ts->secPastEpoch = pdpvt->replyPacket.args[0] -
                                                    POSIX_SECONDS_AT_EPICS_EPOCH;
-        ts->nsec = pdpvt->replyPacket.args[1] * NOMINAL_SECONDS_PER_EVR_TICK;
+        ts->nsec = pdpvt->replyPacket.args[1] * (NOMINAL_SECONDS_PER_EVR_TICK * 1e9);
     }
     else {
         epicsTimeGetCurrent(ts);
