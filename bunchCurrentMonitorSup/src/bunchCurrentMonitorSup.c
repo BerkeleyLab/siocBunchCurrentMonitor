@@ -32,6 +32,9 @@
 # define A_IOC_LO_POLL_WAVEFORMS    0x200
 #  define A_WAVEFORMS_IDX_ADC                   0x00
 #  define A_WAVEFORMS_IDX_SROC                  0x01
+#  define A_WAVEFORMS_IDX_BUNCH_Q               0x02
+#  define A_WAVEFORMS_IDX_BUNCH_Q_DELTA         0x03
+#  define A_WAVEFORMS_IDX_BUNCH_Q_INJ           0x04
 
 /*
  * Number of times to retry a command
@@ -56,8 +59,6 @@
 /*
  * Peak finding
  */
-#define SEARCH_HALFWIDTH            8
-#define ACCUMULATE_HALFWIDTH_MAX    20
 #define MINIMUM_CUTOFF              5
 
 /*
@@ -117,6 +118,7 @@ typedef struct drvPvt {
      */
     struct bcmPacket commandPacket;
     struct bcmPacket replyPacket;
+    int              acquisitionFollowsInjection; // FIXME: How to set?  Needs work at FPGA end too
 
     /*
      * Waveforms
@@ -284,21 +286,20 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
 {
     ELLLIST *pclientList;
     interruptNode *pnode;
-#if 0
+
     pasynManager->interruptStart(pdpvt->asynInterfaces.float32ArrayInterruptPvt, &pclientList);
     pnode = (interruptNode *)ellFirst(pclientList);
     while (pnode) {
         asynFloat32ArrayInterrupt *float32ArrayInterrupt = pnode->drvPvt;
-        int alo = float32ArrayInterrupt->addr & A_LO_MASK;
+        int idx = float32ArrayInterrupt->addr & BCM_PROTOCOL_CMD_MASK_IDX;
         epicsFloat32 *buf;
 
         pnode = (interruptNode *)ellNext(&pnode->node);
-        switch(alo) {
-        case A_LO_WAVEFORM_BUNCH_Q:         buf = pdpvt->bunchQ;       break;
-        case A_LO_WAVEFORM_BUNCH_Q_DELTA:   buf = pdpvt->bunchQdelta;  break;
-        case A_LO_WAVEFORM_BUNCH_Q_INJ:
-            if (!(pdpvt->recorderPacket.flags & BCM_FLAG_FOLLOWS_INJECTION))
-                continue;
+        switch(idx) {
+        case A_WAVEFORMS_IDX_BUNCH_Q:       buf = pdpvt->bunchQ;        break;
+        case A_WAVEFORMS_IDX_BUNCH_Q_DELTA: buf = pdpvt->bunchQdelta;   break;
+        case A_WAVEFORMS_IDX_BUNCH_Q_INJ:
+            if (!pdpvt->acquisitionFollowsInjection) continue;
             buf = pdpvt->bunchQdelta;
             break;
         default: continue;
@@ -310,7 +311,6 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
                                         buf, pdpvt->bunchesPerTurn);
     }
     pasynManager->interruptEnd(pdpvt->asynInterfaces.float32ArrayInterruptPvt);
-#endif
 
     pasynManager->interruptStart(pdpvt->asynInterfaces.int16ArrayInterruptPvt, &pclientList);
     pnode = (interruptNode *)ellFirst(pclientList);
@@ -382,6 +382,8 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
     int peakValue = -100000;
     int indexOfPeak = 0;
     int totalCount = 0;
+    int halfWidthMax = (pdpvt->samplesPerTurn / pdpvt->bunchesPerTurn) / 3;
+    int searchHalfwidth = halfWidthMax / 2;
     int i;
 
     /* Find peak, remove DC offset */
@@ -428,7 +430,7 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
             int sum = 0;
             int flatTop = 0;
             peakValue = -100000;
-            for (j = -SEARCH_HALFWIDTH ; j <= SEARCH_HALFWIDTH ; j++) {
+            for (j = -searchHalfwidth ; j <= searchHalfwidth ; j++) {
                 ix = WRAP_SAMPLE_INDEX(nominalCenter + j);
                 s = pdpvt->rawADC[ix];
                 if (s == peakValue) {
@@ -444,7 +446,7 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
                     }
                 }
             }
-            if ((abs(nominalCenter - actualCenter) < (SEARCH_HALFWIDTH-1))
+            if ((abs(nominalCenter - actualCenter) < (searchHalfwidth-1))
              && (peakValue >= cutoff)) {
                 pdpvt->peakLocation[actualCenter] = 5000;
                 sum = peakValue;
@@ -452,7 +454,7 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
                 /*
                  * Accumulate on left side of peak until below threshold.
                  */
-                for (j = 1 ; j <= ACCUMULATE_HALFWIDTH_MAX ; j++) {
+                for (j = 1 ; j <= halfWidthMax ; j++) {
                     ix = WRAP_SAMPLE_INDEX(actualCenter - j);
                     s = pdpvt->rawADC[ix];
                     if (s < cutoff)
@@ -464,7 +466,7 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
                 /*
                  * Accumulate on right side of peak until below threshold.
                  */
-                for (j = 1 ; j <= ACCUMULATE_HALFWIDTH_MAX ; j++) {
+                for (j = 1 ; j <= halfWidthMax ; j++) {
                     ix = WRAP_SAMPLE_INDEX(actualCenter + j);
                     s = pdpvt->rawADC[ix];
                     if (s < cutoff)
@@ -619,7 +621,7 @@ findTrigger(drvPvt *pdpvt)
  * Process a new set of acquired waveforms
  */
 static asynStatus
-processWaveforms(drvPvt *pdpvt, asynStatus status)
+processWaveforms(drvPvt *pdpvt, asynUser *pasynUser, asynStatus status)
 {
     int triggerLocation, shift;
 
@@ -634,7 +636,7 @@ processWaveforms(drvPvt *pdpvt, asynStatus status)
             if (shift != 0) {
                 rotateBuffers(pdpvt, shift);
             }
-            /* Find currents */
+            determineBunchCharges(pdpvt, pasynUser);
         }
     }
     pushWaveforms(pdpvt, status);
@@ -803,7 +805,7 @@ int32Read(void *pvt, asynUser *pasynUser, epicsInt32 *value)
                 status = readWaveforms(pdpvt, pasynUser, nRead);
             }
             if (status == asynSuccess) {
-                status = processWaveforms(pdpvt, status);
+                status = processWaveforms(pdpvt, pasynUser, status);
                 if (status != asynSuccess) {
                     epicsSnprintf(pasynUser->errorMessage,
                      pasynUser->errorMessageSize, "Waveform processing failed");
