@@ -25,7 +25,13 @@ record(fanout, "$(P)$(R)reconnA_") {
     field(LNK2, "$(P)$(R)softwareBuildDate")
     field(LNK3, "$(P)$(R)acq:SinglePass")
     field(LNK4, "$(P)$(R)acq:NoInterleave")
+    field(LNK5, "$(P)$(R)triggerLevel")
+    field(LNK6, "$(P)$(R)triggerDelay")
     field(PINI, "YES")
+    field(FLNK, "$(P)$(R)reconnB_")
+}
+record(fanout, "$(P)$(R)reconnB_") {
+    field(LNK1, "$(P)$(R)squelchPPM")
 }
 
 #
@@ -45,6 +51,43 @@ record(bo, "$(P)$(R)acq:NoInterleave") {
     field(OUT,  "@asyn($(PORT) 0x1001 0)")
     field(ZNAM, "Interleaved")
     field(ONAM, "Direct")
+    info(autosaveFields_pass0, "VAL")
+}
+
+#
+# Waveform processing
+#
+record(longout, "$(P)$(R)triggerLevel") {
+    field(DESC, "EVR SROC trigger level")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT), 0xF100, 1)")
+    field(EGU,  "ADC counts")
+    field(LOPR, "-32768")
+    field(HOPR, "32767")
+    field(DRVL, "-32768")
+    field(DRVH, "32767")
+    info(autosaveFields_pass0, "VAL")
+}
+record(longout, "$(P)$(R)triggerDelay") {
+    field(DESC, "Trigger delay")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT), 0xF101, 1)")
+    field(EGU,  "Samples")
+    field(LOPR, "-$(BCM_SAMPLES_PER_TURN)")
+    field(HOPR, "$(BCM_SAMPLES_PER_TURN)")
+    field(DRVL, "-$(BCM_SAMPLES_PER_TURN)")
+    field(DRVH, "$(BCM_SAMPLES_PER_TURN)")
+    info(autosaveFields_pass0, "VAL")
+}
+record(longout, "$(P)$(R)squelchPPM") {
+    field(DESC, "Ignore samples < this PPM of peak")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT), 0xF102, 1)")
+    field(EGU,  "PPM")
+    field(LOPR, "0")
+    field(HOPR, "1000000")
+    field(DRVL, "0")
+    field(DRVH, "1000000")
     info(autosaveFields_pass0, "VAL")
 }
 
@@ -83,6 +126,24 @@ record(waveform, "$(P)$(R)bunchNumbers") {
     field(FTVL, "SHORT")
     field(SCAN, "Passive")
     field(PINI, "YES")
+}
+
+#
+# FPGA system monitoring
+#
+record(longin, "$(P)$(R)evrStatus_") {
+    field(DESC, "EVR status bits")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT), 0x2112, 0)")
+    field(SCAN, "I/O Intr")
+    field(TSE,  "-2")
+}
+record(longin, "$(P)$(R)rfadcStatus_") {
+    field(DESC, "RF ADC status bits")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT), 0x2013, 0)")
+    field(SCAN, "I/O Intr")
+    field(TSE,  "-2")
 }
 
 #

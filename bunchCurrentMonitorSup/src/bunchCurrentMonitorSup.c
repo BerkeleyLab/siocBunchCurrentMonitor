@@ -25,9 +25,10 @@
 #define A_HI_IOC                0xF000
 # define A_IOC_LO_STATISTICS        0x000
 # define A_IOC_LO_INTERNAL_VALUE    0x100
-#  define A_INTERNAL_VALUE_IDX_TRIGGER_DELAY    0x00
-#  define A_INTERNAL_VALUE_IDX_SQUELCH_LEVEL    0x01
-#  define A_INTERNAL_VALUE_IDX_SET_BEAM_CURRENT 0x02
+#  define A_INTERNAL_VALUE_IDX_TRIGGER_LEVEL    0x00
+#  define A_INTERNAL_VALUE_IDX_TRIGGER_DELAY    0x01
+#  define A_INTERNAL_VALUE_IDX_SQUELCH_LEVEL    0x02
+#  define A_INTERNAL_VALUE_IDX_SET_BEAM_CURRENT 0x03
 # define A_IOC_LO_POLL_WAVEFORMS    0x200
 #  define A_WAVEFORMS_IDX_ADC                   0x00
 #  define A_WAVEFORMS_IDX_SROC                  0x01
@@ -46,6 +47,11 @@
  * POSIX time to EPICS time
  */
 #define POSIX_SECONDS_AT_EPICS_EPOCH 631152000
+
+/*
+ * Trigger processing -- perhaps this should be a record?
+ */
+#define TRIGGER_HYSTERESIS  256
 
 /*
  * Peak finding
@@ -104,6 +110,7 @@ typedef struct drvPvt {
     int             samplesPerTurn;
     int             options;
     int             triggerDelay;
+    int             triggerLevel;
 
     /*
      * I/O buffers
@@ -535,6 +542,9 @@ readWaveforms(drvPvt *pdpvt, asynUser *pasynUser, int nRead)
     return asynSuccess;
 }
 
+/*
+ * Set timestamp from value provided by FPGA, if available, othersize from IOC.
+ */
 static void
 setTimeStamp(epicsTimeStamp *ts, drvPvt *pdpvt, asynStatus status)
 {
@@ -548,11 +558,85 @@ setTimeStamp(epicsTimeStamp *ts, drvPvt *pdpvt, asynStatus status)
     }
 }
 
+/*
+ * Rotate acquisition buffers to get trigger in desired location
+ */
+static void
+reverseBuffer(int16_t *buf, int size)
+{
+    int16_t *lo = buf;
+    int16_t *hi = buf + size - 1;
+    
+    while (lo < hi) {
+        int16_t t = *lo;
+        *lo = *hi;
+        *hi = t;
+        lo++;
+        hi--;
+    }
+}
+static void
+rotateBuffer(int16_t *buf, int shift, int size)
+{
+    reverseBuffer(buf, shift);
+    reverseBuffer(buf +  shift, size - shift);
+    reverseBuffer(buf, size);
+}
+static void
+rotateBuffers(drvPvt *pdpvt, int shift)
+{
+    rotateBuffer(pdpvt->rawADC, shift, pdpvt->samplesPerTurn);
+    rotateBuffer(pdpvt->rawSROC, shift, pdpvt->samplesPerTurn);
+}
+
+/*
+ * Find trigger location -- pretty simple-minded for now
+ * Must set pass limit fairly high to handle the case where the first samples
+ * in the buffer are above the hysteresis level but below the trigger level.
+ */
+static int
+findTrigger(drvPvt *pdpvt)
+{
+    int idx = 0, limit = pdpvt->samplesPerTurn + (pdpvt->samplesPerTurn / 2);
+    int threshold = pdpvt->triggerLevel - TRIGGER_HYSTERESIS;;
+
+    while (pdpvt->rawSROC[WRAP_SAMPLE_INDEX(idx)] > threshold) {
+        if (idx >= limit) {
+            return -1;
+        }
+        idx++;
+    }
+    while (pdpvt->rawSROC[WRAP_SAMPLE_INDEX(idx)] < pdpvt->triggerLevel) {
+        if (idx >= limit) {
+            return -1;
+        }
+        idx++;
+    }
+    return WRAP_SAMPLE_INDEX(idx);
+}
+
+/*
+ * Process a new set of acquired waveforms
+ */
 static asynStatus
 processWaveforms(drvPvt *pdpvt, asynStatus status)
 {
+    int triggerLocation, shift;
+
     setTimeStamp(&pdpvt->whenAcquired, pdpvt, status);
-    /* Find Trigger, Find Peaks, Find currents */
+    if (status == asynSuccess) {
+        triggerLocation = findTrigger(pdpvt);
+        if (triggerLocation < 0) {
+            status =  asynError;
+        }
+        else {
+            shift = WRAP_SAMPLE_INDEX(triggerLocation - pdpvt->triggerDelay);
+            if (shift != 0) {
+                rotateBuffers(pdpvt, shift);
+            }
+            /* Find currents */
+        }
+    }
     pushWaveforms(pdpvt, status);
     return status;
 }
@@ -626,11 +710,14 @@ int32Write(void *pvt, asynUser *pasynUser, epicsInt32 value)
     if ((status = pasynManager->getAddr(pasynUser, &address)) != asynSuccess)
         return status;
     switch (address) {
+    case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_TRIGGER_LEVEL:
+        pdpvt->triggerLevel = value;
+        break;
+
     case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_TRIGGER_DELAY:
-        value = -value;
         if (value < 0)
             value = pdpvt->samplesPerTurn - (-value % pdpvt->samplesPerTurn);
-        pdpvt->triggerDelay = value % pdpvt->samplesPerTurn;
+        pdpvt->triggerDelay = WRAP_SAMPLE_INDEX(value);
         break;
 
     case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_SQUELCH_LEVEL:
@@ -651,7 +738,8 @@ int32Write(void *pvt, asynUser *pasynUser, epicsInt32 value)
         }
         epicsSnprintf(pasynUser->errorMessage, pasynUser->errorMessageSize,
                                                     "Invalid write address");
-        return asynError;
+        status =  asynError;
+        break;
     }
     return status;
 }
@@ -714,7 +802,13 @@ int32Read(void *pvt, asynUser *pasynUser, epicsInt32 *value)
             if (status == asynSuccess) {
                 status = readWaveforms(pdpvt, pasynUser, nRead);
             }
-            status = processWaveforms(pdpvt, status);
+            if (status == asynSuccess) {
+                status = processWaveforms(pdpvt, status);
+                if (status != asynSuccess) {
+                    epicsSnprintf(pasynUser->errorMessage,
+                     pasynUser->errorMessageSize, "Waveform processing failed");
+                }
+            }
             break;
         }
         /* Fall through to default case */
