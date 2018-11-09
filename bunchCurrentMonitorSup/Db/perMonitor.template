@@ -128,10 +128,10 @@ record(waveform, "$(P)$(R)SROC_WF") {
     field(SCAN, "I/O Intr")
 }
 record(waveform, "$(P)$(R)Peaks_WF") {
-    field(DESC, "Peak locations")
+    field(DESC, "Peak finding results")
     field(DTYP, "asynInt16ArrayIn")
     field(TSE,  "-2")
-    field(INP,  "@asyn($(PORT), 0xF203, 1)")
+    field(INP,  "@asyn($(PORT), 0xF202, 1)")
     field(NELM, "$(BCM_SAMPLES_PER_TURN)")
     field(FTVL, "SHORT")
     field(SCAN, "I/O Intr")

@@ -311,7 +311,7 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
         case A_WAVEFORMS_IDX_BUNCH_Q:       buf = pdpvt->bunchQ;        break;
         case A_WAVEFORMS_IDX_BUNCH_Q_DELTA: buf = pdpvt->bunchQdelta;   break;
         case A_WAVEFORMS_IDX_BUNCH_Q_INJ:
-            if (!pdpvt->acquisitionStatus&ACQSTATUS_FOLLOWS_INJECTION) continue;
+            if (!(pdpvt->acquisitionStatus & ACQSTATUS_FOLLOWS_INJECTION)) continue;
             buf = pdpvt->bunchQdelta;
             break;
         default: continue;
@@ -417,8 +417,9 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
 
     /* Find peak, remove DC offset */
     pdpvt->peakADC = 0;
-    for (i = 0 ; i < pdpvt->samplesPerTurn ; i++)
+    for (i = 0 ; i < pdpvt->samplesPerTurn ; i++) {
         sum += pdpvt->rawADC[i];
+    }
     sum /= pdpvt->samplesPerTurn;
     for (i = 0 ; i < pdpvt->samplesPerTurn ; i++) {
         int a = pdpvt->rawADC[i];
@@ -441,7 +442,7 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
     }
     else {
         int bucketOfPeak = indexOfPeak / SAMPLES_PER_BUCKET;
-        int cutoff = peakValue * pdpvt->squelch / 100;
+        int cutoff = peakValue * (pdpvt->squelch) / 1.0e6;
         epicsTimeStamp now;
         double elapsed;
         double scaleFactor;
