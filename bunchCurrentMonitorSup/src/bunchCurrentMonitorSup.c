@@ -32,9 +32,10 @@
 # define A_IOC_LO_POLL_WAVEFORMS    0x200
 #  define A_WAVEFORMS_IDX_ADC                   0x00
 #  define A_WAVEFORMS_IDX_SROC                  0x01
-#  define A_WAVEFORMS_IDX_BUNCH_Q               0x02
-#  define A_WAVEFORMS_IDX_BUNCH_Q_DELTA         0x03
-#  define A_WAVEFORMS_IDX_BUNCH_Q_INJ           0x04
+#  define A_WAVEFORMS_IDX_PEAK_LOCATION         0x02
+#  define A_WAVEFORMS_IDX_BUNCH_Q               0x03
+#  define A_WAVEFORMS_IDX_BUNCH_Q_DELTA         0x04
+#  define A_WAVEFORMS_IDX_BUNCH_Q_INJ           0x05
 
 /*
  * Number of times to retry a command
@@ -71,6 +72,14 @@
  */
 #define OPTION_NEGATE                   0x1
 #define OPTION_FIRST_BUCKET_IS_ZERO     0x2
+
+/*
+ * Bits in acquisitionStatus
+ */
+#define ACQ_STATUS_CLIPPING(a)          (0x1 << (2*(a)))
+#define ACQ_STATUS_OVER_VOLTAGE(a)      (0x2 << (2*(a)))
+#define ACQSTATUS_FOLLOWS_INJECTION     0x10000
+#define ACQ_STATUS_TILE_PLL_LOCKED(t)   (0x1 << (12+(t)))
 
 /*
  * Links to lower port
@@ -118,7 +127,7 @@ typedef struct drvPvt {
      */
     struct bcmPacket commandPacket;
     struct bcmPacket replyPacket;
-    int              acquisitionFollowsInjection; // FIXME: How to set?  Needs work at FPGA end too
+    int              acquisitionStatus;
 
     /*
      * Waveforms
@@ -299,7 +308,7 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
         case A_WAVEFORMS_IDX_BUNCH_Q:       buf = pdpvt->bunchQ;        break;
         case A_WAVEFORMS_IDX_BUNCH_Q_DELTA: buf = pdpvt->bunchQdelta;   break;
         case A_WAVEFORMS_IDX_BUNCH_Q_INJ:
-            if (!pdpvt->acquisitionFollowsInjection) continue;
+            if (!pdpvt->acquisitionStatus&ACQSTATUS_FOLLOWS_INJECTION) continue;
             buf = pdpvt->bunchQdelta;
             break;
         default: continue;
@@ -321,9 +330,10 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
 
         pnode = (interruptNode *)ellNext(&pnode->node);
         switch(idx) {
-        case A_WAVEFORMS_IDX_ADC:   buf = pdpvt->rawADC;       break;
-        case A_WAVEFORMS_IDX_SROC:  buf = pdpvt->rawSROC;    ; break;
-        default:                                               continue;
+        case A_WAVEFORMS_IDX_ADC:           buf = pdpvt->rawADC;       break;
+        case A_WAVEFORMS_IDX_SROC:          buf = pdpvt->rawSROC;      break;
+        case A_WAVEFORMS_IDX_PEAK_LOCATION: buf = pdpvt->peakLocation; break;
+        default:                                                       continue;
         }
         int16ArrayInterrupt->pasynUser->auxStatus = status;
         int16ArrayInterrupt->pasynUser->timestamp = pdpvt->whenAcquired;
@@ -514,8 +524,9 @@ readWaveforms(drvPvt *pdpvt, asynUser *pasynUser, int nRead)
 
     pdpvt->acquisitionPOSIXseconds = pdpvt->replyPacket.args[0];
     pdpvt->acquisitionTicks = pdpvt->replyPacket.args[1];
+    pdpvt->acquisitionStatus = pdpvt->replyPacket.args[2];
     for (;;) {
-        int srcIdx = 2;
+        int srcIdx = 3;
         while ((srcIdx < nRead) && (destIdx < pdpvt->samplesPerTurn)) {
             epicsUInt32 v = pdpvt->replyPacket.args[srcIdx];
             pdpvt->rawADC[destIdx] = v;
@@ -529,7 +540,7 @@ readWaveforms(drvPvt *pdpvt, asynUser *pasynUser, int nRead)
         pdpvt->commandPacket.args[0] = destIdx;
         status = cmdWriteRead (pdpvt, pasynUser, 1, &nRead);
         if (status != asynSuccess) return status;
-        if (nRead <= 2) {
+        if (nRead <= 3) {
             epicsSnprintf(pasynUser->errorMessage, pasynUser->errorMessageSize,
                                        "Waveform disappeared while being read");
             return asynError;
@@ -568,7 +579,7 @@ reverseBuffer(int16_t *buf, int size)
 {
     int16_t *lo = buf;
     int16_t *hi = buf + size - 1;
-    
+
     while (lo < hi) {
         int16_t t = *lo;
         *lo = *hi;
@@ -793,8 +804,8 @@ int32Read(void *pvt, asynUser *pasynUser, epicsInt32 *value)
             status = cmdWriteRead (pdpvt, pasynUser, 1, &nRead);
             *value = nRead;
             if (status == asynSuccess) {
-                if ((nRead < 3)
-                 || ((pdpvt->replyPacket.args[0] 
+                if ((nRead < 4)
+                 || ((pdpvt->replyPacket.args[0]
                                             == pdpvt->acquisitionPOSIXseconds)
                   && (pdpvt->replyPacket.args[1] != pdpvt->acquisitionTicks))) {
                     /* New waveform not available */

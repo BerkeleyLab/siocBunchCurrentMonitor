@@ -94,6 +94,15 @@ record(longout, "$(P)$(R)squelchPPM") {
 #
 # Waveforms
 #
+record(waveform, "$(P)$(R)bunchNumbers") {
+    field(DESC, "X-axis waveform")
+    field(DTYP, "asynInt16ArrayIn")
+    field(INP,  "@asyn($(PORT), 0xF000, 1)")
+    field(NELM, "$(BCM_BUNCHES_PER_TURN)")
+    field(FTVL, "SHORT")
+    field(SCAN, "Passive")
+    field(PINI, "YES")
+}
 record(longin, "$(P)$(R)waveformPoll_") {
     field(DESC, "Poll for new waveform data")
     field(DTYP, "asynInt32")
@@ -118,14 +127,14 @@ record(waveform, "$(P)$(R)SROC_WF") {
     field(FTVL, "SHORT")
     field(SCAN, "I/O Intr")
 }
-record(waveform, "$(P)$(R)bunchNumbers") {
-    field(DESC, "X-axis waveform")
+record(waveform, "$(P)$(R)Peaks_WF") {
+    field(DESC, "Peak locations")
     field(DTYP, "asynInt16ArrayIn")
-    field(INP,  "@asyn($(PORT), 0xF000, 1)")
-    field(NELM, "$(BCM_BUNCHES_PER_TURN)")
+    field(TSE,  "-2")
+    field(INP,  "@asyn($(PORT), 0xF203, 1)")
+    field(NELM, "$(BCM_SAMPLES_PER_TURN)")
     field(FTVL, "SHORT")
-    field(SCAN, "Passive")
-    field(PINI, "YES")
+    field(SCAN, "I/O Intr")
 }
 
 #
@@ -135,13 +144,6 @@ record(longin, "$(P)$(R)evrStatus_") {
     field(DESC, "EVR status bits")
     field(DTYP, "asynInt32")
     field(INP,  "@asyn($(PORT), 0x2112, 0)")
-    field(SCAN, "I/O Intr")
-    field(TSE,  "-2")
-}
-record(longin, "$(P)$(R)rfadcStatus_") {
-    field(DESC, "RF ADC status bits")
-    field(DTYP, "asynInt32")
-    field(INP,  "@asyn($(PORT), 0x2013, 0)")
     field(SCAN, "I/O Intr")
     field(TSE,  "-2")
 }
