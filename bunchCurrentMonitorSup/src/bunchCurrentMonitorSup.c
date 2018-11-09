@@ -78,8 +78,8 @@
  */
 #define ACQ_STATUS_CLIPPING(a)          (0x1 << (2*(a)))
 #define ACQ_STATUS_OVER_VOLTAGE(a)      (0x2 << (2*(a)))
-#define ACQSTATUS_FOLLOWS_INJECTION     0x10000
-#define ACQ_STATUS_TILE_PLL_LOCKED(t)   (0x1 << (12+(t)))
+#define ACQSTATUS_FOLLOWS_INJECTION     0x80000000
+#define ACQ_STATUS_TILE_PLL_LOCKED(t)   (0x1 << (16+(t)))
 
 /*
  * Links to lower port
