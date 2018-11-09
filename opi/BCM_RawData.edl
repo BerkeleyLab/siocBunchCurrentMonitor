@@ -1,0 +1,155 @@
+4 0 1
+beginScreenProperties
+major 4
+minor 0
+release 1
+x 15
+y 281
+w 1600
+h 560
+font "helvetica-medium-r-18.0"
+ctlFont "helvetica-medium-r-12.0"
+btnFont "helvetica-bold-r-14.0"
+fgColor index 0
+bgColor index 3
+textColor index 0
+ctlFgColor1 index 1
+ctlFgColor2 index 7
+ctlBgColor1 index 19
+ctlBgColor2 index 21
+topShadowColor index 2
+botShadowColor index 0
+title "Bunch Current Monitor"
+endScreenProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 500
+y 6
+w 600
+h 28
+font "helvetica-medium-r-24.0"
+fontAlign "center"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "Bunch Current Monitor Raw Data"
+}
+endObjectProperties
+
+# (X-Y Graph)
+object xyGraphClass
+beginObjectProperties
+major 4
+minor 8
+release 0
+# Geometry
+x 2
+y 34
+w 1596
+h 520
+# Appearance
+border
+autoScaleBothDirections
+xLabel "Sample (~25 ps/sample)"
+fgColor index 14
+bgColor index 7
+gridColor index 10
+font "helvetica-medium-r-12.0"
+# Operating Modes
+nPts 2
+# X axis properties
+showXAxis
+xAxisSrc "fromUser"
+xMin 0
+xMax 10496
+xShowLabelGrid
+# Y axis properties
+showYAxis
+yAxisSrc "AutoScale"
+yMax 1
+yShowLabelGrid
+# Y2 axis properties
+y2AxisSrc "AutoScale"
+y2Max 1
+# Trace Properties
+numTraces 2
+yPv {
+  0 "$(P)$(R):ADC_WF"
+  1 "$(P)$(R):Peaks_WF"
+}
+plotStyle {
+  1 "needle"
+}
+ySigned {
+  0 1
+  1 1
+}
+plotColor {
+  0 index 21
+  1 index 16
+}
+endObjectProperties
+
+# (Group)
+object activeGroupClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 191
+y 14
+w 135
+h 16
+
+beginGroup
+
+# (Text Update)
+object TextupdateClass
+beginObjectProperties
+major 10
+minor 0
+release 0
+x 226
+y 14
+w 100
+h 14
+controlPv "$(P)$(R):MaximumADC"
+displayMode "decimal"
+fgColor index 14
+fgAlarm
+bgColor index 2
+fill
+font "helvetica-medium-r-14.0"
+fontAlign "right"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 191
+y 14
+w 31
+h 16
+font "helvetica-medium-r-14.0"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "Max:"
+}
+autoSize
+endObjectProperties
+
+endGroup
+
+endObjectProperties
+

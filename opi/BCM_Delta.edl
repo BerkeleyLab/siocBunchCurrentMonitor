@@ -1,0 +1,129 @@
+4 0 1
+beginScreenProperties
+major 4
+minor 0
+release 1
+x 70
+y 396
+w 1110
+h 570
+font "helvetica-medium-r-18.0"
+ctlFont "helvetica-medium-r-12.0"
+btnFont "helvetica-bold-r-14.0"
+fgColor index 0
+bgColor index 3
+textColor index 0
+ctlFgColor1 index 1
+ctlFgColor2 index 7
+ctlBgColor1 index 19
+ctlBgColor2 index 21
+topShadowColor index 2
+botShadowColor index 0
+title "Bunch Current Monitor"
+endScreenProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 0
+y 5
+w 1110
+h 28
+font "helvetica-medium-r-24.0"
+fontAlign "center"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "Bunch Current Monitor $(A)"
+}
+endObjectProperties
+
+# (X-Y Graph)
+object xyGraphClass
+beginObjectProperties
+major 4
+minor 8
+release 0
+# Geometry
+x 2
+y 34
+w 1106
+h 525
+# Appearance
+border
+autoScaleBothDirections
+xLabel "Bunch"
+yLabel "mA"
+fgColor index 14
+bgColor index 7
+gridColor index 10
+font "helvetica-medium-r-12.0"
+# Operating Modes
+nPts 0
+# X axis properties
+showXAxis
+xAxisSrc "fromUser"
+xMin 0
+xMax 330
+xShowLabelGrid
+# Y axis properties
+showYAxis
+yAxisSrc "fromUser"
+yMin -0.5
+yMax 0.5
+yShowLabelGrid
+yAxisSmoothing 1
+# Y2 axis properties
+y2AxisSrc "AutoScale"
+y2Max 1
+# Trace Properties
+numTraces 1
+xPv {
+  0 "$(P)$(R):bunchNumbers"
+}
+yPv {
+  0 "$(P)$(R):BunchQ$(W)_WF"
+}
+plotStyle {
+  0 "needle"
+}
+lineThickness {
+  0 2
+}
+plotUpdateMode {
+  0 "xOrY"
+}
+plotColor {
+  0 index 21
+}
+endObjectProperties
+
+# (Text Monitor)
+object activeXTextDspClass:noedit
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 3
+y 14
+w 200
+h 16
+controlPv "$(P)$(R):Bunch$(Q)_SI"
+font "helvetica-medium-r-14.0"
+fgColor index 14
+fgAlarm
+bgColor index 19
+useDisplayBg
+autoHeight
+limitsFromDb
+nullColor index 7
+useHexPrefix
+useAlarmBorder
+newPos
+objType "monitors"
+endObjectProperties
+
