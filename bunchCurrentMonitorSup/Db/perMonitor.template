@@ -169,6 +169,22 @@ record(waveform, "$(P)$(R)BunchQinj_WF") {
 }
 
 #
+# Scale factor
+#
+record(ao, "$(P)$(R)beamCurrent") {
+    field(DESC, "Scaling for $(P)$(R)BunchQ_WF")
+    field(SCAN, "1 second")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT), 0xF103, 1)")
+    field(OMSL, "closed_loop")
+    field(DOL,  "SR:DCCT")
+    field(EGU,  "mA")
+    field(LINR, "SLOPE")
+    field(ESLO, "1e-6")
+    field(PREC, "4")
+}
+
+#
 # FPGA system monitoring
 #
 record(longin, "$(P)$(R)evrStatus_") {
