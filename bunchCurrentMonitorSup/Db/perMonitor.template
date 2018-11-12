@@ -1,3 +1,7 @@
+#
+# Trigger a system monitor readback
+# Has side effect of informing FPGA of acquisition size
+#
 record (bi, "$(P)$(R)sysmonTrig_") {
     field(DESC, "Trigger system monitor readback")
     field(DTYP, "asynInt32")
@@ -145,6 +149,7 @@ record(waveform, "$(P)$(R)BunchQ_WF") {
     field(FTVL, "FLOAT")
     field(EGU,  "mA")
     field(SCAN, "I/O Intr")
+    field(FLNK, "$(P)$(R)BunchQ_SI")
 }
 record(waveform, "$(P)$(R)BunchQdelta_WF") {
     field(DESC, "Change in per-bunch charge")
@@ -166,6 +171,22 @@ record(waveform, "$(P)$(R)BunchQinj_WF") {
     field(EGU,  "mA")
     field(SCAN, "I/O Intr")
     field(FLNK, "$(P)$(R)BunchQinj_SI")
+}
+
+#
+# User-readable time stamps
+#
+record(stringin, "$(P)$(R)BunchQinj_SI") {
+    field(DESC, "Time of most recent injection acq")
+    field(DTYP, "Soft Timestamp")
+    field(INP,  "@%Y-%m-%d %H:%M:%S.%03f")
+    field(TSEL, "$(P)$(R)BunchQinj_WF.TIME")
+}
+record(stringin, "$(P)$(R)BunchQ_SI") {
+    field(DESC, "Time of most recent acquisition")
+    field(DTYP, "Soft Timestamp")
+    field(INP,  "@%Y-%m-%d %H:%M:%S.%03f")
+    field(TSEL, "$(P)$(R)ADC_WF.TIME")
 }
 
 #

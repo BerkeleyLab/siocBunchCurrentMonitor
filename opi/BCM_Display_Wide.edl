@@ -4,7 +4,7 @@ major 4
 minor 0
 release 1
 x 11
-y 23
+y 45
 w 1900
 h 600
 font "helvetica-medium-r-18.0"
@@ -80,29 +80,6 @@ plotColor {
 }
 endObjectProperties
 
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 936
-y 34
-w 92
-h 21
-font "helvetica-bold-r-18.0"
-fgColor index 35
-bgColor index 19
-useDisplayBg
-visPv "$(P)$(R):adcClipping"
-visMin "1"
-visMax "2"
-value {
-  "CLIPPING!"
-}
-autoSize
-endObjectProperties
-
 # (Related Display)
 object relatedDisplayClass
 beginObjectProperties
@@ -141,29 +118,6 @@ symbols {
   3 "A=Change,Q=Q,W=delta"
   4 "A=Injection,Q=Qinj,W=inj"
 }
-endObjectProperties
-
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 1550
-y 5
-w 314
-h 21
-font "helvetica-bold-r-18.0"
-fgColor index 20
-bgColor index 19
-useDisplayBg
-visPv "$(P)$(R):evrLossOfLock"
-visMin "1"
-visMax "2"
-value {
-  "LOST TIMING SYNCHRONIZATION!"
-}
-autoSize
 endObjectProperties
 
 # (Static Text)
@@ -264,5 +218,97 @@ useHexPrefix
 useAlarmBorder
 newPos
 objType "monitors"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 1129
+y 37
+w 210
+h 21
+font "helvetica-bold-r-18.0"
+fgColor index 20
+bgColor index 19
+useDisplayBg
+visPv "$(P)$(R)ADC_1:overVoltage"
+visMin "1"
+visMax "2"
+value {
+  "ADC 1 OVER VOLTAGE"
+}
+autoSize
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 908
+y 37
+w 210
+h 21
+font "helvetica-bold-r-18.0"
+fgColor index 20
+bgColor index 19
+useDisplayBg
+visPv "$(P)$(R)ADC_0:overVoltage"
+visMin "1"
+visMax "2"
+value {
+  "ADC 0 OVER VOLTAGE"
+}
+autoSize
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 795
+y 37
+w 103
+h 21
+font "helvetica-bold-r-18.0"
+fgColor index 35
+bgColor index 19
+useDisplayBg
+visPv "$(P)$(R)AD_1:clipping"
+visMin "1"
+visMax "2"
+value {
+  "ADC 1 CLIP"
+}
+autoSize
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 681
+y 37
+w 103
+h 21
+font "helvetica-bold-r-18.0"
+fgColor index 35
+bgColor index 19
+useDisplayBg
+visPv "$(P)$(R)ADC_0:clipping"
+visMin "1"
+visMax "2"
+value {
+  "ADC 0 CLIP"
+}
+autoSize
 endObjectProperties
 

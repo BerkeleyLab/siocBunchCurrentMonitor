@@ -17,6 +17,7 @@
 #include <asynCommonSyncIO.h>
 #include <asynStandardInterfaces.h>
 #include "bcmProtocol.h"
+#include "config.h"
 
 /*
  * Local ASYN subaddress
@@ -46,11 +47,6 @@
 #define COMMAND_RETRY_LIMIT 4
 
 /*
- * Nominal EVR tick interval
- */
-#define NOMINAL_SECONDS_PER_EVR_TICK   (1.0/(499.64e6/4))
-
-/*
  * POSIX time to EPICS time
  */
 #define POSIX_SECONDS_AT_EPICS_EPOCH 631152000
@@ -68,13 +64,12 @@
 /*
  * Constrain index to value range
  */
-#define WRAP_SAMPLE_INDEX(ix) (((ix)+pdpvt->samplesPerTurn)%pdpvt->samplesPerTurn)
+#define WRAP_SAMPLE_INDEX(ix) (((ix)+CFG_SAMPLES_PER_PASS)%CFG_SAMPLES_PER_PASS)
 
 /*
  * Option bits
  */
 #define OPTION_NEGATE                   0x1
-#define OPTION_FIRST_BUCKET_IS_ZERO     0x2
 
 /*
  * Bits in acquisitionStatus
@@ -97,7 +92,7 @@ typedef struct portLink {
 } portLink;
 
 /* BCM_CONFIG -- set as appropriate */
-#define SAMPLES_PER_BUCKET (pdpvt->samplesPerTurn / pdpvt->bunchesPerTurn)
+#define SAMPLES_PER_BUCKET (CFG_SAMPLES_PER_PASS / CFG_BUNCHES_PER_TURN)
 
 /*
  * Driver private storage
@@ -118,10 +113,8 @@ typedef struct drvPvt {
     /*
      * Local state
      */
-    int             squelch;
-    int             bunchesPerTurn;
-    int             samplesPerTurn;
     int             options;
+    int             squelch;
     int             triggerDelay;
     int             triggerLevel;
 
@@ -135,6 +128,7 @@ typedef struct drvPvt {
     /*
      * Waveforms
      */
+    int             noInterleave;
     epicsUInt32     acquisitionPOSIXseconds;
     epicsUInt32     acquisitionTicks;
     epicsUInt16     waveformNumber;
@@ -320,7 +314,7 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
         float32ArrayInterrupt->pasynUser->timestamp = pdpvt->whenAcquired;
         float32ArrayInterrupt->callback(float32ArrayInterrupt->userPvt,
                                         float32ArrayInterrupt->pasynUser,
-                                        buf, pdpvt->bunchesPerTurn);
+                                        buf, CFG_BUNCHES_PER_TURN);
     }
     pasynManager->interruptEnd(pdpvt->asynInterfaces.float32ArrayInterruptPvt);
 
@@ -342,7 +336,7 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
         int16ArrayInterrupt->pasynUser->timestamp = pdpvt->whenAcquired;
         int16ArrayInterrupt->callback(int16ArrayInterrupt->userPvt,
                                       int16ArrayInterrupt->pasynUser,
-                                      buf, pdpvt->samplesPerTurn);
+                                      buf, CFG_SAMPLES_PER_PASS);
     }
     pasynManager->interruptEnd(pdpvt->asynInterfaces.int16ArrayInterruptPvt);
 
@@ -411,17 +405,17 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
     int peakValue = -100000;
     int indexOfPeak = 0;
     int totalCount = 0;
-    int halfWidthMax = (pdpvt->samplesPerTurn / pdpvt->bunchesPerTurn) / 3;
+    int halfWidthMax = (CFG_SAMPLES_PER_PASS / CFG_BUNCHES_PER_TURN) / 3;
     int searchHalfwidth = halfWidthMax / 2;
     int i;
 
     /* Find peak, remove DC offset */
     pdpvt->peakADC = 0;
-    for (i = 0 ; i < pdpvt->samplesPerTurn ; i++) {
+    for (i = 0 ; i < CFG_SAMPLES_PER_PASS ; i++) {
         sum += pdpvt->rawADC[i];
     }
-    sum /= pdpvt->samplesPerTurn;
-    for (i = 0 ; i < pdpvt->samplesPerTurn ; i++) {
+    sum /= CFG_SAMPLES_PER_PASS;
+    for (i = 0 ; i < CFG_SAMPLES_PER_PASS ; i++) {
         int a = pdpvt->rawADC[i];
         int v = a - sum;
         if (a > pdpvt->peakADC) pdpvt->peakADC = a;
@@ -433,12 +427,12 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
             indexOfPeak = i;
         }
     }
-    memset (pdpvt->peakLocation, 0, sizeof(*pdpvt->peakLocation) * pdpvt->samplesPerTurn);
+    memset (pdpvt->peakLocation, 0, sizeof(*pdpvt->peakLocation) * CFG_SAMPLES_PER_PASS);
     asynPrint(pasynUser, ASYN_TRACEIO_DRIVER, "peakValue: %d  Index: %d\n",
                                                             peakValue, indexOfPeak);
     if (peakValue < MINIMUM_CUTOFF) {
-        for (i = 0 ; i < pdpvt->bunchesPerTurn ; i++)
-            memset (pdpvt->bunchQ, 0, sizeof(*pdpvt->bunchQ) * pdpvt->bunchesPerTurn);
+        for (i = 0 ; i < CFG_BUNCHES_PER_TURN ; i++)
+            memset (pdpvt->bunchQ, 0, sizeof(*pdpvt->bunchQ) * CFG_BUNCHES_PER_TURN);
     }
     else {
         int bucketOfPeak = indexOfPeak / SAMPLES_PER_BUCKET;
@@ -451,9 +445,9 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
          * Sum samples around peaks
          */
         if (cutoff < MINIMUM_CUTOFF) cutoff = MINIMUM_CUTOFF;
-        for (i = 0 ; i < pdpvt->bunchesPerTurn ; i++) {
+        for (i = 0 ; i < CFG_BUNCHES_PER_TURN ; i++) {
             int ix, j, s;
-            int b = (i + bucketOfPeak) % pdpvt->bunchesPerTurn;
+            int b = (i + bucketOfPeak) % CFG_BUNCHES_PER_TURN;
             int nominalCenter = WRAP_SAMPLE_INDEX(indexOfPeak +
                                                        (i * SAMPLES_PER_BUCKET));
             int actualCenter = nominalCenter;
@@ -523,7 +517,7 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
         else
             scaleFactor = pdpvt->beamCurrent / (totalCount * 1e6);
         pdpvt->maxQ = 0;
-        for (i = 0 ; i < pdpvt->bunchesPerTurn ; i++) {
+        for (i = 0 ; i < CFG_BUNCHES_PER_TURN ; i++) {
             pdpvt->bunchQdelta[i] = (pdpvt->bunchQ[i] - pdpvt->bunchQprev[i]);
             pdpvt->bunchQprev[i] = pdpvt->bunchQ[i];
             pdpvt->bunchQ[i] *= scaleFactor;
@@ -540,24 +534,26 @@ static asynStatus
 readWaveforms(drvPvt *pdpvt, asynUser *pasynUser, int nRead)
 {
     asynStatus status;
-    int destIdx = 0;
+    int readOffset = nRead, destIdx = 0;
 
     pdpvt->acquisitionPOSIXseconds = pdpvt->replyPacket.args[0];
     pdpvt->acquisitionTicks = pdpvt->replyPacket.args[1];
     pdpvt->acquisitionStatus = pdpvt->replyPacket.args[2];
     for (;;) {
         int srcIdx = 3;
-        while ((srcIdx < nRead) && (destIdx < pdpvt->samplesPerTurn)) {
+        while ((srcIdx < nRead) && (readOffset < CFG_SAMPLES_PER_PASS)) {
             epicsUInt32 v = pdpvt->replyPacket.args[srcIdx];
-            pdpvt->rawADC[destIdx] = v;
+            pdpvt->rawADC[destIdx] = pdpvt->options & OPTION_NEGATE ? -v : v;
             pdpvt->rawSROC[destIdx] = v >> 16;
             srcIdx++;
-            destIdx++;
+            readOffset++;
+            destIdx += pdpvt->noInterleave ? 1 : CFG_INTERLEAVE_STRIDE;
+            destIdx = WRAP_SAMPLE_INDEX(destIdx);
         }
-        if (destIdx == pdpvt->samplesPerTurn) {
+        if (readOffset == CFG_SAMPLES_PER_PASS) {
             break;
         }
-        pdpvt->commandPacket.args[0] = destIdx;
+        pdpvt->commandPacket.args[0] = readOffset;
         status = cmdWriteRead (pdpvt, pasynUser, 1, &nRead);
         if (status != asynSuccess) return status;
         if (nRead <= 3) {
@@ -584,7 +580,7 @@ setTimeStamp(epicsTimeStamp *ts, drvPvt *pdpvt, asynStatus status)
     if (status == asynSuccess) {
         ts->secPastEpoch = pdpvt->replyPacket.args[0] -
                                                    POSIX_SECONDS_AT_EPICS_EPOCH;
-        ts->nsec = pdpvt->replyPacket.args[1] * (NOMINAL_SECONDS_PER_EVR_TICK * 1e9);
+        ts->nsec = pdpvt->replyPacket.args[1] * (1e9/CFG_NOMINAL_EVR_TICKS_PER_SECOND);
     }
     else {
         epicsTimeGetCurrent(ts);
@@ -618,8 +614,8 @@ rotateBuffer(int16_t *buf, int shift, int size)
 static void
 rotateBuffers(drvPvt *pdpvt, int shift)
 {
-    rotateBuffer(pdpvt->rawADC, shift, pdpvt->samplesPerTurn);
-    rotateBuffer(pdpvt->rawSROC, shift, pdpvt->samplesPerTurn);
+    rotateBuffer(pdpvt->rawADC, shift, CFG_SAMPLES_PER_PASS);
+    rotateBuffer(pdpvt->rawSROC, shift, CFG_SAMPLES_PER_PASS);
 }
 
 /*
@@ -630,7 +626,7 @@ rotateBuffers(drvPvt *pdpvt, int shift)
 static int
 findTrigger(drvPvt *pdpvt)
 {
-    int idx = 0, limit = pdpvt->samplesPerTurn + (pdpvt->samplesPerTurn / 2);
+    int idx = 0, limit = CFG_SAMPLES_PER_PASS + (CFG_SAMPLES_PER_PASS / 2);
     int threshold = pdpvt->triggerLevel - TRIGGER_HYSTERESIS;;
 
     while (pdpvt->rawSROC[WRAP_SAMPLE_INDEX(idx)] > threshold) {
@@ -749,7 +745,7 @@ int32Write(void *pvt, asynUser *pasynUser, epicsInt32 value)
 
     case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_TRIGGER_DELAY:
         if (value < 0)
-            value = pdpvt->samplesPerTurn - (-value % pdpvt->samplesPerTurn);
+            value = CFG_SAMPLES_PER_PASS - (-value % CFG_SAMPLES_PER_PASS);
         pdpvt->triggerDelay = WRAP_SAMPLE_INDEX(value);
         break;
 
@@ -792,8 +788,10 @@ int32Read(void *pvt, asynUser *pasynUser, epicsInt32 *value)
     idx = address & BCM_PROTOCOL_CMD_MASK_IDX;
     switch (ahi) {
     case BCM_PROTOCOL_CMD_HI_SYSMON:
+        /* Has side effect of informing FPGA of acquisition size */
         pdpvt->commandPacket.command = address;
-        status = cmdWriteRead (pdpvt, pasynUser, 0, &nRead);
+        pdpvt->commandPacket.args[0] = CFG_SAMPLES_PER_PASS;
+        status = cmdWriteRead (pdpvt, pasynUser, 1, &nRead);
         processMonitorPacket(pdpvt, status, nRead);
         *value = 0;
         break;
@@ -874,14 +872,13 @@ static asynFloat32Array float32ArrayMethods = { NULL, NULL };
 static asynStatus
 asynInt16ArrayRead(void *pvt, asynUser *pasynUser, epicsInt16 *value, size_t n, size_t *nIn)
 {
-    drvPvt *pdpvt = (drvPvt *)pvt;
     int i;
     int address;
     asynStatus status;
 
-    if (n != pdpvt->bunchesPerTurn) {
+    if (n != CFG_BUNCHES_PER_TURN) {
         epicsSnprintf(pasynUser->errorMessage, pasynUser->errorMessageSize,
-                       "Incorrect NELM -- should be %d", pdpvt->bunchesPerTurn);
+                       "Incorrect NELM -- should be %d", CFG_BUNCHES_PER_TURN);
         return asynError;
     }
     if ((status = pasynManager->getAddr(pasynUser, &address)) != asynSuccess)
@@ -891,8 +888,9 @@ asynInt16ArrayRead(void *pvt, asynUser *pasynUser, epicsInt16 *value, size_t n, 
                      "Invalid address %#x -- should be %#x", address, A_HI_IOC);
         return asynError;
     }
-    for (i = 0 ; i < pdpvt->bunchesPerTurn ; i++)
-        *value++ = i + ((pdpvt->options & OPTION_FIRST_BUCKET_IS_ZERO) ? 0 : 1);
+    for (i = 0 ; i < CFG_BUNCHES_PER_TURN ; i++) {
+        *value++ = i + CFG_FIRST_BUNCH_NUMBER;
+    }
     *nIn = n;
     return asynSuccess;
 }
@@ -982,8 +980,7 @@ setLink(portLink *link, drvPvt *pdpvt, const char *ext, const char *hostInfo, in
 
 static void
 bunchCurrentMonitorConfigure(const char *portName, const char *hostName,
-                             int priority, int bunchesPerTurn,
-                             int samplesPerTurn, int options)
+                             int priority, int options)
 {
     drvPvt *pdpvt;
     asynStandardInterfaces *pInterfaces;
@@ -992,37 +989,23 @@ bunchCurrentMonitorConfigure(const char *portName, const char *hostName,
     int hostNameLen;
 
     /*
-     * Sanity check
-     */
-    if ((bunchesPerTurn <= 30)
-     || (bunchesPerTurn > 200000)
-     || (samplesPerTurn > 200000)
-     || (samplesPerTurn <= bunchesPerTurn)
-     || ((samplesPerTurn % bunchesPerTurn) != 0)) {
-        printf("Bad bunches and/or samples per turn.\n");
-        return;
-    }
-
-    /*
      * Set up local storage
      */
     pdpvt = (drvPvt *)callocMustSucceed(1, sizeof(drvPvt), portName);
     pdpvt->portName = epicsStrDup(portName);
     if (priority == 0) priority = epicsThreadPriorityMedium;
-    pdpvt->bunchesPerTurn = bunchesPerTurn;
-    pdpvt->samplesPerTurn = samplesPerTurn;
     pdpvt->options = options;
-    pdpvt->rawADC = (epicsInt16 *)callocMustSucceed(pdpvt->samplesPerTurn,
+    pdpvt->rawADC = (epicsInt16 *)callocMustSucceed(CFG_SAMPLES_PER_PASS,
                                                 sizeof(epicsInt16), portName);
-    pdpvt->rawSROC = (epicsInt16 *)callocMustSucceed(pdpvt->samplesPerTurn,
+    pdpvt->rawSROC = (epicsInt16 *)callocMustSucceed(CFG_SAMPLES_PER_PASS,
                                                 sizeof(epicsInt16), portName);
-    pdpvt->peakLocation = (epicsInt16*)callocMustSucceed(pdpvt->samplesPerTurn,
+    pdpvt->peakLocation = (epicsInt16*)callocMustSucceed(CFG_SAMPLES_PER_PASS,
                                                 sizeof(epicsInt16), portName);
-    pdpvt->bunchQ = (epicsFloat32*)callocMustSucceed(pdpvt->bunchesPerTurn,
+    pdpvt->bunchQ = (epicsFloat32*)callocMustSucceed(CFG_BUNCHES_PER_TURN,
                                                 sizeof(epicsFloat32), portName);
-    pdpvt->bunchQprev = (epicsFloat32*)callocMustSucceed(pdpvt->bunchesPerTurn,
+    pdpvt->bunchQprev = (epicsFloat32*)callocMustSucceed(CFG_BUNCHES_PER_TURN,
                                                 sizeof(epicsFloat32), portName);
-    pdpvt->bunchQdelta = (epicsFloat32*)callocMustSucceed(pdpvt->bunchesPerTurn,
+    pdpvt->bunchQdelta = (epicsFloat32*)callocMustSucceed(CFG_BUNCHES_PER_TURN,
                                                 sizeof(epicsFloat32), portName);
     pdpvt->pasynUser= pasynManager->createAsynUser(NULL, NULL);
 
@@ -1089,23 +1072,17 @@ bunchCurrentMonitorConfigure(const char *portName, const char *hostName,
 static const iocshArg bunchCurrentMonitorConfigureArg0 = { "port",iocshArgString};
 static const iocshArg bunchCurrentMonitorConfigureArg1 = { "host",iocshArgString};
 static const iocshArg bunchCurrentMonitorConfigureArg2 = { "priority",iocshArgInt};
-static const iocshArg bunchCurrentMonitorConfigureArg3 = { "bunchesPerTurn",iocshArgInt};
-static const iocshArg bunchCurrentMonitorConfigureArg4 = { "samplesPerTurn",iocshArgInt};
-static const iocshArg bunchCurrentMonitorConfigureArg5 = { "options",iocshArgInt};
+static const iocshArg bunchCurrentMonitorConfigureArg3 = { "options",iocshArgInt};
 static const iocshArg *bunchCurrentMonitorConfigureArgs[] = {
                     &bunchCurrentMonitorConfigureArg0,
                     &bunchCurrentMonitorConfigureArg1,
                     &bunchCurrentMonitorConfigureArg2,
-                    &bunchCurrentMonitorConfigureArg3,
-                    &bunchCurrentMonitorConfigureArg4,
-                    &bunchCurrentMonitorConfigureArg5 };
+                    &bunchCurrentMonitorConfigureArg3 };
 static const iocshFuncDef bunchCurrentMonitorConfigureFuncDef =
-      {"bunchCurrentMonitorConfigure",6,bunchCurrentMonitorConfigureArgs};
+      {"bunchCurrentMonitorConfigure", 4, bunchCurrentMonitorConfigureArgs};
 static void bunchCurrentMonitorConfigureCallFunc(const iocshArgBuf *args)
 {
-    bunchCurrentMonitorConfigure(args[0].sval, args[1].sval,
-                                 args[2].ival, args[3].ival,
-                                 args[4].ival, args[5].ival);
+    bunchCurrentMonitorConfigure(args[0].sval, args[1].sval, args[2].ival, args[3].ival);
 }
 
 static void

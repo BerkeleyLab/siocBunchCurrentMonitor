@@ -37,7 +37,6 @@ struct bcmPacket {
 
 #define BCM_PROTOCOL_CMD_HI_LONGOUT          0x1000
 # define BCM_PROTOCOL_CMD_LONGOUT_SINGLE_PASS            0x00
-# define BCM_PROTOCOL_CMD_LONGOUT_NO_INTERLEAVE          0x01
 
 #define BCM_PROTOCOL_CMD_HI_SYSMON           0x2000
 # define BCM_PROTOCOL_CMD_SYSMON_LO_INT32       0x0000

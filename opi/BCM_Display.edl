@@ -3,8 +3,8 @@ beginScreenProperties
 major 4
 minor 0
 release 1
-x 228
-y 334
+x 106
+y 22
 w 1110
 h 600
 font "helvetica-medium-r-18.0"
@@ -62,10 +62,10 @@ y2Max 1
 # Trace Properties
 numTraces 1
 xPv {
-  0 "$(P)$(R):bunchNumbers"
+  0 "$(P)$(R)bunchNumbers"
 }
 yPv {
-  0 "$(P)$(R):BunchQ_WF"
+  0 "$(P)$(R)BunchQ_WF"
 }
 plotStyle {
   0 "needle"
@@ -91,7 +91,7 @@ x 3
 y 38
 w 200
 h 16
-controlPv "$(P)$(R):BunchQ_SI"
+controlPv "$(P)$(R)BunchQ_SI"
 font "helvetica-medium-r-14.0"
 fgColor index 14
 fgAlarm
@@ -149,7 +149,7 @@ x 250
 y 38
 w 70
 h 14
-controlPv "$(P)$(R):MaximumQ"
+controlPv "$(P)$(R)MaximumQ"
 fgColor index 14
 fgAlarm
 bgColor index 2
@@ -167,19 +167,19 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 542
-y 34
-w 92
+x 333
+y 35
+w 103
 h 21
 font "helvetica-bold-r-18.0"
 fgColor index 35
 bgColor index 19
 useDisplayBg
-visPv "$(P)$(R):adcClipping"
+visPv "$(P)$(R)ADC_0:clipping"
 visMin "1"
 visMax "2"
 value {
-  "CLIPPING!"
+  "ADC 0 CLIP"
 }
 autoSize
 endObjectProperties
@@ -230,29 +230,6 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 901
-y 5
-w 199
-h 21
-font "helvetica-bold-r-18.0"
-fgColor index 20
-bgColor index 19
-useDisplayBg
-visPv "$(P)$(R):evrSynced"
-visMin "0"
-visMax "1"
-value {
-  "EVR heartbeat unsync!"
-}
-autoSize
-endObjectProperties
-
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
 x 350
 y 5
 w 410
@@ -273,19 +250,65 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 776
-y 5
-w 114
+x 447
+y 35
+w 103
+h 21
+font "helvetica-bold-r-18.0"
+fgColor index 35
+bgColor index 19
+useDisplayBg
+visPv "$(P)$(R)AD_1:clipping"
+visMin "1"
+visMax "2"
+value {
+  "ADC 1 CLIP"
+}
+autoSize
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 560
+y 35
+w 210
 h 21
 font "helvetica-bold-r-18.0"
 fgColor index 20
 bgColor index 19
 useDisplayBg
-visPv "$(P)$(R):gtxLocked"
-visMin "0"
-visMax "1"
+visPv "$(P)$(R)ADC_0:overVoltage"
+visMin "1"
+visMax "2"
 value {
-  "EVR Rx fault!"
+  "ADC 0 OVER VOLTAGE"
+}
+autoSize
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 781
+y 35
+w 210
+h 21
+font "helvetica-bold-r-18.0"
+fgColor index 20
+bgColor index 19
+useDisplayBg
+visPv "$(P)$(R)ADC_1:overVoltage"
+visMin "1"
+visMax "2"
+value {
+  "ADC 1 OVER VOLTAGE"
 }
 autoSize
 endObjectProperties

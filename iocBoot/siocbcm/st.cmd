@@ -8,6 +8,7 @@ epicsEnvSet "R" "$(R=BCM:)"
 epicsEnvSet "BCM_ADDRESS" "$(BCM_ADDRESS=131.243.196.168)"
 epicsEnvSet "BCM_BUNCHES_PER_TURN" "$(BCM_BUNCHES_PER_TURN=328)"
 epicsEnvSet "BCM_SAMPLES_PER_TURN" "$(BCM_SAMPLES_PER_TURN=26240)"
+epicsEnvSet "BCM_READOUT_STRIDE" "$(BCM_READOUT_STRIDE=23741)"
 < envPaths
 epicsEnvSet "EPICS_CA_MAX_ARRAY_BYTES" "140000"
 epicsEnvSet "IOCSH_PS1" "$(IOC)> "
@@ -23,7 +24,7 @@ bunchCurrentMonitor_registerRecordDeviceDriver pdbbase
 ###############################################################################
 # Set up ASYN ports
 # Port name, IP address, priority, bunchesPerTurn, samplesPerTurn, options
-bunchCurrentMonitorConfigure("BCM", "$(BCM_ADDRESS)", 0, $(BCM_BUNCHES_PER_TURN), $(BCM_SAMPLES_PER_TURN), 1)
+bunchCurrentMonitorConfigure("BCM", "$(BCM_ADDRESS)", 0, 1)
 asynSetTraceIOMask("BCM_CMD",-1,0x4)
 asynSetTraceMask("BCM_CMD",-1,0x1)
 

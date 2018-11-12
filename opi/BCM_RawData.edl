@@ -80,8 +80,8 @@ y2Max 1
 # Trace Properties
 numTraces 2
 yPv {
-  0 "$(P)$(R):ADC_WF"
-  1 "$(P)$(R):Peaks_WF"
+  0 "$(P)$(R)ADC_WF"
+  1 "$(P)$(R)Peaks_WF"
 }
 plotStyle {
   1 "needle"
@@ -119,7 +119,7 @@ x 226
 y 14
 w 100
 h 14
-controlPv "$(P)$(R):MaximumADC"
+controlPv "$(P)$(R)MaximumADC"
 displayMode "decimal"
 fgColor index 14
 fgAlarm
