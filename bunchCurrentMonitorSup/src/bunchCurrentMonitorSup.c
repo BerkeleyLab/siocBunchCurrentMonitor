@@ -30,6 +30,7 @@
 #  define A_INTERNAL_VALUE_IDX_TRIGGER_DELAY    0x01
 #  define A_INTERNAL_VALUE_IDX_SQUELCH_LEVEL    0x02
 #  define A_INTERNAL_VALUE_IDX_SET_BEAM_CURRENT 0x03
+#  define A_INTERNAL_VALUE_IDX_NO_INTERLEAVE    0x04
 # define A_IOC_LO_POLL_WAVEFORMS            0x200
 #  define A_WAVEFORMS_IDX_ADC                   0x00
 #  define A_WAVEFORMS_IDX_SROC                  0x01
@@ -534,7 +535,7 @@ static asynStatus
 readWaveforms(drvPvt *pdpvt, asynUser *pasynUser, int nRead)
 {
     asynStatus status;
-    int readOffset = nRead, destIdx = 0;
+    int readOffset = 0, destIdx = 0;
 
     pdpvt->acquisitionPOSIXseconds = pdpvt->replyPacket.args[0];
     pdpvt->acquisitionTicks = pdpvt->replyPacket.args[1];
@@ -627,7 +628,7 @@ static int
 findTrigger(drvPvt *pdpvt)
 {
     int idx = 0, limit = CFG_SAMPLES_PER_PASS + (CFG_SAMPLES_PER_PASS / 2);
-    int threshold = pdpvt->triggerLevel - TRIGGER_HYSTERESIS;;
+    int threshold = pdpvt->triggerLevel - TRIGGER_HYSTERESIS;
 
     while (pdpvt->rawSROC[WRAP_SAMPLE_INDEX(idx)] > threshold) {
         if (idx >= limit) {
@@ -656,6 +657,8 @@ processWaveforms(drvPvt *pdpvt, asynUser *pasynUser, asynStatus status)
     if (status == asynSuccess) {
         triggerLocation = findTrigger(pdpvt);
         if (triggerLocation < 0) {
+            epicsSnprintf(pasynUser->errorMessage, pasynUser->errorMessageSize,
+                                                                         "Untriggered");
             status =  asynError;
         }
         else {
@@ -758,6 +761,10 @@ int32Write(void *pvt, asynUser *pasynUser, epicsInt32 value)
         epicsTimeGetCurrent(&pdpvt->whenCurrentUpdated);
         break;
 
+    case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_NO_INTERLEAVE:
+        pdpvt->noInterleave = (value != 0);
+        break;
+
     default:
         if ((address & BCM_PROTOCOL_CMD_MASK_HI)==BCM_PROTOCOL_CMD_HI_LONGOUT) {
             pdpvt->commandPacket.command = address;
@@ -823,9 +830,8 @@ int32Read(void *pvt, asynUser *pasynUser, epicsInt32 *value)
             *value = nRead;
             if (status == asynSuccess) {
                 if ((nRead < 4)
-                 || ((pdpvt->replyPacket.args[0]
-                                            == pdpvt->acquisitionPOSIXseconds)
-                  && (pdpvt->replyPacket.args[1] != pdpvt->acquisitionTicks))) {
+                 || ((pdpvt->replyPacket.args[0] == pdpvt->acquisitionPOSIXseconds)
+                  && (pdpvt->replyPacket.args[1] == pdpvt->acquisitionTicks))) {
                     /* New waveform not available */
                     break;
                 }

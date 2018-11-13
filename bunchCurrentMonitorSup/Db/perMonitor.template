@@ -52,7 +52,7 @@ record(bo, "$(P)$(R)acq:SinglePass") {
 record(bo, "$(P)$(R)acq:NoInterleave") {
     field(DESC, "Disable interleaved acquisition")
     field(DTYP, "asynInt32")
-    field(OUT,  "@asyn($(PORT) 0x1001 0)")
+    field(OUT,  "@asyn($(PORT) 0xF104 0)")
     field(ZNAM, "Interleaved")
     field(ONAM, "Direct")
     info(autosaveFields_pass0, "VAL")
