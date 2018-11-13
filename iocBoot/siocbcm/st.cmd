@@ -8,9 +8,8 @@ epicsEnvSet "R" "$(R=BCM:)"
 epicsEnvSet "BCM_ADDRESS" "$(BCM_ADDRESS=131.243.196.168)"
 epicsEnvSet "BCM_BUNCHES_PER_TURN" "$(BCM_BUNCHES_PER_TURN=328)"
 epicsEnvSet "BCM_SAMPLES_PER_TURN" "$(BCM_SAMPLES_PER_TURN=26240)"
-epicsEnvSet "BCM_READOUT_STRIDE" "$(BCM_READOUT_STRIDE=23741)"
 < envPaths
-epicsEnvSet "EPICS_CA_MAX_ARRAY_BYTES" "140000"
+epicsEnvSet "EPICS_CA_MAX_ARRAY_BYTES" "260000"
 epicsEnvSet "IOCSH_PS1" "$(IOC)> "
 epicsEnvSet "AUTOSAVE_PATH" "$(BCM_AUTOSAVE_PATH=/home/crconfs1/prod/ioc_data/siocbcm/autosave)"
 

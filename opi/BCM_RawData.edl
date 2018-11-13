@@ -4,7 +4,7 @@ major 4
 minor 0
 release 1
 x 15
-y 281
+y 347
 w 1600
 h 560
 font "helvetica-medium-r-18.0"
@@ -67,7 +67,7 @@ nPts 2
 showXAxis
 xAxisSrc "fromUser"
 xMin 0
-xMax 10496
+xMax 26240
 xShowLabelGrid
 # Y axis properties
 showYAxis
@@ -78,21 +78,27 @@ yShowLabelGrid
 y2AxisSrc "AutoScale"
 y2Max 1
 # Trace Properties
-numTraces 2
+numTraces 3
 yPv {
   0 "$(P)$(R)ADC_WF"
   1 "$(P)$(R)Peaks_WF"
+  2 "$(P)$(R)SROC_WF"
 }
 plotStyle {
   1 "needle"
 }
+useY2Axis {
+  2 1
+}
 ySigned {
   0 1
   1 1
+  2 1
 }
 plotColor {
   0 index 21
   1 index 16
+  2 index 30
 }
 endObjectProperties
 

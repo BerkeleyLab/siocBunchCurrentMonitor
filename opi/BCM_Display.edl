@@ -258,7 +258,7 @@ font "helvetica-bold-r-18.0"
 fgColor index 35
 bgColor index 19
 useDisplayBg
-visPv "$(P)$(R)AD_1:clipping"
+visPv "$(P)$(R)ADC_1:clipping"
 visMin "1"
 visMax "2"
 value {

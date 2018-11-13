@@ -31,6 +31,8 @@
 #  define A_INTERNAL_VALUE_IDX_SQUELCH_LEVEL    0x02
 #  define A_INTERNAL_VALUE_IDX_SET_BEAM_CURRENT 0x03
 #  define A_INTERNAL_VALUE_IDX_NO_INTERLEAVE    0x04
+#  define A_INTERNAL_VALUE_IDX_MAXIMUM_ADC      0x05
+#  define A_INTERNAL_VALUE_IDX_MAXIMUM_CHARGE   0x06
 # define A_IOC_LO_POLL_WAVEFORMS            0x200
 #  define A_WAVEFORMS_IDX_ADC                   0x00
 #  define A_WAVEFORMS_IDX_SROC                  0x01
@@ -352,8 +354,12 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
 
         pnode = (interruptNode *)ellNext(&pnode->node);
         switch(float64Interrupt->addr) {
-        case 0:           x = pdpvt->maxQ;                           break;
-        case 1:           x = pdpvt->peakADC;                        break;
+        case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_MAXIMUM_ADC:
+            x = pdpvt->peakADC;
+            break;
+        case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_MAXIMUM_CHARGE:
+            x = pdpvt->maxQ;
+            break;
         default:                                                     continue;
         }
         float64Interrupt->pasynUser->auxStatus = status;
@@ -758,6 +764,7 @@ int32Write(void *pvt, asynUser *pasynUser, epicsInt32 value)
 
     case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_SET_BEAM_CURRENT:
         pdpvt->beamCurrent = value;
+printf("Beam Current %d\n", pdpvt->beamCurrent);
         epicsTimeGetCurrent(&pdpvt->whenCurrentUpdated);
         break;
 
