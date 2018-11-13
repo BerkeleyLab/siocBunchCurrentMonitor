@@ -764,7 +764,6 @@ int32Write(void *pvt, asynUser *pasynUser, epicsInt32 value)
 
     case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_SET_BEAM_CURRENT:
         pdpvt->beamCurrent = value;
-printf("Beam Current %d\n", pdpvt->beamCurrent);
         epicsTimeGetCurrent(&pdpvt->whenCurrentUpdated);
         break;
 

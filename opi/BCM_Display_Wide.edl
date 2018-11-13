@@ -61,10 +61,10 @@ y2Max 1
 # Trace Properties
 numTraces 1
 xPv {
-  0 "$(P)$(R):bunchNumbers"
+  0 "$(P)$(R)bunchNumbers"
 }
 yPv {
-  0 "$(P)$(R):BunchQ_WF"
+  0 "$(P)$(R)BunchQ_WF"
 }
 plotStyle {
   0 "needle"
@@ -183,7 +183,7 @@ x 250
 y 38
 w 70
 h 14
-controlPv "$(P)$(R):MaximumQ"
+controlPv "$(P)$(R)MaximumQ"
 fgColor index 14
 fgAlarm
 bgColor index 2
@@ -205,7 +205,7 @@ x 3
 y 38
 w 200
 h 16
-controlPv "$(P)$(R):BunchQ_SI"
+controlPv "$(P)$(R)BunchQ_SI"
 font "helvetica-medium-r-14.0"
 fgColor index 14
 fgAlarm
@@ -280,7 +280,7 @@ font "helvetica-bold-r-18.0"
 fgColor index 35
 bgColor index 19
 useDisplayBg
-visPv "$(P)$(R)AD_1:clipping"
+visPv "$(P)$(R)ADC_1:clipping"
 visMin "1"
 visMax "2"
 value {
