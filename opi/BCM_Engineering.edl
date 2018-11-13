@@ -4,7 +4,7 @@ major 4
 minor 0
 release 1
 x 737
-y 305
+y 327
 w 640
 h 322
 font "helvetica-medium-r-18.0"
@@ -83,7 +83,7 @@ x 411
 y 32
 w 180
 h 21
-controlPv "$(P)$(R):fpgaSWdate"
+controlPv "$(P)$(R)softwareBuildDate"
 font "helvetica-medium-r-18.0"
 fgColor index 14
 bgColor index 19
@@ -142,7 +142,7 @@ x 99
 y 32
 w 180
 h 21
-controlPv "$(P)$(R):fpgaFWdate"
+controlPv "$(P)$(R)firmwareBuildDate"
 font "helvetica-medium-r-18.0"
 fgColor index 14
 bgColor index 19
@@ -196,7 +196,7 @@ x 537
 y 120
 w 55
 h 21
-controlPv "$(P)$(R):fmc110Temp1"
+controlPv "$(P)$(R)fmc110Temp1"
 format "float"
 font "helvetica-medium-r-18.0"
 fontAlign "right"
@@ -222,7 +222,7 @@ x 537
 y 92
 w 55
 h 21
-controlPv "$(P)$(R):fpgaCoreTemp"
+controlPv "$(P)$(R)fpgaCoreTemp"
 font "helvetica-medium-r-18.0"
 fontAlign "right"
 fgColor index 14
@@ -307,7 +307,7 @@ x 537
 y 148
 w 55
 h 21
-controlPv "$(P)$(R):fmc110Temp2"
+controlPv "$(P)$(R)fmc110Temp2"
 format "float"
 font "helvetica-medium-r-18.0"
 fontAlign "right"
@@ -353,7 +353,7 @@ x 537
 y 176
 w 55
 h 21
-controlPv "$(P)$(R):utTemp1"
+controlPv "$(P)$(R)utTemp1"
 format "float"
 font "helvetica-medium-r-18.0"
 fontAlign "right"
@@ -400,7 +400,7 @@ x 537
 y 204
 w 55
 h 21
-controlPv "$(P)$(R):utTemp2"
+controlPv "$(P)$(R)utTemp2"
 format "float"
 font "helvetica-medium-r-18.0"
 fontAlign "right"
@@ -434,139 +434,6 @@ useDisplayBg
 value {
   "Clock T2"
 }
-endObjectProperties
-
-endGroup
-
-endObjectProperties
-
-# (Group)
-object activeGroupClass
-beginObjectProperties
-major 4
-minor 0
-release 0
-x 416
-y 243
-w 202
-h 68
-
-beginGroup
-
-# (Rectangle)
-object activeRectangleClass
-beginObjectProperties
-major 4
-minor 0
-release 0
-x 416
-y 253
-w 202
-h 58
-lineColor index 14
-fillColor index 19
-endObjectProperties
-
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 496
-y 243
-w 39
-h 21
-font "helvetica-medium-r-18.0"
-fontAlign "center"
-fgColor index 14
-bgColor index 3
-value {
-  "ADC"
-}
-autoSize
-endObjectProperties
-
-# (Group)
-object activeGroupClass
-beginObjectProperties
-major 4
-minor 0
-release 0
-x 418
-y 274
-w 191
-h 22
-
-beginGroup
-
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 418
-y 274
-w 65
-h 20
-font "helvetica-medium-r-18.0"
-fontAlign "right"
-fgColor index 14
-bgColor index 19
-useDisplayBg
-value {
-  "Speed"
-}
-endObjectProperties
-
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 569
-y 274
-w 40
-h 20
-font "helvetica-medium-r-18.0"
-fgColor index 14
-bgColor index 19
-useDisplayBg
-value {
-  "MHz"
-}
-endObjectProperties
-
-# (Text Monitor)
-object activeXTextDspClass:noedit
-beginObjectProperties
-major 4
-minor 7
-release 0
-x 488
-y 274
-w 75
-h 21
-controlPv "$(P)$(R):ADCclockSpeed"
-format "float"
-font "helvetica-medium-r-18.0"
-fontAlign "right"
-fgColor index 14
-fgAlarm
-bgColor index 2
-autoHeight
-precision 2
-nullColor index 7
-useHexPrefix
-useAlarmBorder
-newPos
-objType "monitors"
-endObjectProperties
-
-endGroup
-
 endObjectProperties
 
 endGroup
@@ -670,7 +537,7 @@ x 74
 y 163
 w 55
 h 21
-controlPv "$(P)$(R):utV5_0"
+controlPv "$(P)$(R)utV5_0"
 format "float"
 font "helvetica-medium-r-18.0"
 fontAlign "right"
@@ -717,7 +584,7 @@ x 74
 y 135
 w 55
 h 21
-controlPv "$(P)$(R):utV4_5"
+controlPv "$(P)$(R)utV4_5"
 format "float"
 font "helvetica-medium-r-18.0"
 fontAlign "right"
@@ -764,7 +631,7 @@ x 150
 y 135
 w 55
 h 21
-controlPv "$(P)$(R):utI4_5"
+controlPv "$(P)$(R)utI4_5"
 format "float"
 font "helvetica-medium-r-18.0"
 fontAlign "right"
@@ -791,7 +658,7 @@ x 150
 y 163
 w 55
 h 21
-controlPv "$(P)$(R):utI5_0"
+controlPv "$(P)$(R)utI5_0"
 format "float"
 font "helvetica-medium-r-18.0"
 fontAlign "right"
@@ -851,7 +718,7 @@ x 303
 y 174
 w 55
 h 22
-controlPv "$(P)$(R):fpgaVint"
+controlPv "$(P)$(R)fpgaVint"
 font "helvetica-medium-r-18.0"
 fontAlign "right"
 fgColor index 14
@@ -876,7 +743,7 @@ x 303
 y 146
 w 55
 h 22
-controlPv "$(P)$(R):fpgaVaux"
+controlPv "$(P)$(R)fpgaVaux"
 font "helvetica-medium-r-18.0"
 fontAlign "right"
 fgColor index 14
@@ -941,7 +808,7 @@ x 303
 y 118
 w 55
 h 21
-controlPv "$(P)$(R):fpgaVbram"
+controlPv "$(P)$(R)fpgaVbram"
 font "helvetica-medium-r-18.0"
 fontAlign "right"
 fgColor index 14
@@ -1012,62 +879,6 @@ beginObjectProperties
 major 4
 minor 0
 release 0
-x 11
-y 222
-w 224
-h 24
-
-beginGroup
-
-# (Menu Button)
-object activeMenuButtonClass
-beginObjectProperties
-major 4
-minor 0
-release 0
-x 135
-y 222
-w 100
-h 24
-fgColor index 14
-bgColor index 31
-inconsistentColor index 21
-topShadowColor index 30
-botShadowColor index 32
-controlPv "$(P)$(R):monitorReadback.SCAN"
-font "helvetica-medium-r-14.0"
-endObjectProperties
-
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 11
-y 227
-w 120
-h 17
-font "helvetica-medium-r-14.0"
-fontAlign "right"
-fgColor index 14
-bgColor index 19
-useDisplayBg
-value {
-  "Readback Interval"
-}
-endObjectProperties
-
-endGroup
-
-endObjectProperties
-
-# (Group)
-object activeGroupClass
-beginObjectProperties
-major 4
-minor 0
-release 0
 x 262
 y 225
 w 134
@@ -1105,7 +916,7 @@ x 304
 y 225
 w 70
 h 16
-controlPv "$(P)$(R):beamCurrent"
+controlPv "$(P)$(R)beamCurrent"
 format "gfloat"
 font "helvetica-medium-r-14.0"
 fontAlign "right"
@@ -1164,17 +975,18 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 217
+x 227
 y 285
-w 18
-h 17
+w 31
+h 16
 font "helvetica-medium-r-14.0"
 fgColor index 14
 bgColor index 19
 useDisplayBg
 value {
-  "%"
+  "PPM"
 }
+autoSize
 endObjectProperties
 
 # (Text Control)
@@ -1185,9 +997,9 @@ minor 7
 release 0
 x 174
 y 284
-w 40
+w 50
 h 16
-controlPv "$(P)$(R):squelchLevel"
+controlPv "$(P)$(R)squelchPPM"
 font "helvetica-medium-r-14.0"
 fontAlign "right"
 fgColor index 14
@@ -1248,7 +1060,7 @@ x 174
 y 257
 w 40
 h 17
-controlPv "$(P)$(R):triggerDelay"
+controlPv "$(P)$(R)triggerDelay"
 font "helvetica-medium-r-14.0"
 fontAlign "right"
 fgColor index 14
@@ -1280,6 +1092,89 @@ useDisplayBg
 value {
   "Trigger Delay (Samples)"
 }
+endObjectProperties
+
+endGroup
+
+endObjectProperties
+
+# (Group)
+object activeGroupClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 14
+y 226
+w 167
+h 16
+
+beginGroup
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 14
+y 226
+w 61
+h 16
+font "helvetica-medium-r-14.0"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "ADC AXI"
+}
+autoSize
+endObjectProperties
+
+# (Text Monitor)
+object activeXTextDspClass:noedit
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 78
+y 226
+w 70
+h 16
+controlPv "$(P)$(R)ADC_AXI_CLK"
+format "float"
+font "helvetica-medium-r-14.0"
+fontAlign "right"
+fgColor index 14
+fgAlarm
+bgColor index 2
+autoHeight
+precision 3
+nullColor index 7
+useHexPrefix
+useAlarmBorder
+newPos
+objType "monitors"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 151
+y 226
+w 30
+h 16
+font "helvetica-medium-r-14.0"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "MHz"
+}
+autoSize
 endObjectProperties
 
 endGroup
