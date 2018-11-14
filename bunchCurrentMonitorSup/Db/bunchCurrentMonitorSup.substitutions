@@ -42,7 +42,7 @@ file "perSysmonChan.template"
  { \$(P),\$(R),\$(PORT)    "DAC_AVtt:V", 0x210B,      "V",        1.25e-3,       0,    4,    0,     5,   1.05,   1.15,   1.35,   1.45, MAJOR, MINOR, MINOR, MAJOR, "DAC Analog Vtt voltage" }
  { \$(P),\$(R),\$(PORT)    "DAC_AVtt:I", 0x240B,      "I",         500e-6,       0,    4,    0,     5,   0.00,  0.001,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "DAC Analog Vtt current" }
  { \$(P),\$(R),\$(PORT) "DAC_AVccAUX:V", 0x210C,      "V",        1.25e-3,       0,    4,    0,     5,   1.60,   1.70,   1.90,   2.00, MAJOR, MINOR, MINOR, MAJOR, "DAC auxiliary Vcc supply voltage" }
- { \$(P),\$(R),\$(PORT) "DAC_AVccAUX:I", 0x240C,      "I",         500e-6,       0,    4,    0,     5,   0.00,  0.001,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "DAC auxiliary Vcc supply current" }
+ { \$(P),\$(R),\$(PORT) "DAC_AVccAUX:I", 0x240C,      "I",         500e-6,       0,    4,    0,     5,  -1.00,   0.00,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "DAC auxiliary Vcc supply current" }
  { \$(P),\$(R),\$(PORT)    "ADC_AVcc:V", 0x210D,      "V",        1.25e-3,       0,    4,    0,     5,   0.70,   0.80,   1.05,   1.15, MAJOR, MINOR, MINOR, MAJOR, "ADC Vcc supply voltage" }
  { \$(P),\$(R),\$(PORT)    "ADC_AVcc:I", 0x240D,      "I",         500e-6,       0,    4,    0,     5,   0.05,   0.15,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "ADC Vcc supply current" }
  { \$(P),\$(R),\$(PORT) "ADC_AVccAUX:V", 0x210E,      "V",        1.25e-3,       0,    4,    0,     5,   1.60,   1.70,   1.90,   2.00, MAJOR, MINOR, MINOR, MAJOR, "ADC auxiliary Vcc supply voltage" }
