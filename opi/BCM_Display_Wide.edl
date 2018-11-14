@@ -189,6 +189,8 @@ fgAlarm
 bgColor index 2
 fill
 font "helvetica-medium-r-14.0"
+lineWidth 1
+lineAlarm
 endObjectProperties
 
 endGroup

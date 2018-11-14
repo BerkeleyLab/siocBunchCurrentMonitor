@@ -83,10 +83,10 @@ y2Max 1
 # Trace Properties
 numTraces 1
 xPv {
-  0 "$(P)$(R):bunchNumbers"
+  0 "$(P)$(R)bunchNumbers"
 }
 yPv {
-  0 "$(P)$(R):BunchQ$(W)_WF"
+  0 "$(P)$(R)BunchQ$(W)_WF"
 }
 plotStyle {
   0 "needle"
@@ -112,7 +112,7 @@ x 3
 y 14
 w 200
 h 16
-controlPv "$(P)$(R):Bunch$(Q)_SI"
+controlPv "$(P)$(R)Bunch$(Q)_SI"
 font "helvetica-medium-r-14.0"
 fgColor index 14
 fgAlarm

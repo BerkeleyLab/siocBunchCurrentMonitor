@@ -3,8 +3,8 @@ beginScreenProperties
 major 4
 minor 0
 release 1
-x 106
-y 22
+x 45
+y 89
 w 1110
 h 600
 font "helvetica-medium-r-18.0"
@@ -155,6 +155,8 @@ fgAlarm
 bgColor index 2
 fill
 font "helvetica-medium-r-14.0"
+lineWidth 1
+lineAlarm
 endObjectProperties
 
 endGroup

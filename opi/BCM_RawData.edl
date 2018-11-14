@@ -3,8 +3,8 @@ beginScreenProperties
 major 4
 minor 0
 release 1
-x 15
-y 347
+x 200
+y 250
 w 1600
 h 560
 font "helvetica-medium-r-18.0"
@@ -87,9 +87,6 @@ yPv {
 plotStyle {
   1 "needle"
 }
-useY2Axis {
-  2 1
-}
 ySigned {
   0 1
   1 1
@@ -123,7 +120,7 @@ minor 0
 release 0
 x 226
 y 14
-w 100
+w 60
 h 14
 controlPv "$(P)$(R)MaximumADC"
 displayMode "decimal"
@@ -133,6 +130,8 @@ bgColor index 2
 fill
 font "helvetica-medium-r-14.0"
 fontAlign "right"
+lineWidth 1
+lineAlarm
 endObjectProperties
 
 # (Static Text)
