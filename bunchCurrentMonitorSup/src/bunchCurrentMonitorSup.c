@@ -773,13 +773,17 @@ int32Write(void *pvt, asynUser *pasynUser, epicsInt32 value)
 
     default:
         if ((address & BCM_PROTOCOL_CMD_MASK_HI)==BCM_PROTOCOL_CMD_HI_LONGOUT) {
+            if ((address & BCM_PROTOCOL_CMD_MASK_IDX) ==
+                                    BCM_PROTOCOL_CMD_LONGOUT_ACQUISITION_SIZE) {
+                value = CFG_SAMPLES_PER_PASS;
+            }
             pdpvt->commandPacket.command = address;
             pdpvt->commandPacket.args[0] = value;
             status = cmdWriteRead(pdpvt, pasynUser, 1, NULL);
             break;
         }
         epicsSnprintf(pasynUser->errorMessage, pasynUser->errorMessageSize,
-                                                    "Invalid write address");
+                                                       "Invalid write address");
         status =  asynError;
         break;
     }
@@ -801,10 +805,8 @@ int32Read(void *pvt, asynUser *pasynUser, epicsInt32 *value)
     idx = address & BCM_PROTOCOL_CMD_MASK_IDX;
     switch (ahi) {
     case BCM_PROTOCOL_CMD_HI_SYSMON:
-        /* Has side effect of informing FPGA of acquisition size */
         pdpvt->commandPacket.command = address;
-        pdpvt->commandPacket.args[0] = CFG_SAMPLES_PER_PASS;
-        status = cmdWriteRead (pdpvt, pasynUser, 1, &nRead);
+        status = cmdWriteRead (pdpvt, pasynUser, 0, &nRead);
         processMonitorPacket(pdpvt, status, nRead);
         *value = 0;
         break;
@@ -845,12 +847,10 @@ int32Read(void *pvt, asynUser *pasynUser, epicsInt32 *value)
             if (status == asynSuccess) {
                 status = readWaveforms(pdpvt, pasynUser, nRead);
             }
-            if (status == asynSuccess) {
-                status = processWaveforms(pdpvt, pasynUser, status);
-                if (status != asynSuccess) {
-                    epicsSnprintf(pasynUser->errorMessage,
-                     pasynUser->errorMessageSize, "Waveform processing failed");
-                }
+            status = processWaveforms(pdpvt, pasynUser, status);
+            if (status != asynSuccess) {
+                epicsSnprintf(pasynUser->errorMessage, pasynUser->errorMessageSize,
+                                                          "Waveform processing failed");
             }
             break;
         }

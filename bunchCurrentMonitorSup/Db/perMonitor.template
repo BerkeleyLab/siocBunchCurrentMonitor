@@ -1,6 +1,5 @@
 #
 # Trigger a system monitor readback
-# Has side effect of informing FPGA of acquisition size
 #
 record (bi, "$(P)$(R)sysmonTrig_") {
     field(DESC, "Trigger system monitor readback")
@@ -27,26 +26,38 @@ record(calcout, "$(P)$(R)reconnChk_") {
 record(fanout, "$(P)$(R)reconnA_") {
     field(LNK1, "$(P)$(R)firmwareBuildDate")
     field(LNK2, "$(P)$(R)softwareBuildDate")
-    field(LNK3, "$(P)$(R)acq:SinglePass")
-    field(LNK4, "$(P)$(R)acq:NoInterleave")
-    field(LNK5, "$(P)$(R)triggerLevel")
-    field(LNK6, "$(P)$(R)triggerDelay")
+    field(LNK3, "$(P)$(R)acq:SetSampleCount")
+    field(LNK4, "$(P)$(R)acq:PassCount")
+    field(LNK5, "$(P)$(R)acq:NoInterleave")
+    field(LNK6, "$(P)$(R)triggerLevel")
     field(PINI, "YES")
     field(FLNK, "$(P)$(R)reconnB_")
 }
 record(fanout, "$(P)$(R)reconnB_") {
-    field(LNK1, "$(P)$(R)squelchPPM")
+    field(LNK1, "$(P)$(R)triggerDelay")
+    field(LNK2, "$(P)$(R)squelchPPM")
 }
 
 #
 # Acquisition modifiers
+# The sample count record is special in that the record value is unimportant.
+# The configuration value, as specified in config.h, is sent to the FPGA
+# whenever the record is processed.
 #
-record(bo, "$(P)$(R)acq:SinglePass") {
-    field(DESC, "Disable acquisition averaging")
+record(longout, "$(P)$(R)acq:SetSampleCount") {
+    field(DESC, "Set number of samples per acquisition")
     field(DTYP, "asynInt32")
     field(OUT,  "@asyn($(PORT) 0x1000 0)")
-    field(ZNAM, "Multi pass")
-    field(ONAM, "Single pass")
+}
+record(longout, "$(P)$(R)acq:PassCount") {
+    field(DESC, "Set acquisition averaging count")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT) 0x1001 0)")
+    field(LOPR, "1")
+    field(HOPR, "4096")
+    field(DRVL, "1")
+    field(DRVH, "4096")
+    field(VAL,  "4096")
     info(autosaveFields_pass0, "VAL")
 }
 record(bo, "$(P)$(R)acq:NoInterleave") {
