@@ -4,7 +4,7 @@ major 4
 minor 0
 release 1
 x 45
-y 89
+y 133
 w 1110
 h 600
 font "helvetica-medium-r-18.0"
@@ -311,6 +311,29 @@ visMin "1"
 visMax "2"
 value {
   "ADC 1 OVER VOLTAGE"
+}
+autoSize
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 873
+y 12
+w 117
+h 21
+font "helvetica-bold-r-18.0"
+fgColor index 20
+bgColor index 19
+useDisplayBg
+visPv "$(P)$(R)triggered"
+visMin "0"
+visMax "1"
+value {
+  "NO TRIGGER"
 }
 autoSize
 endObjectProperties
