@@ -43,6 +43,7 @@
 # define A_IOC_LO_ACQ_STATUS_CLIPPING       0x300
 # define A_IOC_LO_ACQ_STATUS_OVER_VOLTAGE   0x400
 # define A_IOC_LO_ACQ_STATUS_PLL_LOCKED     0x500
+# define A_IOC_LO_TRIGGER_STATUS            0x600
 
 /*
  * Number of times to retry a command
@@ -120,13 +121,14 @@ typedef struct drvPvt {
     int             squelch;
     int             triggerDelay;
     int             triggerLevel;
+    int             acquisitionStatus;
+    int             triggerPresent;
 
     /*
      * I/O buffers
      */
     struct bcmPacket commandPacket;
     struct bcmPacket replyPacket;
-    int              acquisitionStatus;
 
     /*
      * Waveforms
@@ -391,6 +393,10 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
 
             case A_IOC_LO_ACQ_STATUS_PLL_LOCKED: 
                 v = (pdpvt->acquisitionStatus & ACQ_STATUS_TILE_PLL_LOCKED(idx)) != 0;
+                break;
+
+            case A_IOC_LO_TRIGGER_STATUS:
+                v = pdpvt->triggerPresent;
                 break;
 
             default:
@@ -662,17 +668,16 @@ processWaveforms(drvPvt *pdpvt, asynUser *pasynUser, asynStatus status)
     setTimeStamp(&pdpvt->whenAcquired, pdpvt, status);
     if (status == asynSuccess) {
         triggerLocation = findTrigger(pdpvt);
-        if (triggerLocation < 0) {
-            epicsSnprintf(pasynUser->errorMessage, pasynUser->errorMessageSize,
-                                                                         "Untriggered");
-            status =  asynError;
-        }
-        else {
+        if (triggerLocation >= 0) {
+            pdpvt->triggerPresent = 1;
             shift = WRAP_SAMPLE_INDEX(triggerLocation - pdpvt->triggerDelay);
             if (shift != 0) {
                 rotateBuffers(pdpvt, shift);
             }
             determineBunchCharges(pdpvt, pasynUser);
+        }
+        else {
+            pdpvt->triggerPresent = 0;
         }
     }
     pushWaveforms(pdpvt, status);

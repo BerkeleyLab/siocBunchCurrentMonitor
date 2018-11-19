@@ -252,6 +252,15 @@ record(longin, "$(P)$(R)evrStatus_") {
     field(SCAN, "I/O Intr")
     field(TSE,  "-2")
 }
+record(bi, "$(P)$(R)triggered") {
+    field(DESC, "Is acquisition trigger present?")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT), 0xF600, 0)")
+    field(SCAN, "I/O Intr")
+    field(TSE,  "-2")
+    field(ZNAM, "Missing")
+    field(ONAM, "Present")
+}
 
 #
 # I/O statistics
