@@ -235,7 +235,7 @@ record(ao, "$(P)$(R)beamCurrent") {
     field(DTYP, "asynInt32")
     field(OUT,  "@asyn($(PORT), 0xF103, 1)")
     field(OMSL, "closed_loop")
-    field(DOL,  "SR:DCCT")
+    field(DOL,  "SR:DCCT NPP MS")
     field(EGU,  "mA")
     field(LINR, "SLOPE")
     field(ESLO, "1e-6")
