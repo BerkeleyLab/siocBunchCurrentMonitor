@@ -1,0 +1,180 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+    <title>BunchCurrentMonitor</title>
+  </head>
+  <body>
+    <h1>Bunch Current Monitor User Guide</h1>
+    <h2>Introduction</h2>
+    A block diagram of the ALS bunch current monitor data acquisition
+    hardware is shown below.<br>
+    <img src="BlockDiagram.svg" alt="" style="width: 789px; height: 519px;"><br>
+    The monitor consists of a Xilinx ZCU111 RF-SOC FPGA
+    board coupled to aXM-500 BALUN daughter card.&nbsp; The signal
+    from an ALS storage ring button is taken to the first ADC input and 
+the storage ring orbit clock is taken to the second ADC input.&nbsp; The
+ latter is used as a data acquisition alignment trigger.&nbsp; The
+    ADC RF clock synthesizer is driven from ZCU111 input J019 which in 
+turn is driven from a signal derived from the storage ring RF reference
+    as provided by the timing
+    system.&nbsp; The timing system heartbeat event (event number 122) 
+is used to 
+synchronize the storage ring orbit clock marker output on bit 4 of PMOD 
+connector 0.&nbsp; The firmware accumulates up to 4096 samples at
+    each point and sends the average values to the EPICS IOC for further
+    analysis.&nbsp; Data acquisition is triggered by the arrival of a 
+"Post SR Injection Continuous"
+    timing system event&nbsp;(event number&nbsp;70) or whenever
+    1.6&nbsp;seconds have elapsed, whichever comes first.&nbsp;&nbsp;
+The arrival of a  "Post SR Injection"
+    timing system event&nbsp;(event number 68) between an acquisition 
+trigger and the previous acquisition trigger marks the current 
+acquisition as a "post injection" acquisition.<br>
+<br>
+The ADC inputs are transformer coupled so a DC block must be present if the input signal contains any DC component.<br>
+<br>
+Sites without a compatible event system can apply a clock reference 
+directly to J109 and a turn marker signal to the second ADC input.<br>
+    <h2>Data Acquisition Sampling Clock Generation</h2>
+    The ADC sampling clock is synchronized to the storage ring RF
+    reference provided by the facility timing system.&nbsp; The RF reference signal scaled by a factor of eight
+    is passed to the ZCU111 RF synthesizer chip.&nbsp; The RF synthesizer produces the sampling clock as shown
+    below:<br>
+    <blockquote>F<sub>RF</sub> = 499.64 MHz<br> <br>
+      F<sub>ref</sub> = F<sub>RF</sub> ÷ 8 = 62.455 MHz<br>
+      <br>
+      F<sub>VCO</sub> = F<sub>ref</sub> × (182+6/7) = 11420.342857 MHz<br>
+      <br>
+      F<sub>samp</sub> = F<sub>VCO</sub> ÷ 6 = 1903.390476 MHz<br>
+<br>
+F<sub>samp </sub>= F<sub>RF</sub> × 80 / 21
+    </blockquote>
+    Signals from multiple turns are interleaved resulting in an
+    effective sampling frequency 80 times that of the RF reference:<br>
+    <blockquote>F<sub>eff</sub> = F<sub>RF</sub> × 80 =
+      39.971 GHz &nbsp; &nbsp;&nbsp; (T<sub>eff</sub> ≈ 25.018 ps,
+      80 points per bucket, 26240 points per turn)<br>
+    </blockquote>
+    A complete acquisition takes about 56.5 ms to complete:<br>
+    <blockquote>26240 points × 4096 samples per point per
+      acquisition ÷  1903.39×10<sup>6</sup> samples per
+      second ≈ 56.5 ms per acquisition<br>
+</blockquote><br>
+
+
+    
+<h2>Bunch Current Measurement<br>
+</h2>
+The following figure shows an example of a signal from a single 
+bunch.&nbsp; The long green bar marks the peak sample and the short 
+green bars mark the samples used to compute the bunch current.<br>
+<div style="margin-left: 40px;"><img src="RawData.png" alt="" style=" width: 1200px; height: 437px;"><br>
+</div>
+
+<br>
+The bunch current measurement begins by removing any DC offset from the 
+acquired waveform.&nbsp; The charge in each bunch is determined by the 
+following algorithm.<br>
+<ul>
+  <li>Find peak.&nbsp; If peak is below an EPICS-settable threshold set the measured value for that bucket to zero.<br>
+  </li>
+  <li>Sum samples with positive values on each side of peak to obtain the raw measured value for that bucket.</li>
+  <li>Repeat for all buckets.</li>
+  <li>Once all raw values have been determined convert the raw values to
+ current per bucket by multiplying by the total beam current as measured
+ by the DCCT and dividing by the sum of all raw values.</li>
+</ul>
+
+
+<div style="margin-left: 40px;">
+
+</div>
+
+<h2>Diagnostic LEDs</h2>
+<p>The latter two ZCU111 diagnositic LEDs are assigned as follows:<br>
+</p>
+<ul>
+  <li>GPIO_LED_6 (DS12) — Event system 'Pulse Per Second' (Event 125)</li>
+  <li>GPIO_LED_7 (DS11) — Event system 'Heartbeat' (Event 122)</li>
+</ul>
+<h2>PMOD 0 Connector<br>
+</h2>
+
+
+<ul>
+<li>Bit 0 — Input with pull-up resistor.&nbsp; Pull to ground at startup
+ to force IP and ethernet MAC addresses to their 'recovery mode' values 
+(192.168.1.128/24 and AA:4C:42:4E:4C:01, respectively).</li>
+  <li>Bit 1 — Event system 'Heartbeat' marker.<br>
+  </li>
+  <li>Bit 4 — 'Storage Ring Orbit Clock' marker output.<br>
+  </li>
+</ul>
+
+
+<h2 style=" caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">Console Commands</h2>
+<p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">The FPGA sends startup and diagnostic messages to its USB console serial port.&nbsp; The serial port is run at 115200-8N1.&nbsp;<span class="Apple-converted-space">&nbsp;</span>UDP network access<span class="Apple-converted-space">&nbsp;</span>to
+ the console is also provided.&nbsp; Commands are entered using a simple
+ command line interpreter.&nbsp; There is no command history and the 
+only editing available is the backspace or delete key which erases the 
+character currently at the end of the line.&nbsp; A carriage-return or 
+line-feed character marks the end of a line.&nbsp; Only enough of a 
+command to make it unique is required.&nbsp; Since no existing commands 
+share a common leading letter this means that only the first character 
+of a command is needed.&nbsp; The commands are:<br></p>
+<dl style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">
+<dt><span style="font-weight: bold;">boot</span></dt><dd>The BPM prompts for confirmation and then restarts as if powered up.</dd><dt><br>
+  </dt>
+<dt><br>
+</dt><dt><span style="font-weight: bold;">clocks</span></dt>
+<dd>Show the frequencies of the various FPGA clocks.</dd>
+  <dt><br><span style="font-weight: bold;">debug [<span style="font-style: italic;">n</span>]</span></dt>
+<dd>The debugging flags are set to the specified value, if one is given.&nbsp; The bits are</dd>
+</dl>
+<ul style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none; margin-left: 40px;">
+<li>Bit 1 &nbsp; — Enable messages related to the EPICS UDP port..<br></li><li>Bit 2&nbsp;&nbsp; — Enable messages related to the TFTP UDP port.t.</li><li>Bit
+ 3&nbsp;&nbsp; — Enable 'Cancel readout' messsages when the IOC fails to
+ read a complete waveform within 5 seconds of acquisition completing.<br>
+</li><li>Bit 4 &nbsp; — Enable 'Soft trigger' messsages when an 
+acquisition is triggered as the result of more than 1.6 seconds elapsing
+ from the time the acquisition was armed.</li><li>Bit 5 &nbsp; — Enable messages related to I<sup>2</sup>C I/O transactions.<br>
+</li><li>Bit 6 &nbsp; — Enable messages related to flash memory I/O transactions..</li><li>Bit 12 — Show all the RF synthesizer register contents.<br>
+</li><li>Bit 13 — Show a subset of the RF synthesizer registers.</li><li>Bit 14 — Show the status of the RF ADCs.<br></li>
+</ul>
+<dl style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">
+<dt><span style="font-weight: bold;">evr</span></dt><dd>Show the embedded event receiver settings.</dd>
+</dl>
+<dl style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">
+<dt><span style="font-weight: bold;">log</span></dt><dd>Replay console startup messages.</dd><dt><br><span style="font-weight: bold;">mac [aa:bb:cc:dd:ee:ff]</span></dt><dd>Show
+ the Ethernet MAC address if no argument is present otherwise set the 
+MAC address in flash memory.&nbsp; The FGPA prompts for confirmation 
+before writing to the flash memory.<br></dd><dt><br></dt><dt><span style="font-weight: bold;">net [</span><span style="font-weight: bold;">www.xxx.yyy.zzz[/n]]</span></dt><dd>Show
+ the network settings if no argument is present otherwise set network 
+parameters in flash memory based on the argument.&nbsp; The network 
+address is set to the specified value.&nbsp; The netmask is set based on
+ the optional network address length (/n).&nbsp; If the network address 
+length is omitted a value of 24 (Class C network) is used.&nbsp; The 
+FPGA prompts for confirmation before writing to the flash memory.</dd>
+</dl>
+<dl style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">
+<dt><span style="font-weight: bold;">reg r [n]</span></dt><dd><span style="font-weight: bold;"></span>Show the contents of<span class="Apple-converted-space">&nbsp;</span><span style="font-weight: bold;">n</span><span class="Apple-converted-space">&nbsp;</span>(default 1) general-purpose I/O registers starting at register<span class="Apple-converted-space">&nbsp;</span><span style="font-weight: bold;">r</span>.</dd><dt><br><span style="font-weight: bold;">stats</span></dt><dd>Show the network statistics.</dd><dt><br></dt><dt><span style="font-weight: bold;">values</span></dt><dd>Show values of assorted system monitors.<br>
+</dd>
+</dl>
+<h2>Support Scripts<br>
+
+</h2>
+<dl>
+<dt>
+        <span style="font-weight: bold;">console.py</span></dt><dd>Connect to the console port of the FPGA.</dd>
+</dl>
+<blockquote>
+      <blockquote> </blockquote>
+    </blockquote>
+  
+
+
+
+
+
+
+</body></html>

@@ -1,0 +1,878 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head>
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-2">
+    <title>Bunch Current Monitor Support</title>
+    <meta name="generator" content="amaya 8.5, see
+      http://www.w3.org/Amaya/">
+  </head>
+  <body>
+    <h1>Introduction</h1>
+    This support module provides ASYN drivers to control and acquire data from the ALS bunch current monitor.<span style="font-weight: bold;"></span>&nbsp; The module consists of C
+    source, a database and engineering screens.&nbsp; <br>
+    <p></p><h1>Database Development</h1>
+    <p>The example application distributed with this support module
+      comes with a database containing all the following records and EDM
+      screens to display them.&nbsp; All record names begin with the
+      macros <span style="font-family: monospace;">$(P)$(R)</span>.&nbsp;
+      Only the portion of the record name following these macros is
+      shown in the following tables.<br>
+    </p>
+    <h2>Waveform Input Records<br>
+    </h2>
+    Set SCAN="I/O Intr", DTYP=asynInt16Array or asynFloat32ArrayIn to match the FTVL shown below, INP="@asyn($(PORT) <span style="font-style: italic;">xxx</span>)", where <span style="font-style: italic;"></span> $(PORT) expands to the port
+    name in the bunchCurrentMonitorConfigure command and <span style="font-style:
+      italic;">xxx</span> is a numeric value&nbsp; shown in the
+    following table.&nbsp; The equivalent sampling rate of the first 
+three waveform records shown below is 32 times the storage ring RF 
+frequency.&nbsp; Records should have TSE="-2" since the time stamps are 
+provided by the 
+bunch current monitor hardware and are the time at which the acquisition
+ operation began, as triggered by the arrival of event 70, "Post SR 
+Injection Continuous".<br>
+    <br>
+    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" cellspacing="2" cellpadding="2" border="1">
+      <tbody>
+        <tr>
+          <td style="text-align: center;"><span style="font-weight:
+              bold;">Name</span><br>
+          </td>
+          <th style="text-align: center;">
+            <meta http-equiv="content-type" content="text/html; charset=ISO-8859-2">
+            ASYN<br>
+            Subaddress<br>
+          </th>
+          <td align="center" valign="middle"><b>FTVL</b><br>
+</td>
+<td align="center" valign="middle"><b>NELM</b><br>
+</td>
+<th style="vertical-align: middle; text-align: center;">Description<br>
+          </th>
+        </tr>
+        <tr>
+          <td style="text-align: center;" align="center" valign="middle">ADC_WF<br>
+          </td>
+          <td style="vertical-align: middle; text-align: center;" align="center" valign="middle">F200<br>
+          </td>
+          <td align="center" valign="middle">SHORT<br>
+</td>
+<td align="center" valign="middle">Samples<br>
+per turn<br>
+</td>
+<td style="vertical-align: middle; text-align: left;">Raw ADC 
+values, left adjusted.<br>
+          </td>
+        </tr><tr>
+  <td align="center" valign="middle">SROC_WF<br>
+  </td>
+  <td align="center" valign="middle">F201<br>
+  </td>
+  <td align="center" valign="middle">SHORT<br>
+  </td>
+  <td align="center" valign="middle">Samples<br>
+
+per turn
+  </td>
+  <td align="left" valign="middle">The state of the SROC signal 
+connected to the ADC card trigger input.&nbsp; A 
+logic FALSE is recorded in the waveform as a zero and a logic TRUE as 
+16384.&nbsp; Because each waveform element is the average of 1024 
+samples and because there is jitter on the timing signals the waveform 
+may contain values between 0 and 16384 as well.<br>
+</td>
+</tr>
+<tr>
+  <td align="center" valign="middle">Peaks_WF<br>
+  </td>
+  <td align="center" valign="middle">F202<br>
+  </td>
+  <td align="center" valign="middle">SHORT<br>
+  </td>
+  <td align="center" valign="middle">Samples<br>
+
+per turn
+  </td>
+  <td align="left" valign="middle">Shows the locations of the peaks in 
+the :ADC_WF record as chosen by the peak finding algorithm.&nbsp; A 
+value of 5000 indicates that the corresponding location in the :ADC_WF 
+record has been chosen as a&nbsp; bunch peak.&nbsp; A value equal to the
+ squelch level indicates that the corresponding :ADC_WF value has been 
+used to compute the charge.&nbsp; A value of 0 indicates that the 
+corresponding :ADC_WF value is unused in the charge computation.<br>
+  </td>
+</tr>
+<tr>
+  <td align="center" valign="middle"><a name="BunchQ_WF"></a>BunchQ_WF<br>
+  </td>
+  <td align="center" valign="middle">F203<br>
+  </td>
+  <td align="center" valign="middle">FLOAT<br>
+  </td>
+  <td align="center" valign="middle">Bunches<br>
+
+per turn
+  </td>
+  <td align="left" valign="middle">Shows the results of the peak 
+analysis algorithm.&nbsp; The values are in units of mA unless the beam 
+current value is not available in which case the units are simply scaled
+ ADC counts.&nbsp; The record name implies that the units are those of 
+charge, not current.&nbsp; This is a leftover from a previous version of
+ the monitor.&nbsp; Some facilities rename this record and the 
+corresponding <a href="#BunchQ_SI">string input time stamp record</a> with an &#8216;I&#8217; in place of the &#8216;Q&#8217;.<br>
+</td>
+</tr><tr>
+  <td style="text-align: center;">BunchQdelta_WF</td>
+  <td style=" text-align: center; vertical-align: middle;">F204<br>
+  </td>
+  <td style="text-align: center;">FLOAT<br>
+  </td>
+  <td style=" text-align: center;">Bunches<br>
+
+
+per turn</td>
+  <td style="text-align: left;">Difference between previous and current BunchQ_WF values.<br>
+  </td>
+</tr>
+<tr>
+  <td style="vertical-align: middle; text-align: center;">BunchQinj_WF</td>
+  <td style=" text-align: center; vertical-align: middle;">F205<br>
+  </td>
+  <td style="text-align: center;">FLOAT<br>
+  </td>
+  <td style=" text-align: center;">Bunches<br>
+
+
+per turn</td>
+  <td style="text-align: left;">As above, but updated only following an 
+actual injection cycle. as indicated by the arrival of event 68, "Post 
+SR Injection", before the event 70 that triggered the acquisition.<br>
+  </td>
+</tr>
+
+
+      </tbody>
+    </table>
+    <br>
+As part of waveform processing some scalar ai records (DTYP=asynFloat64) are also updated:<br>
+
+    
+<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" cellspacing="2" cellpadding="2" border="1">
+
+      <tbody>
+        <tr>
+          <td style="text-align: center;"><span style="font-weight:
+              bold;">Name</span><br>
+          </td>
+          <th style="text-align: center;">ASYN<br>
+            Subaddress<br>
+          </th>
+          <th style="vertical-align: middle; text-align: center;">Description<br>
+          </th>
+        </tr>
+        <tr>
+  <td style="text-align: center;">maximumQ<br>
+  </td>
+  <td style="text-align: center;">F106<br>
+  </td>
+  <td style="text-align: left;">Charge in largest bunch.&nbsp; &nbsp; Value is in units of mA unless the beam 
+current value is not available in which case the units are simply scaled
+ ADC counts.&nbsp; 
+  </td>
+</tr>
+<tr>
+  <td style="text-align: center;">maximumADC</td>
+  <td style="text-align: center;">F105<br>
+  </td>
+  <td style="text-align: left;">Highest ADC reading.<br>
+</td>
+</tr>
+
+
+        
+        
+        
+        
+        
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</tbody>
+    
+</table>
+
+    <span style="font-weight: bold;"></span><br>
+<h2>Waveform Record<br>
+    </h2>
+
+    Set SCAN=Passive", PINI="YES", DTYP=asynInt16Array, INP="@asyn($(PORT) <span style="font-style: italic;">xxx</span>)", where <span style="font-style: italic;"></span> $(PORT) expands to the port
+    name in the bunchCurrentMonitorConfigure command and <span style="font-style:
+      italic;">xxx</span> is the numeric value&nbsp; shown in the
+    following table.<br>
+
+    <br>
+
+    
+<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" cellspacing="2" cellpadding="2" border="1">
+
+      <tbody>
+        <tr>
+          <td style="text-align: center;"><span style="font-weight:
+              bold;">Name</span><br>
+          </td>
+          <th style="text-align: center;">
+            
+            ASYN<br>
+            Subaddress<br>
+          </th>
+          <td align="center" valign="middle"><b>FTVL</b><br>
+</td>
+<td align="center" valign="middle"><b>NELM</b><br>
+</td>
+<th style="vertical-align: middle; text-align: center;">Description<br>
+          </th>
+        </tr>
+        
+
+<tr>
+  <td style="text-align: center;">bunchNumbers<br>
+  </td>
+  <td style="text-align: center;">0xF000<br>
+  </td>
+  <td style="text-align: center;">SHORT<br>
+  </td>
+  <td style="text-align: center;">Bunches<br>
+per turn<br>
+  </td>
+  <td style=" vertical-align: middle;">Contains a sequence of numbers beginning at 0 or 1.&nbsp; Intended for use as bunch current plot X-axis.<br>
+  </td>
+</tr>
+
+
+      </tbody>
+    
+</table>
+
+    <br>
+    <h2>Binary Input Records<br>
+    </h2>
+    &nbsp;Set DTYP=asynInt32, SCAN="I/O Intr" , and INP="@asyn($(PORT) <span style="font-style: italic;">xxx</span>)", where <span style="font-style: italic;"></span> $(PORT) expands to the port
+    name in the bunchCurrentMonitorConfigure command and <span style="font-style:
+      italic;">xxx</span> is a numeric value as described in the
+    following table.<span style="font-style: italic;"></span><br>
+    <br>
+    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" cellspacing="2" cellpadding="2" border="1">
+      <tbody>
+        <tr>
+          <td style="text-align: center;"><span style="font-weight:
+              bold;">Name</span><br>
+          </td>
+          <th style="text-align: center;">ASYN<br>
+            Subaddress<br>
+          </th>
+          <th style="vertical-align: middle; text-align: center;">Description<br>
+          </th>
+        </tr>
+        
+        <tr>
+          <td style="text-align: center;">ADC_<span style="font-style: italic;">x</span>:clipping<br>
+          </td>
+          <td style="text-align: center;">0xF30<span style="font-style: italic;">x</span><br>
+</td>
+          <td style="text-align: left;">Set when ADC <span style="font-style: italic;">x</span> reports a clipping condition.<br>
+          </td>
+        </tr><tr>
+  <td style="text-align: center;">ADC_<span style="font-style: italic;">x</span>:overVoltage</td>
+  <td style="text-align: center;">0xF40<span style="font-style: italic;">x</span></td>
+  <td style="text-align: left;">Set when ADC <span style="font-style: italic;">x</span> reports an over voltage condition.&nbsp; This is an indication that input levels are at or near values that may damage the ADC.<br>
+  </td>
+</tr>
+
+
+      </tbody>
+    </table>
+    <span style="font-weight: bold;"></span><br>
+    <h2>Long Input Records<br>
+    </h2>
+    &nbsp;Set DTYP=asynInt32 and INP="@asyn($(PORT) <span style="font-style: italic;">xxx</span>)", where <span style="font-style: italic;"></span> $(PORT) expands to the port
+    name in the bunchCurrentMonitorConfigure command and <span style="font-style:
+      italic;">xxx</span> is a numeric value as described in the
+    following table.<br>
+    &nbsp; <br>
+    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" cellspacing="2" cellpadding="2" border="1">
+      <tbody>
+        <tr>
+          <td style="text-align: center;"><span style="font-weight:
+              bold;">Name</span><br>
+          </td>
+          <th style="text-align: center;">ASYN<br>
+            Subaddress<br>
+          </th>
+          <th style="vertical-align: middle; text-align: center;">Description<br>
+          </th>
+        </tr>
+        <tr>
+  <td style="text-align: center;">waveformPoll_</td>
+  <td style="text-align: center;">0xF200<br>
+  </td>
+  <td style="text-align: left; vertical-align: middle;">Processing
+ this record initiates a waveform readback operation.  If new data have
+ been acquired by the bunch current
+ monitor they are read and pushed into the waveform records listed 
+above.&nbsp; If no new data are ready no transfer takes place and the
+ input waveform records are left unmodified.&nbsp; Typically configured with SCAN=".2 second".</td>
+</tr>
+<tr>
+          <td align="center" valign="middle">Cmd<i>x</i>RetryCount<br>
+          </td>
+          <td align="center" valign="middle">0xF00<i>x</i><br>
+          </td>
+          <td valign="middle">Number of commands sent to the bunch current monitor that were acknowledged after <i>x</i> retries, where <i>x</i> ranges from 0 to 4, inclusive.&nbsp; Typically configured with SCAN="10 second".
+</td>
+        </tr>
+        <tr>
+          <td style="text-align: center;"><span style="font-style:
+              italic;"><span style="font-style: italic;"></span></span>CmdFailedCount<span style="font-style: italic;"></span><br>
+          </td>
+          <td style="text-align: center;">0xF005<span style="font-style:
+              italic;"></span><br>
+          </td>
+          <td style="text-align: left;">Number of commands sent to the 
+bunch current monitor that were never acknowledged.&nbsp; Typically 
+configured with SCAN="10 second".
+          </td>
+        </tr><tr>
+  <td style="text-align: center;">sysmonTrig_</td>
+  <td style="text-align: center;">0x2000</td>
+  <td style="text-align: left; vertical-align: middle;">Processing this record 
+initiates a readback of bunch current monitor hardware status, temperatures, 
+voltages and currents. The values read are pushed to several other 
+SCAN="I/O Intr" records.&nbsp; Typically configured with SCAN="2 second", PINI=YES.<br>
+  </td>
+</tr>
+
+      </tbody>
+    </table>
+    <br>
+<h2>Output Records<br>
+    </h2>
+Set DTYP=asynInt32 and OUT="@asyn($(PORT) <span style="font-style: italic;">xxx</span>)", where <span style="font-style: italic;"></span> $(PORT) expands to the port
+    name in the bunchCurrentMonitorConfigure command and <span style="font-style:
+      italic;">xxx</span> is a numeric value as described in the
+    following table.&nbsp; SCAN="Passive" and PINI="NO" since these values are automatically pushed to the FPGA using the <a href="#reconnect">update on reconnect</a> mechanism.<br>
+<br>
+
+    
+<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" cellspacing="2" cellpadding="2" border="1">
+
+      <tbody>
+        <tr>
+          <td style="text-align: center;"><span style="font-weight:
+              bold;">Name</span><br>
+          </td>
+          <th style="text-align: center;">ASYN<br>
+            Subaddress<br>
+          </th>
+          <td style="text-align: center;"><span style="font-weight: bold;">Reco</span><span style="font-weight: bold;">rd</span><span style="font-weight: bold;"><br>
+  </span><span style="font-weight: bold;">Type</span><br>
+</td>
+<th style="vertical-align: middle; text-align: center;">Description<br>
+          </th>
+        </tr>
+        <tr>
+  <td style="text-align: center;">acq:SetSampleCount<br>
+  </td>
+  <td style="text-align: center;">0x1000<br>
+  </td>
+  <td style="text-align: center;">longout<br>
+  </td>
+  <td style="text-align: left;">Set number of samples per acquisition.&nbsp; The value written to the record is unimportant.&nbsp; The configuration value, as specified in config.h, is sent to the FPGA<br>
+whenever the record is processed.<br>
+  </td>
+</tr>
+<tr>
+  <td style="text-align: center;">acq:PassCount<br>
+  </td>
+  <td style="text-align: center;">0x1001<br>
+  </td>
+  <td style="text-align: center;">longout<br>
+  </td>
+  <td style="text-align: left;">Set the number of passes over which to acquire and average data.<br>
+  </td>
+</tr>
+<tr>
+  <td style="text-align: center;">acq:NoInterleave<br>
+  </td>
+  <td style="text-align: center;">0xF104<br>
+  </td>
+  <td style="text-align: center;">bo<br>
+  </td>
+  <td style="text-align: left;">Disabled interleaved acquisition.&nbsp; Raw ADC waveform will contain samples in the order they were acquired.<br>
+  </td>
+</tr>
+<tr>
+          <td align="center" valign="middle">triggerLevel<br>
+          </td>
+          <td style="text-align: center;">0xcF100<br>
+          </td>
+          <td style="text-align: center;">longout<br>
+</td>
+<td style="text-align: left;">Set the value, in scaled ADC counts, at which a rising value on ADC 1 will be taken as the trigger point.<br>
+</td>
+        </tr>
+        <tr>
+          <td style="text-align: center;"><span style="font-style:
+              italic;"><span style="font-style: italic;"></span></span>triggerDelay<br>
+          </td>
+          <td style="text-align: center;">0xF101<br>
+          </td>
+          <td style="text-align: center;">longout</td>
+<td style="text-align: left;">Number of samples that the trigger point is delayed on the raw ADC waveform records.&nbsp; Range is 
+number of samples corresponding to&nbsp; &#177;1 full turn.<br>
+</td>
+        </tr><tr>
+    <td style="text-align: center;">squelchPPM<br>
+    </td>
+    <td style="text-align: center;">0xF102<br>
+    </td>
+    <td style="text-align: center;">longout</td>
+<td style="text-align: left;">Sample values less than this fraction (in parts per million) of the peak ADC reading will be ignored.<br>
+    </td>
+  </tr>
+
+      </tbody>
+</table>
+
+    <br>
+<h2>System Monitor Analog Input Records<br>
+    </h2>
+    Set SCAN="I/O Intr", DTYP=asynInt32 and INP="@asyn($(PORT) <i>xxx</i>)", where <span style="font-style: italic;"></span> $(PORT) expands to the port
+    name in the bunchCurrentMonitorConfigure command and <span style="font-style:
+      italic;">xxx</span> is a numeric value&nbsp; as described in the
+    following table.<span style="font-style: italic;"></span>&nbsp; Records are processed by $(P)$(R)sysmonTrig_ processing.&nbsp; All temperatures are in degrees Celsius.<br>
+    <span style="font-weight: bold;"></span><br>
+    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" cellspacing="2" cellpadding="2" border="1">
+      <tbody>
+        <tr>
+          <td style="text-align: center;"><span style="font-weight:
+              bold;">Name</span><br>
+          </td>
+          <th style="text-align: center;">ASYN<br>
+            Subaddress<br>
+          </th>
+          <th style="vertical-align: middle; text-align: center;">Description<br>
+          </th>
+        </tr>
+        <tr>
+  <td style="text-align: center;">VccINT:V
+  </td>
+  <td style="text-align: center;">0x2102<br>
+  </td>
+  <td style="text-align: left;">FPGA Vcc INT supply voltage.<br>
+</td>
+</tr>
+<tr>
+          <td style="text-align: center;">VccINT:I
+  
+          </td>
+          <td style="text-align: center;">0x2402<br>
+          </td>
+          <td style="text-align: left;">FPGA Vcc INT supply current.
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align: center;">VccINT_IO:V<br>
+          </td>
+          <td style="text-align: center;">0x2103</td>
+          <td style="text-align: left;">FPGA Vcc INT I/O BRAM supply voltage.<br>
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align: center;">VccINT_IO:I
+          </td>
+          <td style="text-align: center;">0x2403
+          </td>
+          <td style="text-align: left;">FPGA Vcc INT I/O BRAM supply current.
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align: center;">Vcc1V8:V<br>
+</td>
+          <td style="text-align: center;">0x2104 </td>
+          <td style="text-align: left;">FPGA 1.8V supply voltage<span style="font-style: italic;"></span>.
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align: center;">Vcc1V8:I</td>
+          <td style="text-align: center;">0x2404</td>
+          <td style="text-align: left;">FPGA 1.8V supply current.
+          
+</td>
+        </tr>
+        <tr>
+          <td style="text-align: center;">Vcc1V2:V</td>
+          <td style="text-align: center;">0x2105</td>
+          <td style="text-align: left;">FPGA 1.2V supply voltage<span style="font-style: italic;"></span>.
+          
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align: center;">Vcc1V2:I</td>
+          <td style="text-align: center;">0x2405</td>
+          <td style="text-align: left;">FPGA 1.2V supply current.
+          
+</td>
+        </tr><tr>
+  <td style="text-align: center;">FMCVadj:V
+  </td>
+  <td style="text-align: center;">0x2106
+  </td>
+  <td style="text-align: left;">FMC Vadj supply voltage<span style="font-style: italic;"></span>.
+          
+          
+  </td>
+</tr>
+<tr>
+  <td style="text-align: center;">FMCVadj:I</td>
+  <td style="text-align: center;">0x2406
+  </td>
+  <td style="text-align: left;">FMC Vadj supply current.
+          
+          
+  </td>
+</tr>
+<tr>
+  <td style="text-align: center;">MGTAvcc:V
+  
+  </td>
+  <td style="text-align: center;">0x2107
+  </td>
+  <td style="text-align: left;">MGT analog Vcc voltage<span style="font-style: italic;"></span>.
+          
+          
+  
+  </td>
+</tr>
+<tr>
+  <td style="text-align: center;">MGTAVcc:I
+  
+  </td>
+  <td style="text-align: center;">0x2407</td>
+  <td style="text-align: left;">MGT analog Vcc current.
+          
+          
+  
+  
+  </td>
+</tr>
+<tr>
+  <td style="text-align: center;">MGT1V2:V</td>
+  <td style="text-align: center;">0x2108
+  </td>
+  <td style="text-align: left;">MGT 1.2V supply voltage<span style="font-style: italic;"></span>.
+          
+          
+  </td>
+</tr>
+<tr>
+  <td style="text-align: center;">MGT1V2:I
+  </td>
+  <td style="text-align: center;">0x2408
+  </td>
+  <td style="text-align: left;">MGT 1.2V supply current.
+          
+          
+  </td>
+</tr>
+<tr>
+  <td style="text-align: center;">MGT1V8:V
+  </td>
+  <td style="text-align: center;">0x2109
+  </td>
+  <td style="text-align: left;">MGT 1.8V supply voltage<span style="font-style: italic;"></span>.
+          
+          
+  
+  </td>
+</tr>
+<tr>
+  <td style="text-align: center;">MGT1V8:I
+  
+  </td>
+  <td style="text-align: center;">0x2409
+  </td>
+  <td style="text-align: left;">MGT 1.8V supply current<span style="font-style: italic;"></span>.
+          
+          
+  
+  </td>
+</tr>
+<tr>
+  <td style="text-align: center;">VccINT_RF:V
+  </td>
+  <td style="text-align: center;">0x210A
+  </td>
+  <td style="text-align: left;">RF section Vcc INT supply voltage.<br>
+</td>
+</tr>
+<tr>
+  <td style="text-align: center;">VccINT_RF:V
+  </td>
+  <td style="text-align: center;">0x240A
+  </td>
+  <td style="text-align: left;">RF section Vcc INT supply current.</td>
+</tr>
+<tr>
+  <td style="text-align: center;">DAC_AVtt:V<br>
+  </td>
+  <td style="text-align: center;">0x210B
+  </td>
+  <td style="text-align: left;">DAC analog Vtt supply voltage.<br>
+  </td>
+</tr>
+<tr>
+  <td style="text-align: center;">DAC_AVtt:I</td>
+  <td style="text-align: center;">0x240B
+  </td>
+  <td style="text-align: left;">DAC analog Vtt supply current.</td>
+</tr>
+<tr>
+  <td style="text-align: center;">DAC_AVccAUX:V</td>
+  <td style="text-align: center;">0x210C
+  
+  </td>
+  <td style="text-align: left;">DAC analog auxiliary Vcc supply voltage.<br>
+</td>
+</tr>
+<tr>
+  <td style="text-align: center;">DAC_AVccAUX:I</td>
+  <td style="text-align: center;">0x240C
+  </td>
+  <td style="text-align: left;">DAC analog auxiliary Vcc supply current.</td>
+</tr>
+<tr>
+  <td style="text-align: center;">ADC_AVcc:V<br>
+  </td>
+  <td style="text-align: center;">0x210D
+  
+  </td>
+  <td style="text-align: left;">ADC analog Vcc supply voltage.<br>
+  </td>
+</tr>
+<tr>
+  <td style="text-align: center;">ADC_AVcc:I
+  </td>
+  <td style="text-align: center;">0x240D
+  </td>
+  <td style="text-align: left;">ADC analog Vcc supply current.
+  </td>
+</tr><tr>
+<td style="text-align: center;">ADC_AVccAUX:V<br>
+  </td><td style="text-align: center;">0x210E
+  
+  </td><td style="text-align: left;">ADC auxiliary analog Vcc supply voltage.
+  </td></tr>
+<tr>
+  <td style="text-align: center;">ADC_AVccAUX:I</td>
+  <td style="text-align: center;">0x240E</td>
+  <td style="text-align: left;">ADC auxiliary analog Vcc supply current.
+  
+  </td>
+</tr><tr>
+  <td style="text-align: center;">DAC_AVcc:V</td>
+  <td style="text-align: center;">0x210F
+  
+  </td>
+  <td style="text-align: left;">DAC analog Vcc supply voltage.</td>
+</tr>
+<tr>
+  <td style="text-align: center;">DAC_AVcc:I</td>
+  <td style="text-align: center;">0x240F</td>
+  <td style="text-align: left;">DAC analog Vcc supply current.</td>
+</tr>
+<tr>
+  <td style="text-align: center;">PL:temp<br>
+  </td>
+  <td style="text-align: center;">0x2110<br>
+  </td>
+  <td style="text-align: left;">FPGA programmable logic temperature.<br>
+  </td>
+</tr>
+<tr>
+  <td style="text-align: center;">PL:temp</td>
+  <td style="text-align: center;">0x2210
+  
+  </td>
+  <td style="text-align: left;">FPGA processing system temperature.</td>
+</tr>
+<tr>
+  <td style="text-align: center;">ADC_AXI_CLK<br>
+  </td>
+  <td style="text-align: center;">0x2011</td>
+  <td style="text-align: left;">ADC AXI clock frequency (ADC sampling clock frequency / 8).<br>
+  </td>
+</tr>
+<tr>
+  <td style="text-align: center;">evrStatus<br>
+  </td>
+  <td style="text-align: center;">0x2112<br>
+  </td>
+  <td style="vertical-align: top;">EVR status bits (Bit 0=SROC synced to heartbeat, Bit 1=heartbeat event present, Bit 2=PPs event present).<br>
+  </td>
+</tr>
+<tr>
+  <td style="text-align: center;">SFP:temp<br>
+  </td>
+  <td style="text-align: center;">0x2313<br>
+  </td>
+  <td style="text-align: left;">EVR SFP temperature.<br>
+  </td>
+</tr>
+<tr>
+  <td style="text-align: center;">SFP:Vcc</td>
+  <td style="text-align: center;">0x2213</td>
+  <td style="text-align: left;">EVR SFP supply voltage.</td>
+</tr>
+<tr>
+  <td style="text-align: center;">SFP:RxPower</td>
+  <td style="text-align: center;">0x2214</td>
+  <td style="text-align: left;">EVR SFP received power.</td>
+</tr>
+
+</tbody>
+    </table>
+    <span style="font-weight: bold;"><br></span><h2>Analog Output Record<br>
+
+    </h2>
+    The $(P)$(R)beamCurrent record
+(DTYP=asynInt32, OUT="@asyn($(PORT) 0xF103)") sets the value used to 
+calculate the 
+per-bunch charges.&nbsp; OMSL="closed_loop", DOL="SR:DCCT NPP MS".&nbsp;
+ The engineering units are mA and the value is scaled by a factor of 10<sup>6</sup> to provide an RVAL with sufficient resolution.<br>
+<br>
+    <h2>String Input Records</h2>
+<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" cellspacing="2" cellpadding="2" border="1">
+<tbody><tr><td style="text-align: center;"><span style="font-weight:
+              bold;">Name</span><br>
+          </td><th style="text-align: center;">DTYP<br>
+          </th><th style="vertical-align: middle; text-align: center;">Description<br>
+          </th></tr><tr><td style="text-align: center;">firmwareBuildDate</td><td style="text-align: center;">asynOctetRead
+          </td><td style="text-align: left;">Date on which the bunch current 
+monitor firmware was built.&nbsp; INP="@asyn($(PORT) 0x0000)".<br>
+</td></tr><tr>
+  <td style="vertical-align: top;">softwareBuildDate</td>
+  <td style="text-align: center;">asynOctetRead</td>
+  <td style="text-align: left;">Date on which the bunch current 
+monitor software was built.&nbsp; INP="@asyn($(PORT) 0x0001)".</td>
+</tr>
+<tr><td style="text-align: center;"><span style="font-style:
+              italic;"><span style="font-style: italic;"></span></span><a name="BunchQ_SI"></a>BunchQ_SI 
+          </td><td style="text-align: center;">Soft Timestamp
+          </td><td style="text-align: left;">Human-readable representation of input waveform timestamps.&nbsp; SCAN=Passive, forward linked from <a href="#BunchQ_WF">$(P)$(R)BunchQ_WF</a>.
+</td></tr><tr>
+  <td style="text-align: center;"><span style="font-style:
+              italic;"><span style="font-style: italic;"></span></span>BunchQinj_SI 
+          </td>
+  <td style="text-align: center;">Soft Timestamp
+          </td>
+  <td style="text-align: left;">Human-readable representation of input 
+waveform timestamp for most recent injection acquisition.&nbsp; 
+SCAN=Passive, forward linked from $(P)$(R)BunchQinj_WF.
+  </td>
+</tr>
+</tbody>
+</table>
+<br>
+
+<h2><a name="reconnect"></a>FPGA update on reconnect<br>
+    </h2>
+
+    The IOC attempts to automatically restore FPGA settings following an
+    FPGA restart.&nbsp; This is achieved through a calcout record
+    ($(P)$(R)reconnChk_) that monitors the STAT field of a
+    periodically-scanned readback record ($(P)$(R)sysmonTrig_) and
+    causes a number of fanout records ($(P)$(R)reconn<span style="font-style: italic;">X</span>_)to process when that status
+    returns to 0.&nbsp; The fanout records in turn cause the various
+    input and output records to process and send their values to the FPGA.<br>
+<br>
+<h1>Using bunch current monitor support in an application</h1>
+
+
+    
+<p>Several files need minor modifications to use bunch current monitor support in an
+      application.</p>
+
+    
+<ol>
+<li>Add the full path to the bunch current monitor support directory to the
+        application <tt>configure/RELEASE</tt> file:<br>
+        <tt>BCM=</tt><em>xxxx</em><tt>/modules/instrument/bunchCurrentMonitor/</tt><tt>&lt;release&gt;</tt><br>
+        Where <tt>&lt;release&gt;</tt> is the release number of of the
+        bunch current monitor support. You'll need to provide a similar line for the ASYN
+        support module.</li><li>Add instrument support to application database definition file<br>
+        The application database definition file must include the
+        database definition files for the bunch current monitor. There are two ways that
+        this can be done:
+        <ul><li>If you are building your application database definition
+            file the old-fashioned way from an <em>xxx</em><tt>Include.dbd</tt>
+            file you include the additional database definitions in that
+            file:<br>
+            <tt>include "base.dbd"</tt><br>
+            <tt>include "bunchCurrentMonitorSup.dbd"</tt><br>
+          </li><li>If you are building your application database definition
+            file from the application Makefile you specify the
+            additional database definitions there:<br>
+            <em>xxx</em><tt>_DBD += base.dbd</tt><br>
+            <em>xxx</em><tt>_DBD += bunchCurrentMonitorSup.dbd</tt><br>
+          </li></ul>
+      </li><li>Add the bunchCurrentMonitorSup support libraries to the application<br>
+        You must link the bunchCurrentMonitorSup support library and the ASYN support
+        library with the application. Add the following lines to the
+        application Makefile: <br>
+        <em>xxx</em><tt>_LIBS += bunchCurrentMonitor</tt><br>
+        <em>xxx</em><tt>_LIBS += asyn</tt><br>
+        before the <br>
+        <em>xxx</em><tt>_LIBS += $(EPICS_BASE_IOC_LIBS)</tt></li><li>Add a <tt>bunchCurrentMonitorConfigure</tt> command to the application startup script.&nbsp; The arguments, if present, must appear in the order
+        shown below.<br>
+        <ol><li>The ASYN port name.&nbsp; Typically this is "BCM".<br>
+</li><li>The IPv4 address of the bunch current monitor module.</li><li>The priority at which the port threads will run.&nbsp; A
+            value of 0 or a missing value confirms the default medium priority.</li><li>An bitwise set of options</li>
+<ul>
+  <li>Bit 0 (0x1) &#8211; Set to indicate that the incoming ADC 
+values should be negated.&nbsp; The peak finding algorithm looks for positive peaks only.</li>
+  
+</ul>
+
+</ol></li><li>
+        
+        Load a database file or files describing the records associated
+        with the bunch current monitor. <br>
+</li>
+</ol>
+<br>
+<br>
+<p>
+</p>
+
+
+  
+
+
+
+
+
+
+
+</body></html>
