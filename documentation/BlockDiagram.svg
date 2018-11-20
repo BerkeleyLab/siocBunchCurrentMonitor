@@ -293,7 +293,7 @@
   <use xlink:href="#glyph0-8" x="71.02055" y="56"/>
 </g>
 <path style="fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(1.568604%,19.999695%,100%);stroke-opacity:1;stroke-miterlimit:10;" d="M 170 531 L 242 531 " transform="matrix(1,0,0,1,-117,-304)"/>
-<path style="fill:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 297 450 L 297.5 360 L 432 360 L 432 516.332031 L 431.5 516.332031 L 432 585 L 431.5 594 L 297.5 594 L 297 540 " transform="matrix(1,0,0,1,-117,-304)"/>
+<path style="fill:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:10;" d="M 297 450 L 297.5 360 L 432 360 L 432 516.332031 L 432 513 L 432 593.25 L 297.5 594 L 297 540 " transform="matrix(1,0,0,1,-117,-304)"/>
 <g style="fill:rgb(0%,0%,0%);fill-opacity:1;">
   <use xlink:href="#glyph1-1" x="218.9668" y="81"/>
   <use xlink:href="#glyph1-2" x="227.518" y="81"/>

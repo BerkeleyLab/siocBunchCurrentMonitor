@@ -1,6 +1,6 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml"><head>
-    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-2">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <title>Bunch Current Monitor Support</title>
     <meta name="generator" content="amaya 8.5, see
       http://www.w3.org/Amaya/">
@@ -37,7 +37,7 @@ Injection Continuous".<br>
               bold;">Name</span><br>
           </td>
           <th style="text-align: center;">
-            <meta http-equiv="content-type" content="text/html; charset=ISO-8859-2">
+            <meta http-equiv="content-type" content="text/html; charset=UTF-8">
             ASYN<br>
             Subaddress<br>
           </th>
@@ -117,7 +117,7 @@ current value is not available in which case the units are simply scaled
  ADC counts.&nbsp; The record name implies that the units are those of 
 charge, not current.&nbsp; This is a leftover from a previous version of
  the monitor.&nbsp; Some facilities rename this record and the 
-corresponding <a href="#BunchQ_SI">string input time stamp record</a> with an &#8216;I&#8217; in place of the &#8216;Q&#8217;.<br>
+corresponding <a href="#BunchQ_SI">string input time stamp record</a> with an ‘I’ in place of the ‘Q’.<br>
 </td>
 </tr><tr>
   <td style="text-align: center;">BunchQdelta_WF</td>
@@ -440,7 +440,7 @@ whenever the record is processed.<br>
           </td>
           <td style="text-align: center;">longout</td>
 <td style="text-align: left;">Number of samples that the trigger point is delayed on the raw ADC waveform records.&nbsp; Range is 
-number of samples corresponding to&nbsp; &#177;1 full turn.<br>
+number of samples corresponding to&nbsp; ±1 full turn.<br>
 </td>
         </tr><tr>
     <td style="text-align: center;">squelchPPM<br>
@@ -850,7 +850,7 @@ SCAN=Passive, forward linked from $(P)$(R)BunchQinj_WF.
 </li><li>The IPv4 address of the bunch current monitor module.</li><li>The priority at which the port threads will run.&nbsp; A
             value of 0 or a missing value confirms the default medium priority.</li><li>An bitwise set of options</li>
 <ul>
-  <li>Bit 0 (0x1) &#8211; Set to indicate that the incoming ADC 
+  <li>Bit 0 (0x1) – Set to indicate that the incoming ADC 
 values should be negated.&nbsp; The peak finding algorithm looks for positive peaks only.</li>
   
 </ul>

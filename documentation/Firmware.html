@@ -59,10 +59,25 @@ F<sub>samp </sub>= F<sub>RF</sub> × 80 / 21
     <blockquote>26240 points × 4096 samples per point per
       acquisition ÷  1903.39×10<sup>6</sup> samples per
       second ≈ 56.5 ms per acquisition<br>
-</blockquote><br>
+</blockquote>
+<h3>LMK04208 Jitter Cleaner<br>
+</h3>
+
+<p>The jitter cleaner is configured to be a simple clock distribution 
+element as shown below.&nbsp; It would be preferable to use the jitter 
+cleaning capability but this is not possible since the VCXO does not 
+have adequate range to track ALS storage ring RF.</p>
+<p><img src="LMK04208.png" alt="" style=" width: 1101px; height: 843px;"><br>
+</p>
+<h3>LMX2594 RF Synthesizer</h3>
+<p>The RF synthesizer produces the ADC sampling clock as described above.&nbsp; The device is configured as shown below:</p>
+<p><img src="LMX2594.png" alt="" style=" width: 1101px; height: 843px;"><br>
+</p>
+<h3>
 
 
     
+</h3>
 <h2>Bunch Current Measurement<br>
 </h2>
 The following figure shows an example of a signal from a single 

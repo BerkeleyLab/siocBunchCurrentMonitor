@@ -55,6 +55,8 @@
 			<string>ShapedGraphic</string>
 			<key>ID</key>
 			<integer>76</integer>
+			<key>Layer</key>
+			<integer>1</integer>
 			<key>Style</key>
 			<dict>
 				<key>fill</key>
@@ -86,6 +88,8 @@ Attenuate}</string>
 			<string>LineGraphic</string>
 			<key>ID</key>
 			<integer>77</integer>
+			<key>Layer</key>
+			<integer>1</integer>
 			<key>Points</key>
 			<array>
 				<string>{270, 413.83333333333394}</string>
@@ -133,6 +137,8 @@ Attenuate}</string>
 			<string>Resize</string>
 			<key>ID</key>
 			<integer>75</integer>
+			<key>Layer</key>
+			<integer>1</integer>
 			<key>Style</key>
 			<dict>
 				<key>fill</key>
@@ -174,6 +180,8 @@ Attenuate}</string>
 			<string>LineGraphic</string>
 			<key>ID</key>
 			<integer>74</integer>
+			<key>Layer</key>
+			<integer>1</integer>
 			<key>Points</key>
 			<array>
 				<string>{207.25352112676057, 414}</string>
@@ -223,6 +231,8 @@ Attenuate}</string>
 			<string>Resize</string>
 			<key>ID</key>
 			<integer>73</integer>
+			<key>Layer</key>
+			<integer>1</integer>
 			<key>Style</key>
 			<dict>
 				<key>fill</key>
@@ -270,6 +280,8 @@ Attenuate}</string>
 			<string>Resize</string>
 			<key>ID</key>
 			<integer>72</integer>
+			<key>Layer</key>
+			<integer>1</integer>
 			<key>Style</key>
 			<dict>
 				<key>fill</key>
@@ -322,6 +334,8 @@ Attenuate}</string>
 			</dict>
 			<key>ID</key>
 			<integer>71</integer>
+			<key>Layer</key>
+			<integer>1</integer>
 			<key>Style</key>
 			<dict>
 				<key>fill</key>
@@ -387,6 +401,8 @@ Attenuate}</string>
 			<string>Resize</string>
 			<key>ID</key>
 			<integer>67</integer>
+			<key>Layer</key>
+			<integer>1</integer>
 			<key>Style</key>
 			<dict>
 				<key>fill</key>
@@ -434,6 +450,8 @@ Attenuate}</string>
 			<string>Resize</string>
 			<key>ID</key>
 			<integer>64</integer>
+			<key>Layer</key>
+			<integer>1</integer>
 			<key>Style</key>
 			<dict>
 				<key>fill</key>
@@ -481,6 +499,8 @@ Fiber}</string>
 			<string>ShapedGraphic</string>
 			<key>ID</key>
 			<integer>58</integer>
+			<key>Layer</key>
+			<integer>1</integer>
 			<key>Style</key>
 			<dict>
 				<key>shadow</key>
@@ -512,6 +532,8 @@ Fiber}</string>
 			<string>Resize</string>
 			<key>ID</key>
 			<integer>52</integer>
+			<key>Layer</key>
+			<integer>1</integer>
 			<key>Style</key>
 			<dict>
 				<key>fill</key>
@@ -554,6 +576,8 @@ to EPICS IOC}</string>
 			<string>LineGraphic</string>
 			<key>ID</key>
 			<integer>51</integer>
+			<key>Layer</key>
+			<integer>1</integer>
 			<key>Points</key>
 			<array>
 				<string>{395.5, 369}</string>
@@ -600,6 +624,8 @@ to EPICS IOC}</string>
 			<string>Resize</string>
 			<key>ID</key>
 			<integer>48</integer>
+			<key>Layer</key>
+			<integer>1</integer>
 			<key>Style</key>
 			<dict>
 				<key>fill</key>
@@ -643,6 +669,8 @@ to EPICS IOC}</string>
 			<string>LineGraphic</string>
 			<key>ID</key>
 			<integer>66</integer>
+			<key>Layer</key>
+			<integer>1</integer>
 			<key>Points</key>
 			<array>
 				<string>{360, 580.5}</string>
@@ -692,6 +720,8 @@ to EPICS IOC}</string>
 			<string>Resize</string>
 			<key>ID</key>
 			<integer>39</integer>
+			<key>Layer</key>
+			<integer>1</integer>
 			<key>Style</key>
 			<dict>
 				<key>fill</key>
@@ -737,6 +767,8 @@ to EPICS IOC}</string>
 			<string>ShapedGraphic</string>
 			<key>ID</key>
 			<integer>40</integer>
+			<key>Layer</key>
+			<integer>1</integer>
 			<key>Style</key>
 			<dict>
 				<key>fill</key>
@@ -762,6 +794,8 @@ to EPICS IOC}</string>
 			<string>Resize</string>
 			<key>ID</key>
 			<integer>41</integer>
+			<key>Layer</key>
+			<integer>1</integer>
 			<key>Style</key>
 			<dict>
 				<key>fill</key>
@@ -803,16 +837,18 @@ to EPICS IOC}</string>
 			<string>LineGraphic</string>
 			<key>ID</key>
 			<integer>42</integer>
+			<key>Layer</key>
+			<integer>1</integer>
 			<key>Points</key>
 			<array>
 				<string>{297, 450}</string>
 				<string>{297.49815498154982, 360}</string>
 				<string>{432, 360}</string>
 				<string>{432, 516.33333333333394}</string>
-				<string>{431.50184501845018, 516.33333333333394}</string>
+				<string>{432, 513}</string>
 				<string>{432, 585}</string>
 				<string>{432, 585}</string>
-				<string>{431.50184501845018, 594}</string>
+				<string>{432, 593.25}</string>
 				<string>{297.49815498154982, 594}</string>
 				<string>{297, 540}</string>
 			</array>
@@ -839,6 +875,8 @@ to EPICS IOC}</string>
 			<string>LineGraphic</string>
 			<key>ID</key>
 			<integer>55</integer>
+			<key>Layer</key>
+			<integer>1</integer>
 			<key>Points</key>
 			<array>
 				<string>{170, 531}</string>
@@ -884,6 +922,8 @@ to EPICS IOC}</string>
 			<string>ShapedGraphic</string>
 			<key>ID</key>
 			<integer>8</integer>
+			<key>Layer</key>
+			<integer>1</integer>
 			<key>Style</key>
 			<dict>
 				<key>shadow</key>
@@ -913,6 +953,8 @@ Adapter}</string>
 			<string>LineGraphic</string>
 			<key>ID</key>
 			<integer>57</integer>
+			<key>Layer</key>
+			<integer>1</integer>
 			<key>Points</key>
 			<array>
 				<string>{198, 342}</string>
@@ -953,6 +995,8 @@ Adapter}</string>
 			<string>LineGraphic</string>
 			<key>ID</key>
 			<integer>63</integer>
+			<key>Layer</key>
+			<integer>1</integer>
 			<key>Points</key>
 			<array>
 				<string>{496.375, 553.375}</string>
@@ -1013,6 +1057,18 @@ Adapter}</string>
 			<key>Lock</key>
 			<string>NO</string>
 			<key>Name</key>
+			<string>Layer 2</string>
+			<key>Print</key>
+			<string>YES</string>
+			<key>Slices</key>
+			<string>NO</string>
+			<key>View</key>
+			<string>YES</string>
+		</dict>
+		<dict>
+			<key>Lock</key>
+			<string>NO</string>
+			<key>Name</key>
 			<string>Layer 1</string>
 			<key>Print</key>
 			<string>YES</string>
@@ -1046,7 +1102,7 @@ Adapter}</string>
 	<key>MasterSheets</key>
 	<array/>
 	<key>ModificationDate</key>
-	<string>2018-11-19 21:04:22 +0000</string>
+	<string>2018-11-20 23:27:47 +0000</string>
 	<key>Modifier</key>
 	<string>Eric Norum</string>
 	<key>NotesVisible</key>
@@ -1142,7 +1198,7 @@ Adapter}</string>
 			<array>
 				<string>Canvas 1</string>
 				<real>2</real>
-				<real>8</real>
+				<real>16</real>
 			</array>
 		</array>
 	</dict>
