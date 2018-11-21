@@ -120,7 +120,7 @@ following algorithm.<br>
 <li>Bit 0 — Input with pull-up resistor.&nbsp; Pull to ground at startup
  to force IP and ethernet MAC addresses to their 'recovery mode' values 
 (192.168.1.128/24 and AA:4C:42:4E:4C:01, respectively).</li>
-  <li>Bit 1 — Event system 'Heartbeat' marker.<br>
+  <li>Bit 1 — Event system 'Heartbeat' marker output.<br>
   </li>
   <li>Bit 4 — 'Storage Ring Orbit Clock' marker output.<br>
   </li>
@@ -138,12 +138,11 @@ command to make it unique is required.&nbsp; Since no existing commands
 share a common leading letter this means that only the first character 
 of a command is needed.&nbsp; The commands are:<br></p>
 <dl style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">
-<dt><span style="font-weight: bold;">boot</span></dt><dd>The BPM prompts for confirmation and then restarts as if powered up.</dd><dt><br>
-  </dt>
+<dt><span style="font-weight: bold;">boot</span></dt><dd>The BPM prompts for confirmation and then restarts as if powered up.</dd>
 <dt><br>
 </dt><dt><span style="font-weight: bold;">clocks</span></dt>
 <dd>Show the frequencies of the various FPGA clocks.</dd>
-  <dt><br><span style="font-weight: bold;">debug [<span style="font-style: italic;">n</span>]</span></dt>
+  <dt><br><span style="font-weight: bold;">debug [<span style="font-style: italic;">n</span>]-</span></dt>
 <dd>The debugging flags are set to the specified value, if one is given.&nbsp; The bits are</dd>
 </dl>
 <ul style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none; margin-left: 40px;">
@@ -180,8 +179,20 @@ FPGA prompts for confirmation before writing to the flash memory.</dd>
 </h2>
 <dl>
 <dt>
-        <span style="font-weight: bold;">console.py</span></dt><dd>Connect to the console port of the FPGA.</dd>
+        <span style="font-weight: bold;">console.py</span></dt><dd>Connect to the console port of the FPGA.</dd></dl>
+<h2>Creating and Updating Flash Memory Bootable Image</h2>
+<p>In XSDK click on "Xilinx" -&gt; "Create Boot Image".&nbsp; In the 
+screen that pops up select "Import from existing BIF file" then browse 
+and select the FSBL.bif file as shown below.&nbsp; The window fields should populate as shown.&nbsp; Then click "Create Image".&nbsp; The resulting BOOT.bin file can be loaded into the ZCU111 flash memory using "Xilinx" -&gt; "Program Flash" (select qspi_dual_parallel) or using the TFTP server built into the bunch current monitor FPGA application.<br>
+</p>
+<p><img src="CreateBootImage.png" alt="" style=" width: 1163px; height: 734px;"><br>
+</p>
+<p><br>
+</p>
+<dl>
+
 </dl>
+
 <blockquote>
       <blockquote> </blockquote>
     </blockquote>
