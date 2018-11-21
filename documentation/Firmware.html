@@ -14,7 +14,7 @@
     from an ALS storage ring button is taken to the first ADC input and 
 the storage ring orbit clock is taken to the second ADC input.&nbsp; The
  latter is used as a data acquisition alignment trigger.&nbsp; The
-    ADC RF clock synthesizer is driven from ZCU111 input J019 which in 
+    ADC RF clock synthesizer is driven from ZCU111 input J109 which in 
 turn is driven from a signal derived from the storage ring RF reference
     as provided by the timing
     system.&nbsp; The timing system heartbeat event (event number 122) 
@@ -44,7 +44,7 @@ directly to J109 and a turn marker signal to the second ADC input.<br><br>
 </h2>
 The following figure shows an example of a signal from a single 
 bunch.&nbsp; The long green bar marks the peak sample and the short 
-green bars mark the samples used to compute the bunch current. <br>
+green bars mark the samples used to compute the bunch current.&nbsp;&nbsp; The full scale range of values is -32768 to +32767.<br>
 
 
 <br>
@@ -171,7 +171,7 @@ of a command is needed.&nbsp; The commands are:<br></p>
 <dt><br>
 </dt><dt><span style="font-weight: bold;">clocks</span></dt>
 <dd>Show the frequencies of the various FPGA clocks.</dd>
-  <dt><br><span style="font-weight: bold;">debug [<span style="font-style: italic;">n</span>]-</span></dt>
+  <dt><br><span style="font-weight: bold;">debug [<span style="font-style: italic;">n</span>]</span></dt>
 <dd>The debugging flags are set to the specified value, if one is given.&nbsp; The bits are</dd>
 </dl>
 <ul style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none; margin-left: 40px;">
