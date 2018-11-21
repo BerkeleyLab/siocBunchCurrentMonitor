@@ -1,0 +1,20 @@
+record(bi, "$(P)$(R)ADC_$(C):clipping") {
+    field(DESC, "Is ADC $(C) clipping?")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT), 0xF30$(H), 1)")
+    field(SCAN, "I/O Intr")
+    field(TSE,  "-2")
+    field(ZNAM, "")
+    field(ONAM, "CLIP")
+    field(OSV,  "MINOR")
+}
+record(bi, "$(P)$(R)ADC_$(C):overVoltage") {
+    field(DESC, "Is ADC $(C) over its voltage limit?")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT), 0xF40$(H), 1)")
+    field(SCAN, "I/O Intr")
+    field(TSE,  "-2")
+    field(ZNAM, "")
+    field(ONAM, "OverVoltage")
+    field(OSV,  "MAJOR")
+}
