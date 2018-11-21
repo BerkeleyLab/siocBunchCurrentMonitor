@@ -615,7 +615,7 @@ to EPICS IOC}</string>
 		</dict>
 		<dict>
 			<key>Bounds</key>
-			<string>{{126, 507.5}, {34, 47}}</string>
+			<string>{{121.5, 507.5}, {43, 47}}</string>
 			<key>Class</key>
 			<string>ShapedGraphic</string>
 			<key>FitText</key>
@@ -656,7 +656,7 @@ to EPICS IOC}</string>
 \pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\pardirnatural\qc\partightenfactor0
 
 \f0\fs24 \cf0 Signal\
-2V\sub p-p\
+1.5V\sub p-p\
 \nosupersub 50\uc0\u937 }</string>
 				<key>VerticalPad</key>
 				<real>0.0</real>
@@ -1102,7 +1102,7 @@ Adapter}</string>
 	<key>MasterSheets</key>
 	<array/>
 	<key>ModificationDate</key>
-	<string>2018-11-20 23:27:47 +0000</string>
+	<string>2018-11-21 21:54:31 +0000</string>
 	<key>Modifier</key>
 	<string>Eric Norum</string>
 	<key>NotesVisible</key>
