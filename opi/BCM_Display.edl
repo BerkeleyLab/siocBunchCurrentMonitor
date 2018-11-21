@@ -323,7 +323,7 @@ minor 1
 release 1
 x 873
 y 12
-w 117
+w 184
 h 21
 font "helvetica-bold-r-18.0"
 fgColor index 20
@@ -333,7 +333,7 @@ visPv "$(P)$(R)triggered"
 visMin "0"
 visMax "1"
 value {
-  "NO TRIGGER"
+  "NO TRIGGER EVENT"
 }
 autoSize
 endObjectProperties
