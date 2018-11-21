@@ -333,7 +333,7 @@ visPv "$(P)$(R)triggered"
 visMin "0"
 visMax "1"
 value {
-  "NO TRIGGER EVENT"
+  "NO TRIGGER"
 }
 autoSize
 endObjectProperties
