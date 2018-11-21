@@ -8,7 +8,7 @@
     <h2>Introduction</h2>
     A block diagram of the ALS bunch current monitor data acquisition
     hardware is shown below.<br>
-    <img src="BlockDiagram.svg" alt="" style="width: 789px; height: 519px;"><br>
+    <img src="BlockDiagram.svg" alt="" style="width: 789px; height: 519px;">1<br>
     The monitor consists of a Xilinx ZCU111 RF-SOC FPGA
     board coupled to aXM-500 BALUN daughter card.&nbsp; The signal
     from an ALS storage ring button is taken to the first ADC input and 
@@ -34,45 +34,7 @@ acquisition as a "post injection" acquisition.<br>
 The ADC inputs are transformer coupled so a DC block must be present if the input signal contains any DC component.<br>
 <br>
 Sites without a compatible event system can apply a clock reference 
-directly to J109 and a turn marker signal to the second ADC input.<br>
-    <h2>Data Acquisition Sampling Clock Generation</h2>
-    The ADC sampling clock is synchronized to the storage ring RF
-    reference provided by the facility timing system.&nbsp; The RF reference signal scaled by a factor of eight
-    is passed to the ZCU111 RF synthesizer chip.&nbsp; The RF synthesizer produces the sampling clock as shown
-    below:<br>
-    <blockquote>F<sub>RF</sub> = 499.64 MHz<br> <br>
-      F<sub>ref</sub> = F<sub>RF</sub> ÷ 8 = 62.455 MHz<br>
-      <br>
-      F<sub>VCO</sub> = F<sub>ref</sub> × (182+6/7) = 11420.342857 MHz<br>
-      <br>
-      F<sub>samp</sub> = F<sub>VCO</sub> ÷ 6 = 1903.390476 MHz<br>
-<br>
-F<sub>samp </sub>= F<sub>RF</sub> × 80 / 21
-    </blockquote>
-    Signals from multiple turns are interleaved resulting in an
-    effective sampling frequency 80 times that of the RF reference:<br>
-    <blockquote>F<sub>eff</sub> = F<sub>RF</sub> × 80 =
-      39.971 GHz &nbsp; &nbsp;&nbsp; (T<sub>eff</sub> ≈ 25.018 ps,
-      80 points per bucket, 26240 points per turn)<br>
-    </blockquote>
-    A complete acquisition takes about 56.5 ms to complete:<br>
-    <blockquote>26240 points × 4096 samples per point per
-      acquisition ÷  1903.39×10<sup>6</sup> samples per
-      second ≈ 56.5 ms per acquisition<br>
-</blockquote>
-<h3>LMK04208 Jitter Cleaner<br>
-</h3>
-
-<p>The jitter cleaner is configured to be a simple clock distribution 
-element as shown below.&nbsp; It would be preferable to use the jitter 
-cleaning capability but this is not possible since the VCXO does not 
-have adequate range to track ALS storage ring RF.</p>
-<p><img src="LMK04208.png" alt="" style=" width: 1101px; height: 843px;"><br>
-</p>
-<h3>LMX2594 RF Synthesizer</h3>
-<p>The RF synthesizer produces the ADC sampling clock as described above.&nbsp; The device is configured as shown below:</p>
-<p><img src="LMX2594.png" alt="" style=" width: 1101px; height: 843px;"><br>
-</p>
+directly to J109 and a turn marker signal to the second ADC input.<br><br>
 <h3>
 
 
@@ -82,9 +44,8 @@ have adequate range to track ALS storage ring RF.</p>
 </h2>
 The following figure shows an example of a signal from a single 
 bunch.&nbsp; The long green bar marks the peak sample and the short 
-green bars mark the samples used to compute the bunch current.<br>
-<div style="margin-left: 40px;"><img src="RawData.png" alt="" style=" width: 1200px; height: 437px;"><br>
-</div>
+green bars mark the samples used to compute the bunch current. <br>
+
 
 <br>
 The bunch current measurement begins by removing any DC offset from the 
@@ -97,14 +58,82 @@ following algorithm.<br>
   <li>Repeat for all buckets.</li>
   <li>Once all raw values have been determined convert the raw values to
  current per bucket by multiplying by the total beam current as measured
- by the DCCT and dividing by the sum of all raw values.</li>
+ by the DCCT and dividing by the sum of all raw values.</li></ul>
+<p>The following figure shows an example of a complete acquisition. The blue trace is the trigger signal (storage ring orbit clock).</p>
+<ul>
+
 </ul>
+
 
 
 <div style="margin-left: 40px;">
 
 </div>
 
+<h2>Data Acquisition Sampling Clock Generation</h2>
+
+    The ADC sampling clock is synchronized to the storage ring RF
+    reference provided by the facility timing system.&nbsp; The RF reference signal scaled by a factor of eight
+    is passed to the ZCU111 RF synthesizer chip.&nbsp; The RF synthesizer produces the sampling clock as shown
+    below:<br>
+
+    
+<blockquote>F<sub>RF</sub> = 499.64 MHz<br> <br>
+      F<sub>ref</sub> = F<sub>RF</sub> ÷ 8 = 62.455 MHz<br>
+      <br>
+      F<sub>VCO</sub> = F<sub>ref</sub> × (182+6/7) = 11420.342857 MHz<br>
+      <br>
+      F<sub>samp</sub> = F<sub>VCO</sub> ÷ 6 = 1903.390476 MHz<br>
+<br>
+F<sub>samp </sub>= F<sub>RF</sub> × 80 / 21
+    </blockquote>
+
+    Signals from multiple turns are interleaved resulting in an
+    effective sampling frequency 80 times that of the RF reference:<br>
+
+    
+<blockquote>F<sub>eff</sub> = F<sub>RF</sub> × 80 =
+      39.971 GHz &nbsp; &nbsp;&nbsp; (T<sub>eff</sub> ≈ 25.018 ps,
+      80 points per bucket, 26240 points per turn)<br>
+    </blockquote>
+
+    A complete acquisition takes about 56.5 ms to complete:<br>
+
+    
+<blockquote>26240 points × 4096 samples per point per
+      acquisition ÷  1903.39×10<sup>6</sup> samples per
+      second ≈ 56.5 ms per acquisition<br>
+</blockquote>
+
+<h3>LMK04208 Jitter Cleaner<br>
+</h3>
+
+
+<p>The jitter cleaner is configured to be a simple clock distribution 
+element as shown below.&nbsp; It would be preferable to use the jitter 
+cleaning capability but this is not possible since the VCXO does not 
+have adequate range to track the ALS storage ring RF.</p>
+
+<p><img src="file:///Users/wenorum/xildev/src/siocbcm/head/documentation/LMK04208.png" alt="" style=" width: 1101px; height: 843px;"><br>
+</p>
+
+<h3>LMX2594 RF Synthesizer</h3>
+
+<p>The RF synthesizer produces the ADC sampling clock as described above.&nbsp; The device is configured as shown below:</p>
+
+<p><img src="file:///Users/wenorum/xildev/src/siocbcm/head/documentation/LMX2594.png" alt="" style=" width: 1101px; height: 843px;"><br>
+  <br>
+</p>
+<h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">Setting Network Parameters</h2>
+<ol style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">
+<li>Depress the "Recovery" push button on the front panel while the 
+system is powering up or rebooting.&nbsp; This sets the IPv4 network 
+address to 192.168.1.128 and the Ethernet MAC address to AA:4C:42:4E:4C:01.<span class="Apple-converted-space">&nbsp;</span><br></li><li>Connect the user timing chassis to a 192.168.1.0/24 network and run the <a href="#scriptCONSOLE">console.py</a> from a host on that same network.<br>
+</li>
+  <li>Use the <a href="#cmdMAC">mac</a> and/or <a href="#cmdNET">net</a> commands to set the ethernet and/or IPv4 addresses.</li>
+  <li>Reboot or power cycle the system.</li>
+</ol>
+<p><span style="font-family: -webkit-standard;">Alternatively, a terminal emulator program and USB cable can be used to communicate with the system through its USB console serial port (115200-8N1) to issue the </span> <a href="file:///Users/wenorum/xildev/src/siocbcm/head/documentation/Firmware.html#cmdMAC">mac</a> and/or <a href="file:///Users/wenorum/xildev/src/siocbcm/head/documentation/Firmware.html#cmdNET">net</a> commands. </p>
 <h2>Diagnostic LEDs</h2>
 <p>The latter two ZCU111 diagnositic LEDs are assigned as follows:<br>
 </p>
@@ -159,10 +188,10 @@ acquisition is triggered as the result of more than 1.6 seconds elapsing
 <dt><span style="font-weight: bold;">evr</span></dt><dd>Show the embedded event receiver settings.</dd>
 </dl>
 <dl style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">
-<dt><span style="font-weight: bold;">log</span></dt><dd>Replay console startup messages.</dd><dt><br><span style="font-weight: bold;">mac [aa:bb:cc:dd:ee:ff]</span></dt><dd>Show
+<dt><span style="font-weight: bold;">log</span></dt><dd>Replay console startup messages.</dd><dt><br><span style="font-weight: bold;"><a name="cmdMAC"></a>mac [aa:bb:cc:dd:ee:ff]</span></dt><dd>Show
  the Ethernet MAC address if no argument is present otherwise set the 
 MAC address in flash memory.&nbsp; The FGPA prompts for confirmation 
-before writing to the flash memory.<br></dd><dt><br></dt><dt><span style="font-weight: bold;">net [</span><span style="font-weight: bold;">www.xxx.yyy.zzz[/n]]</span></dt><dd>Show
+before writing to the flash memory.<br></dd><dt><br></dt><dt><span style="font-weight: bold;"><a name="cmdNET"></a>net [</span><span style="font-weight: bold;">www.xxx.yyy.zzz[/n]]</span></dt><dd>Show
  the network settings if no argument is present otherwise set network 
 parameters in flash memory based on the argument.&nbsp; The network 
 address is set to the specified value.&nbsp; The netmask is set based on
@@ -179,11 +208,24 @@ FPGA prompts for confirmation before writing to the flash memory.</dd>
 </h2>
 <dl>
 <dt>
-        <span style="font-weight: bold;">console.py</span></dt><dd>Connect to the console port of the FPGA.</dd></dl>
+        <span style="font-weight: bold;"><a name="scriptCONSOLE"></a>console.py [-a IP_name_or_address]<br>
+</span></dt><dd>Connect to the console port of the FPGA.</dd></dl>
+<h2>TFTP server</h2>
+<p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">The
+ FPGA firmware, bootstrap loader and executable image are stored in a 
+single file in flash memory.&nbsp; This file, with name 'BOOT.bin' can 
+be uploaded to, or downloaded from, the flash memory using the TFTP 
+server in the FPGA application.&nbsp; The file must be transferred in 
+'octet' (binary) mode.&nbsp; The file name 
+comparison in the FPGA ignores case and any characters after the initial 
+part of the name. For example, the file can be uploaded or download as<span class="Apple-converted-space"> </span>'BOOT‑2018‑09‑21.bin' just as well as 'BOOT.bin'.<span class="Apple-converted-space"></span><span class="Apple-converted-space"></span>&nbsp;
+ The TFTP server is limited to a single active transfer at a time.&nbsp; 
+Don't attempt simultaneous transfers from multiple clients.<br>
+</p>
 <h2>Creating and Updating Flash Memory Bootable Image</h2>
 <p>In XSDK click on "Xilinx" -&gt; "Create Boot Image".&nbsp; In the 
 screen that pops up select "Import from existing BIF file" then browse 
-and select the FSBL.bif file as shown below.&nbsp; The window fields should populate as shown.&nbsp; Then click "Create Image".&nbsp; The resulting BOOT.bin file can be loaded into the ZCU111 flash memory using "Xilinx" -&gt; "Program Flash" (select qspi_dual_parallel) or using the TFTP server built into the bunch current monitor FPGA application.<br>
+and select the FSBL.bif file as shown below.&nbsp; The window fields should populate as shown.&nbsp; Then click "Create Image".&nbsp; The resulting BOOT.bin file can be loaded into the ZCU111 flash memory using "Xilinx" -&gt; "Program Flash" (select qspi_dual_parallel) or using the TFTP server mentioned above.<br>
 </p>
 <p><img src="CreateBootImage.png" alt="" style=" width: 1163px; height: 734px;"><br>
 </p>

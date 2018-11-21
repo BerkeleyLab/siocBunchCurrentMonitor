@@ -1,0 +1,84 @@
+#!/usr/bin/env python
+
+#
+# Set trigger delay based on cam bucket signal
+#
+
+from epics import PV
+import argparse
+import operator
+import sys
+
+# Set these to match your environment
+SAMPLES_PER_BUCKET  = 80
+BUCKETS_PER_TURN    = 328
+FIRST_BUCKET_NUMBER = 1 # 0 or 1
+
+parser = argparse.ArgumentParser(description='Set bunch current monitor trigger delay.', formatter_class=argparse.ArgumentDefaultsHelpFormatter)
+parser.add_argument('-c', '--cam', type=int, default='308', help='Cam bucket number (must be bucket with highest charge!)')
+parser.add_argument('-p', '--prefix', default='SR1:BCM:', help='PV name prefix')
+parser.add_argument('-u', '--update', action='store_true', help='Update with derived value')
+args = parser.parse_args()
+if ((args.cam < FIRST_BUCKET_NUMBER) or \
+    (args.cam >= FIRST_BUCKET_NUMBER + BUCKETS_PER_TURN)):
+    print >>sys.stderr, 'Cam bucket argument %s out of range [%d..%d].' % \
+     (args.cam, FIRST_BUCKET_NUMBER, FIRST_BUCKET_NUMBER + BUCKETS_PER_TURN - 1)
+    sys.exit(1)
+ADC_LEN = SAMPLES_PER_BUCKET * BUCKETS_PER_TURN
+
+def getPV(suffix):
+    pvName = args.prefix + suffix
+    pv = PV(pvName)
+    if (not pv):
+        print >>sys.stderr, 'Can\'t connect to "%s".\n' % (pvName)
+        sys.exit(1)
+    pv.get_ctrlvars()
+    if (pv.severity != 0):
+        print >>sys.stderr, 'Value of "%s" is questionable -- severity=%d.\n' % (pvName, pv.severity)
+        sys.exit(1)
+    return pv
+    
+pvWF = getPV('ADC_WF')
+adc = pvWF.value
+if (len(adc) != ADC_LEN):
+    print >>sys.stderr, 'Waveform length is %d samples -- expected %d.' % (len(adc), ADC_LEN)
+    sys.exit(1)
+pvTriggerDelay = getPV('triggerDelay')
+dly = pvTriggerDelay.value
+
+# Find peak
+max_index, max_value = max(enumerate(adc), key=operator.itemgetter(1))
+
+# Find following zero crossing
+final_index = -1
+for i in range(1, SAMPLES_PER_BUCKET):
+    check_index = (max_index + i) % ADC_LEN
+    if (adc[check_index] < 0):
+        final_index = check_index
+        break
+if (final_index < 0):
+     print >>sys.stderr, "Can't find zero crossing after sample %d!" % max_index
+     sys.exit(1)
+
+# Determine sample index, which if placed first, would make the
+# bucket with the peak signal be the first (0 or 1) bucket.
+first_index = (final_index - ((SAMPLES_PER_BUCKET/2) + 1) + ADC_LEN) % ADC_LEN 
+
+# Shift that to be the specified bucket number
+delayChange = (first_index + ADC_LEN - \
+              ((args.cam - FIRST_BUCKET_NUMBER) * SAMPLES_PER_BUCKET)) % ADC_LEN
+newDelay = (dly + delayChange) % ADC_LEN
+print 'Trigger delay value %d' % (dly),
+if (delayChange == 0):
+    if (args.update):
+        print 'already correct -- will not be updated.'
+    else:
+        print 'already correct.'
+elif (abs(delayChange) <= 2):
+    print ', should be %d -- close enough, no need to update.' % (newDelay)
+else:
+    print ', %s be %d.' % ('will' if args.update else 'should', newDelay)
+    if (args.update):
+        if (pvTriggerDelay.put(newDelay, wait=True) != 1):
+            print >>sys.stderr, 'Unable to write value to "%s".' % (pvTriggerDelay.pvname)
+            sys.exit(2)
