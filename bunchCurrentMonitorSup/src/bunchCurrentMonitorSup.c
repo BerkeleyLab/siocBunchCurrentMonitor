@@ -813,7 +813,7 @@ int32Read(void *pvt, asynUser *pasynUser, epicsInt32 *value)
         pdpvt->commandPacket.command = address;
         status = cmdWriteRead (pdpvt, pasynUser, 0, &nRead);
         processMonitorPacket(pdpvt, status, nRead);
-        *value = 0;
+        if (nRead >= 1) *value = pdpvt->replyPacket.args[nRead-1];
         break;
 
     case BCM_PROTOCOL_CMD_HI_LONGIN:

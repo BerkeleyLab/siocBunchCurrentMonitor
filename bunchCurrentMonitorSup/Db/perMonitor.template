@@ -1,10 +1,13 @@
 #
 # Trigger a system monitor readback
+# Value is the FPGA power-up status
 #
 record (bi, "$(P)$(R)sysmonTrig_") {
     field(DESC, "Trigger system monitor readback")
     field(DTYP, "asynInt32")
     field(INP,  "@asyn($(PORT) 0x2000 0)")
+    field(ZNAM, "Running")
+    field(ONAM, "Rebooted")
     field(SCAN, "2 second")
     field(PINI, "YES")
     field(FLNK, "$(P)$(R)reconnChk_")
@@ -12,14 +15,16 @@ record (bi, "$(P)$(R)sysmonTrig_") {
 
 #
 # Push values to FPGA on reconnection.
-# Monitor the status of a periodically-scanned readback to detect reconnection.
+# Monitor the status of a periodically-scanned readback to
+# detect reconnection or FPGA power up.
 # Fanout records with more links would certainly have been nice!
 #
 record(calcout, "$(P)$(R)reconnChk_") {
     field(DESC, "Push on reconnect")
     field(INPA, "$(P)$(R)sysmonTrig_.STAT NPP")
+    field(INPB, "$(P)$(R)sysmonTrig_ NPP")
     field(INPD, "0")
-    field(CALC, "A=0&&D!=0;D:=A")
+    field(CALC, "A=0&&((D!=0)||B);D:=A")
     field(OOPT, "When Non-zero")
     field(OUT,  "$(P)$(R)reconnA_.PROC")
 }
@@ -36,23 +41,29 @@ record(fanout, "$(P)$(R)reconnA_") {
 record(fanout, "$(P)$(R)reconnB_") {
     field(LNK1, "$(P)$(R)triggerDelay")
     field(LNK2, "$(P)$(R)squelchPPM")
+    field(LNK3, "$(P)$(R)clrPowerup_")
+}
+record(longout, "$(P)$(R)clrPowerup_") {
+    field(DESC, "Clear FPGA power-up status")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT) 0x1000 0)")
 }
 
 #
 # Acquisition modifiers
 # The sample count record is special in that the record value is unimportant.
-# The configuration value, as specified in config.h, is sent to the FPGA
-# whenever the record is processed.
+# The configuration value, as specified in config.h, is sent to
+# the FPGA whenever the record is processed.
 #
 record(longout, "$(P)$(R)acq:SetSampleCount") {
     field(DESC, "Set number of samples per acquisition")
     field(DTYP, "asynInt32")
-    field(OUT,  "@asyn($(PORT) 0x1000 0)")
+    field(OUT,  "@asyn($(PORT) 0x1001 0)")
 }
 record(longout, "$(P)$(R)acq:PassCount") {
     field(DESC, "Set acquisition averaging count")
     field(DTYP, "asynInt32")
-    field(OUT,  "@asyn($(PORT) 0x1001 0)")
+    field(OUT,  "@asyn($(PORT) 0x1002 0)")
     field(LOPR, "1")
     field(HOPR, "4096")
     field(DRVL, "1")
