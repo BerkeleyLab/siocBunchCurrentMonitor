@@ -59,7 +59,8 @@ following algorithm.<br>
   <li>Once all raw values have been determined convert the raw values to
  current per bucket by multiplying by the total beam current as measured
  by the DCCT and dividing by the sum of all raw values.</li></ul>
-<p>The following figure shows an example of a complete acquisition. The blue trace is the trigger signal (storage ring orbit clock).</p>
+<p>The following figure shows an example of a complete acquisition. The 
+blue trace is the trigger signal (storage ring orbit clock).</p>
 <ul>
 
 </ul>
@@ -133,7 +134,10 @@ address to 192.168.1.128 and the Ethernet MAC address to AA:4C:42:4E:4C:01.<span
   <li>Use the <a href="#cmdMAC">mac</a> and/or <a href="#cmdNET">net</a> commands to set the ethernet and/or IPv4 addresses.</li>
   <li>Reboot or power cycle the system.</li>
 </ol>
-<p><span style="font-family: -webkit-standard;">Alternatively, a terminal emulator program and USB cable can be used to communicate with the system through its USB console serial port (115200-8N1) to issue the </span> <a href="file:///Users/wenorum/xildev/src/siocbcm/head/documentation/Firmware.html#cmdMAC">mac</a> and/or <a href="file:///Users/wenorum/xildev/src/siocbcm/head/documentation/Firmware.html#cmdNET">net</a> commands. </p>
+<p><span style="font-family: -webkit-standard;">Alternatively, a 
+terminal emulator program and USB cable can be used to communicate with 
+the system through its USB console serial port (115200-8N1) to issue the
+ </span> <a href="file:///Users/wenorum/xildev/src/siocbcm/head/documentation/Firmware.html#cmdMAC">mac</a> and/or <a href="file:///Users/wenorum/xildev/src/siocbcm/head/documentation/Firmware.html#cmdNET">net</a> commands. </p>
 <h2>Diagnostic LEDs</h2>
 <p>The latter two ZCU111 diagnositic LEDs are assigned as follows:<br>
 </p>
@@ -200,9 +204,18 @@ length is omitted a value of 24 (Class C network) is used.&nbsp; The
 FPGA prompts for confirmation before writing to the flash memory.</dd>
 </dl>
 <dl style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">
-<dt><span style="font-weight: bold;">reg r [n]</span></dt><dd><span style="font-weight: bold;"></span>Show the contents of<span class="Apple-converted-space">&nbsp;</span><span style="font-weight: bold;">n</span><span class="Apple-converted-space">&nbsp;</span>(default 1) general-purpose I/O registers starting at register<span class="Apple-converted-space">&nbsp;</span><span style="font-weight: bold;">r</span>.</dd><dt><br><span style="font-weight: bold;">stats</span></dt><dd>Show the network statistics.</dd><dt><br></dt><dt><span style="font-weight: bold;">values</span></dt><dd>Show values of assorted system monitors.<br>
-</dd>
+<dt><span style="font-weight: bold;">reg r [n]</span></dt><dd><span style="font-weight: bold;"></span>Show the contents of<span class="Apple-converted-space">&nbsp;</span><span style="font-weight: bold;">n</span><span class="Apple-converted-space">&nbsp;</span>(default 1) general-purpose I/O registers starting at register<span class="Apple-converted-space">&nbsp;</span><span style="font-weight: bold;">r</span>.</dd><dt><br>
+<span style="font-weight: bold;">stats</span></dt><dd>Show the network statistics.</dd></dl>
+<dl style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">
+<dt><span style="font-weight: bold;">values</span></dt><dd>Show values of assorted system monitors</dd>
 </dl>
+<dl style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">
+<dt><span style="font-weight: bold;">xcvr [-n | -r]<br>
+  </span></dt><dd>Generate event link GTY transceiver eye diagram.&nbsp; The default is an ASCII-art image but this can be changed to a numeric value of 1+ceil(log<sub>2</sub>(errorCount)) at each point (points at which the error count saturated are still shown as '@' characters and points at which the error count is 0 are still shown as space characters) or to a raw error count value.&nbsp; <br>
+  </dd>
+
+</dl>
+
 <h2>Support Scripts<br>
 
 </h2>
@@ -225,7 +238,11 @@ Don't attempt simultaneous transfers from multiple clients.<br>
 <h2>Creating and Updating Flash Memory Bootable Image</h2>
 <p>In XSDK click on "Xilinx" -&gt; "Create Boot Image".&nbsp; In the 
 screen that pops up select "Import from existing BIF file" then browse 
-and select the FSBL.bif file as shown below.&nbsp; The window fields should populate as shown.&nbsp; Then click "Create Image".&nbsp; The resulting BOOT.bin file can be loaded into the ZCU111 flash memory using "Xilinx" -&gt; "Program Flash" (select qspi_dual_parallel) or using the TFTP server mentioned above.<br>
+and select the FSBL.bif file as shown below.&nbsp; The window fields 
+should populate as shown.&nbsp; Then click "Create Image".&nbsp; The 
+resulting BOOT.bin file can be loaded into the ZCU111 flash memory using
+ "Xilinx" -&gt; "Program Flash" (select qspi_dual_parallel) or using the
+ TFTP server mentioned above.<br>
 </p>
 <p><img src="CreateBootImage.png" alt="" style=" width: 1163px; height: 734px;"><br>
 </p>

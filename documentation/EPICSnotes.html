@@ -392,20 +392,32 @@ Set DTYP=asynInt32 and OUT="@asyn($(PORT) <span style="font-style: italic;">xxx<
           </th>
         </tr>
         <tr>
-  <td style="text-align: center;">acq:SetSampleCount<br>
+  <td style="text-align: center;">clrPowerup_<br>
   </td>
   <td style="text-align: center;">0x1000<br>
   </td>
   <td style="text-align: center;">longout<br>
   </td>
-  <td style="text-align: left;">Set number of samples per acquisition.&nbsp; The value written to the record is unimportant.&nbsp; The configuration value, as specified in config.h, is sent to the FPGA<br>
-whenever the record is processed.<br>
+  <td style="vertical-align: middle; text-align: left;">Part of the update on reconnect mechanism.&nbsp; Clears the FPGA 'power up' status.<br>
+  </td>
+</tr>
+<tr>
+  <td style="text-align: center;">acq:SetSampleCount<br>
+  </td>
+  <td style="text-align: center;">0x1001<br>
+  </td>
+  <td style="text-align: center;">longout<br>
+  </td>
+  <td style="text-align: left;">Set number of samples per 
+acquisition.&nbsp; The value written to the record is unimportant.&nbsp;
+ The configuration value, as specified in config.h, is sent to the 
+FPGAwhenever the record is processed.<br>
   </td>
 </tr>
 <tr>
   <td style="text-align: center;">acq:PassCount<br>
   </td>
-  <td style="text-align: center;">0x1001<br>
+  <td style="text-align: center;">0x1002<br>
   </td>
   <td style="text-align: center;">longout<br>
   </td>
@@ -423,7 +435,7 @@ whenever the record is processed.<br>
   </td>
 </tr>
 <tr>
-          <td align="center" valign="middle">triggerLevel<br>
+          <td style="text-align: center;">triggerLevel<br>
           </td>
           <td style="text-align: center;">0xcF100<br>
           </td>
@@ -729,7 +741,7 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   </td>
   <td style="text-align: center;">0x2112<br>
   </td>
-  <td style="vertical-align: top;">EVR status bits (Bit 0=SROC synced to heartbeat, Bit 1=heartbeat event present, Bit 2=PPs event present).<br>
+  <td style="vertical-align: top;">EVR status bits (Bit 0=SROC synced to heartbeat, Bit 1=heartbeat event present, Bit 2=PPS event present).<br>
   </td>
 </tr>
 <tr>
@@ -804,7 +816,7 @@ SCAN=Passive, forward linked from $(P)$(R)BunchQinj_WF.
     ($(P)$(R)reconnChk_) that monitors the STAT field of a
     periodically-scanned readback record ($(P)$(R)sysmonTrig_) and
     causes a number of fanout records ($(P)$(R)reconn<span style="font-style: italic;">X</span>_)to process when that status
-    returns to 0.&nbsp; The fanout records in turn cause the various
+    returns to 0 or when the FPGA 'power up' condition is detected.&nbsp; The fanout records in turn cause the various
     input and output records to process and send their values to the FPGA.<br>
 <br>
 <h1>Using bunch current monitor support in an application</h1>
@@ -868,6 +880,7 @@ values should be negated.&nbsp; The peak finding algorithm looks for positive pe
 
 
   
+
 
 
 
