@@ -211,7 +211,7 @@ FPGA prompts for confirmation before writing to the flash memory.</dd>
 </dl>
 <dl style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">
 <dt><span style="font-weight: bold;">xcvr [-n | -r]<br>
-  </span></dt><dd>Generate event link GTY transceiver eye diagram.&nbsp; The default is an ASCII-art image but this can be changed to a numeric value of 1+ceil(log<sub>2</sub>(errorCount)) at each point (points at which the error count saturated are still shown as '@' characters and points at which the error count is 0 are still shown as space characters) or to a raw error count value.&nbsp; <br>
+  </span></dt><dd>Generate event link GTY transceiver eye diagram.&nbsp; The default is an ASCII-art image but this can be changed to a numeric value of floor(log<sub>2</sub>(errorCount)) at each point (points at which the error count saturated are still shown as '@' characters and points at which the error count is 0 are still shown as space characters) or to a raw error count value.&nbsp; <br>
   </dd>
 
 </dl>
