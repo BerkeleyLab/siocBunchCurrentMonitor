@@ -179,14 +179,19 @@ of a command is needed.&nbsp; The commands are:<br></p>
 <dd>The debugging flags are set to the specified value, if one is given.&nbsp; The bits are</dd>
 </dl>
 <ul style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none; margin-left: 40px;">
-<li>Bit 1 &nbsp; — Enable messages related to the EPICS UDP port..<br></li><li>Bit 2&nbsp;&nbsp; — Enable messages related to the TFTP UDP port.t.</li><li>Bit
- 3&nbsp;&nbsp; — Enable 'Cancel readout' messsages when the IOC fails to
+<li>Bit 0 &nbsp; — Enable messages related to the EPICS UDP port..<br></li><li>Bit 1 &nbsp; — Enable messages related to the TFTP UDP port.t.</li><li>Bit 2 &nbsp; — Enable 'Cancel readout' messsages when the IOC fails to
  read a complete waveform within 5 seconds of acquisition completing.<br>
-</li><li>Bit 4 &nbsp; — Enable 'Soft trigger' messsages when an 
+</li><li>Bit 3 &nbsp; — Enable 'Soft trigger' messsages when an 
 acquisition is triggered as the result of more than 1.6 seconds elapsing
- from the time the acquisition was armed.</li><li>Bit 5 &nbsp; — Enable messages related to I<sup>2</sup>C I/O transactions.<br>
-</li><li>Bit 6 &nbsp; — Enable messages related to flash memory I/O transactions..</li><li>Bit 12 — Show all the RF synthesizer register contents.<br>
-</li><li>Bit 13 — Show a subset of the RF synthesizer registers.</li><li>Bit 14 — Show the status of the RF ADCs.<br></li>
+ from the time the acquisition was armed.</li><li>Bit 4 &nbsp; — Enable messages related to I<sup>2</sup>C I/O transactions.<br>
+</li><li>Bit 5 &nbsp; — Enable messages related to flash memory I/O transactions.</li>
+<li>Bit 6 &nbsp; — Enable messages related to dynamic reconfiguration port (eye scan) transactions.</li>
+<li>Bit 12 — Show all the RF synthesizer register contents.<br>
+</li><li>Bit 13 — Show a subset of the RF synthesizer registers.</li><li>Bit 14 — Show the status of the RF ADCs.</li>
+<li>Bit 15 — Show the eye scan dynamic reconfiguration port registers.</li>
+<li>Bit 16 — Reset the event receiver GTY transceiver.&nbsp; Sometimes necessary to get transceiver eye scans to work.<br>
+</li>
+
 </ul>
 <dl style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">
 <dt><span style="font-weight: bold;">evr</span></dt><dd>Show the embedded event receiver settings.</dd>
@@ -211,7 +216,14 @@ FPGA prompts for confirmation before writing to the flash memory.</dd>
 </dl>
 <dl style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">
 <dt><span style="font-weight: bold;">xcvr [-n | -r]<br>
-  </span></dt><dd>Generate event link GTY transceiver eye diagram.&nbsp; The default is an ASCII-art image but this can be changed to a numeric value of floor(log<sub>2</sub>(errorCount)) at each point (points at which the error count saturated are still shown as '@' characters and points at which the error count is 0 are still shown as space characters) or to a raw error count value.&nbsp; <br>
+  </span></dt><dd>Generate event link GTY transceiver eye diagram.&nbsp;
+ The default is an ASCII-art image.&nbsp; The -n option changes the 
+display to a numeric value of floor(log<sub>2</sub>(errorCount))
+ at each point (points at which the error count saturated are still 
+shown as '@' characters and points at which the error count is 0 are 
+still shown as space characters).&nbsp;&nbsp; The -r option produces a 
+raw table with first column the horizontal offset, the second column the
+ vertical offset and the third and final column the error count.<br>
   </dd>
 
 </dl>
