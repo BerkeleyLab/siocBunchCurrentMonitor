@@ -263,6 +263,10 @@ record(longin, "$(P)$(R)evrStatus_") {
     field(SCAN, "I/O Intr")
     field(TSE,  "-2")
 }
+
+#
+# Acquisition status
+#
 record(bi, "$(P)$(R)triggered") {
     field(DESC, "Is acquisition trigger present?")
     field(DTYP, "asynInt32")
@@ -271,6 +275,16 @@ record(bi, "$(P)$(R)triggered") {
     field(TSE,  "-2")
     field(ZNAM, "Missing")
     field(ONAM, "Present")
+}
+record(bi, "$(P)$(R)softTrigger") {
+    field(DESC, "Acquisition was software triggered?")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT), 0xF601, 0)")
+    field(SCAN, "I/O Intr")
+    field(TSE,  "-2")
+    field(ZNAM, "Event")
+    field(ONAM, "Software")
+    field(OSV,  "MINOR")
 }
 
 #

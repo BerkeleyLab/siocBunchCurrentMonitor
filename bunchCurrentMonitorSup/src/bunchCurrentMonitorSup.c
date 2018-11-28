@@ -76,11 +76,10 @@
 #define OPTION_NEGATE                   0x1
 
 /*
- * Bits in acquisitionStatus
+ * Bits in acqStatus
  */
 #define ACQ_STATUS_CLIPPING(a)          (0x1 << (2*(a)))
 #define ACQ_STATUS_OVER_VOLTAGE(a)      (0x2 << (2*(a)))
-#define ACQSTATUS_FOLLOWS_INJECTION     0x80000000
 #define ACQ_STATUS_TILE_PLL_LOCKED(t)   (0x1 << (16+(t)))
 
 /*
@@ -121,7 +120,7 @@ typedef struct drvPvt {
     int             squelch;
     int             triggerDelay;
     int             triggerLevel;
-    int             acquisitionStatus;
+    int             acqStatus;
     int             triggerPresent;
 
     /*
@@ -310,7 +309,9 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
         case A_WAVEFORMS_IDX_BUNCH_Q:       buf = pdpvt->bunchQ;        break;
         case A_WAVEFORMS_IDX_BUNCH_Q_DELTA: buf = pdpvt->bunchQdelta;   break;
         case A_WAVEFORMS_IDX_BUNCH_Q_INJ:
-            if (!(pdpvt->acquisitionStatus & ACQSTATUS_FOLLOWS_INJECTION)) continue;
+            if (!(pdpvt->acqStatus & BCM_PROTOCOL_ACQ_FOLLOWS_INJECTION)) {
+                continue;
+            }
             buf = pdpvt->bunchQdelta;
             break;
         default: continue;
@@ -384,19 +385,28 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
         if (ahi == A_HI_IOC) { 
             switch (alo) {
             case A_IOC_LO_ACQ_STATUS_CLIPPING:
-                v = (pdpvt->acquisitionStatus & ACQ_STATUS_CLIPPING(idx)) != 0;
+                v = (pdpvt->acqStatus & ACQ_STATUS_CLIPPING(idx)) != 0;
                 break;
 
             case A_IOC_LO_ACQ_STATUS_OVER_VOLTAGE:
-                v = (pdpvt->acquisitionStatus & ACQ_STATUS_OVER_VOLTAGE(idx)) != 0;
+                v = (pdpvt->acqStatus & ACQ_STATUS_OVER_VOLTAGE(idx)) != 0;
                 break;
 
             case A_IOC_LO_ACQ_STATUS_PLL_LOCKED: 
-                v = (pdpvt->acquisitionStatus & ACQ_STATUS_TILE_PLL_LOCKED(idx)) != 0;
+                v = (pdpvt->acqStatus & ACQ_STATUS_TILE_PLL_LOCKED(idx)) != 0;
                 break;
 
             case A_IOC_LO_TRIGGER_STATUS:
-                v = pdpvt->triggerPresent;
+                switch(idx) {
+                case 0:
+                    v = pdpvt->triggerPresent;
+                    break;
+                case 1:
+                    v = (pdpvt->acqStatus&BCM_PROTOCOL_ACQ_SOFTWARE_TRIGGER)!=0;
+                    break;
+                default:
+                    continue;
+                }
                 break;
 
             default:
@@ -551,7 +561,7 @@ readWaveforms(drvPvt *pdpvt, asynUser *pasynUser, int nRead)
 
     pdpvt->acquisitionPOSIXseconds = pdpvt->replyPacket.args[0];
     pdpvt->acquisitionTicks = pdpvt->replyPacket.args[1];
-    pdpvt->acquisitionStatus = pdpvt->replyPacket.args[2];
+    pdpvt->acqStatus = pdpvt->replyPacket.args[2];
     for (;;) {
         int srcIdx = 3;
         while ((srcIdx < nRead) && (readOffset < CFG_SAMPLES_PER_PASS)) {

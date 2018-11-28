@@ -4,7 +4,7 @@ major 4
 minor 0
 release 1
 x 45
-y 133
+y 177
 w 1110
 h 600
 font "helvetica-medium-r-18.0"
@@ -321,9 +321,9 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 873
-y 12
-w 184
+x 975
+y 7
+w 117
 h 21
 font "helvetica-bold-r-18.0"
 fgColor index 20
@@ -334,6 +334,29 @@ visMin "0"
 visMax "1"
 value {
   "NO TRIGGER"
+}
+autoSize
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 790
+y 7
+w 150
+h 21
+font "helvetica-bold-r-18.0"
+fgColor index 35
+bgColor index 19
+useDisplayBg
+visPv "$(P)$(R)softTrigger"
+visMin "1"
+visMax "2"
+value {
+  "No Trigger Event"
 }
 autoSize
 endObjectProperties
