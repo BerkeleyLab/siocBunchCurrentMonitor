@@ -19,8 +19,7 @@ turn is driven from a signal derived from the storage ring RF reference
     as provided by the timing
     system.&nbsp; The timing system heartbeat event (event number 122) 
 is used to 
-synchronize the storage ring orbit clock marker output on bit 4 of PMOD 
-connector 0.&nbsp; The firmware accumulates up to 4096 samples at
+synchronize the storage ring orbit clock marker output on ADCIO_00 of the data converter I/O mezzanine card.&nbsp; The firmware accumulates up to 4096 samples at
     each point and sends the average values to the EPICS IOC for further
     analysis.&nbsp; Data acquisition is triggered by the arrival of a 
 "Post SR Injection Continuous"

@@ -47,88 +47,8 @@
 	<key>GraphicsList</key>
 	<array>
 		<dict>
-			<key>AllowConnections</key>
-			<string>NO</string>
 			<key>Bounds</key>
-			<string>{{207, 396}, {63, 36}}</string>
-			<key>Class</key>
-			<string>ShapedGraphic</string>
-			<key>ID</key>
-			<integer>76</integer>
-			<key>Layer</key>
-			<integer>1</integer>
-			<key>Style</key>
-			<dict>
-				<key>fill</key>
-				<dict>
-					<key>Draws</key>
-					<string>NO</string>
-				</dict>
-				<key>shadow</key>
-				<dict>
-					<key>Draws</key>
-					<string>NO</string>
-				</dict>
-			</dict>
-			<key>Text</key>
-			<dict>
-				<key>Text</key>
-				<string>{\rtf1\ansi\ansicpg1252\cocoartf1671
-{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
-{\colortbl;\red255\green255\blue255;}
-{\*\expandedcolortbl;;}
-\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\pardirnatural\qc\partightenfactor0
-
-\f0\fs24 \cf0 DC block,\
-Attenuate}</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>Class</key>
-			<string>LineGraphic</string>
-			<key>ID</key>
-			<integer>77</integer>
-			<key>Layer</key>
-			<integer>1</integer>
-			<key>Points</key>
-			<array>
-				<string>{270, 413.83333333333394}</string>
-				<string>{297, 413.83333333333394}</string>
-			</array>
-			<key>Style</key>
-			<dict>
-				<key>shadow</key>
-				<dict>
-					<key>Draws</key>
-					<string>NO</string>
-				</dict>
-				<key>stroke</key>
-				<dict>
-					<key>Color</key>
-					<dict>
-						<key>b</key>
-						<real>1</real>
-						<key>g</key>
-						<real>0.0</real>
-						<key>r</key>
-						<real>0.0</real>
-					</dict>
-					<key>CornerRadius</key>
-					<real>10</real>
-					<key>HeadArrow</key>
-					<string>0</string>
-					<key>Legacy</key>
-					<true/>
-					<key>TailArrow</key>
-					<string>0</string>
-					<key>Width</key>
-					<real>3</real>
-				</dict>
-			</dict>
-		</dict>
-		<dict>
-			<key>Bounds</key>
-			<string>{{301, 408.33333333333394}, {43, 11}}</string>
+			<string>{{247.00000000000034, 525.33333333333394}, {44, 11}}</string>
 			<key>Class</key>
 			<string>ShapedGraphic</string>
 			<key>FitText</key>
@@ -136,9 +56,9 @@ Attenuate}</string>
 			<key>Flow</key>
 			<string>Resize</string>
 			<key>ID</key>
-			<integer>75</integer>
+			<integer>78</integer>
 			<key>Layer</key>
-			<integer>1</integer>
+			<integer>0</integer>
 			<key>Style</key>
 			<dict>
 				<key>fill</key>
@@ -162,18 +82,94 @@ Attenuate}</string>
 				<key>Pad</key>
 				<real>0.0</real>
 				<key>Text</key>
-				<string>{\rtf1\ansi\ansicpg1252\cocoartf1671
+				<string>{\rtf1\ansi\ansicpg1252\cocoartf1671\cocoasubrtf100
 {\fonttbl\f0\fswiss\fcharset0 Helvetica;}
 {\colortbl;\red255\green255\blue255;}
 {\*\expandedcolortbl;;}
 \pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\pardirnatural\qc\partightenfactor0
 
-\f0\fs18 \cf0 PMOD0_4}</string>
+\f0\fs18 \cf0 ADCIO_00}</string>
 				<key>VerticalPad</key>
 				<real>0.0</real>
 			</dict>
 			<key>Wrap</key>
 			<string>NO</string>
+		</dict>
+		<dict>
+			<key>AllowConnections</key>
+			<string>NO</string>
+			<key>Bounds</key>
+			<string>{{216, 558}, {54, 36}}</string>
+			<key>Class</key>
+			<string>ShapedGraphic</string>
+			<key>ID</key>
+			<integer>76</integer>
+			<key>Layer</key>
+			<integer>1</integer>
+			<key>Style</key>
+			<dict>
+				<key>shadow</key>
+				<dict>
+					<key>Draws</key>
+					<string>NO</string>
+				</dict>
+			</dict>
+			<key>Text</key>
+			<dict>
+				<key>Text</key>
+				<string>{\rtf1\ansi\ansicpg1252\cocoartf1671\cocoasubrtf100
+{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\pardirnatural\qc\partightenfactor0
+
+\f0\fs20 \cf0 100\uc0\u937 \
+Attenuate}</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>Class</key>
+			<string>LineGraphic</string>
+			<key>ID</key>
+			<integer>77</integer>
+			<key>Layer</key>
+			<integer>1</integer>
+			<key>Points</key>
+			<array>
+				<string>{270.125, 576}</string>
+				<string>{288, 576}</string>
+				<string>{288, 537.75}</string>
+			</array>
+			<key>Style</key>
+			<dict>
+				<key>shadow</key>
+				<dict>
+					<key>Draws</key>
+					<string>NO</string>
+				</dict>
+				<key>stroke</key>
+				<dict>
+					<key>Color</key>
+					<dict>
+						<key>b</key>
+						<real>1</real>
+						<key>g</key>
+						<real>0.0</real>
+						<key>r</key>
+						<real>0.0</real>
+					</dict>
+					<key>CornerRadius</key>
+					<real>10</real>
+					<key>HeadArrow</key>
+					<string>0</string>
+					<key>Legacy</key>
+					<true/>
+					<key>TailArrow</key>
+					<string>0</string>
+					<key>Width</key>
+					<real>3</real>
+				</dict>
+			</dict>
 		</dict>
 		<dict>
 			<key>Class</key>
@@ -184,10 +180,10 @@ Attenuate}</string>
 			<integer>1</integer>
 			<key>Points</key>
 			<array>
-				<string>{207.25352112676057, 414}</string>
-				<string>{189, 414}</string>
-				<string>{189, 513}</string>
-				<string>{243, 513}</string>
+				<string>{216, 576}</string>
+				<string>{198, 576}</string>
+				<string>{198, 495}</string>
+				<string>{243, 495}</string>
 			</array>
 			<key>Style</key>
 			<dict>
@@ -222,7 +218,7 @@ Attenuate}</string>
 		</dict>
 		<dict>
 			<key>Bounds</key>
-			<string>{{252.50000000000034, 507.33333333333394}, {69, 11}}</string>
+			<string>{{252.50000000000034, 489.33333333333394}, {69, 11}}</string>
 			<key>Class</key>
 			<string>ShapedGraphic</string>
 			<key>FitText</key>
@@ -256,7 +252,7 @@ Attenuate}</string>
 				<key>Pad</key>
 				<real>0.0</real>
 				<key>Text</key>
-				<string>{\rtf1\ansi\ansicpg1252\cocoartf1671
+				<string>{\rtf1\ansi\ansicpg1252\cocoartf1671\cocoasubrtf100
 {\fonttbl\f0\fswiss\fcharset0 Helvetica;}
 {\colortbl;\red255\green255\blue255;}
 {\*\expandedcolortbl;;}
@@ -615,7 +611,7 @@ to EPICS IOC}</string>
 		</dict>
 		<dict>
 			<key>Bounds</key>
-			<string>{{121.5, 507.5}, {43, 47}}</string>
+			<string>{{112.5, 489.5}, {43, 47}}</string>
 			<key>Class</key>
 			<string>ShapedGraphic</string>
 			<key>FitText</key>
@@ -649,7 +645,7 @@ to EPICS IOC}</string>
 				<key>Pad</key>
 				<real>0.0</real>
 				<key>Text</key>
-				<string>{\rtf1\ansi\ansicpg1252\cocoartf1671
+				<string>{\rtf1\ansi\ansicpg1252\cocoartf1671\cocoasubrtf100
 {\fonttbl\f0\fswiss\fcharset0 Helvetica;}
 {\colortbl;\red255\green255\blue255;}
 {\*\expandedcolortbl;;}
@@ -711,7 +707,7 @@ to EPICS IOC}</string>
 		</dict>
 		<dict>
 			<key>Bounds</key>
-			<string>{{252.50000000000034, 525.33333333333394}, {69, 11}}</string>
+			<string>{{252.50000000000034, 507.33333333333394}, {69, 11}}</string>
 			<key>Class</key>
 			<string>ShapedGraphic</string>
 			<key>FitText</key>
@@ -745,7 +741,7 @@ to EPICS IOC}</string>
 				<key>Pad</key>
 				<real>0.0</real>
 				<key>Text</key>
-				<string>{\rtf1\ansi\ansicpg1252\cocoartf1671
+				<string>{\rtf1\ansi\ansicpg1252\cocoartf1671\cocoasubrtf100
 {\fonttbl\f0\fswiss\fcharset0 Helvetica;}
 {\colortbl;\red255\green255\blue255;}
 {\*\expandedcolortbl;;}
@@ -879,8 +875,8 @@ to EPICS IOC}</string>
 			<integer>1</integer>
 			<key>Points</key>
 			<array>
-				<string>{170, 531}</string>
-				<string>{242, 531}</string>
+				<string>{162, 513}</string>
+				<string>{242, 513}</string>
 			</array>
 			<key>Style</key>
 			<dict>
@@ -1102,7 +1098,7 @@ Adapter}</string>
 	<key>MasterSheets</key>
 	<array/>
 	<key>ModificationDate</key>
-	<string>2018-11-21 21:54:31 +0000</string>
+	<string>2018-11-28 18:44:54 +0000</string>
 	<key>Modifier</key>
 	<string>Eric Norum</string>
 	<key>NotesVisible</key>
@@ -1198,7 +1194,7 @@ Adapter}</string>
 			<array>
 				<string>Canvas 1</string>
 				<real>2</real>
-				<real>16</real>
+				<real>8</real>
 			</array>
 		</array>
 	</dict>
