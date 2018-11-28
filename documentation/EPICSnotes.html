@@ -298,7 +298,22 @@ per turn<br>
   <td style="text-align: center;">0xF40<span style="font-style: italic;">x</span></td>
   <td style="text-align: left;">Set when ADC <span style="font-style: italic;">x</span> reports an over voltage condition.&nbsp; This is an indication that input levels are at or near values that may damage the ADC.<br>
   </td>
+</tr><tr>
+  <td style="text-align: center;">triggered<br>
+  </td>
+  <td style="text-align: center;">0xF600<br>
+  </td>
+  <td style="text-align: left;">Set when acquisition data processing finds a valid trigger signal (rising edge through <a href="#triggerLevel">triggerLevel</a>).</td>
 </tr>
+<tr>
+  <td style="text-align: center;">softTrigger<br>
+  </td>
+  <td style="text-align: center;">0xF601<br>
+  </td>
+  <td style="text-align: left;">Set when data acquisition was triggered by software rather than by the arrival of a trigger event.<br>
+  </td>
+</tr>
+
 
 
       </tbody>
@@ -435,7 +450,7 @@ FPGAwhenever the record is processed.<br>
   </td>
 </tr>
 <tr>
-          <td style="text-align: center;">triggerLevel<br>
+          <td style="text-align: center;"><a name="triggerLevel"></a>triggerLevel<br>
           </td>
           <td style="text-align: center;">0xcF100<br>
           </td>
