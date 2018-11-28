@@ -8,7 +8,7 @@
     <h2>Introduction</h2>
     A block diagram of the ALS bunch current monitor data acquisition
     hardware is shown below.<br>
-    <img src="BlockDiagram.svg" alt="" style="width: 789px; height: 519px;">1<br>
+    <img src="BlockDiagram.svg" alt="" style=" width: 789px; height: 519px;">1<br>
     The monitor consists of a Xilinx ZCU111 RF-SOC FPGA
     board coupled to aXM-500 BALUN daughter card.&nbsp; The signal
     from an ALS storage ring button is taken to the first ADC input and 
@@ -19,7 +19,9 @@ turn is driven from a signal derived from the storage ring RF reference
     as provided by the timing
     system.&nbsp; The timing system heartbeat event (event number 122) 
 is used to 
-synchronize the storage ring orbit clock marker output on ADCIO_00 of the data converter I/O mezzanine card.&nbsp; The firmware accumulates up to 4096 samples at
+synchronize the storage ring orbit clock marker output on ADCIO_00 of 
+the data converter I/O mezzanine card.&nbsp; The firmware accumulates up
+ to 4096 samples at
     each point and sends the average values to the EPICS IOC for further
     analysis.&nbsp; Data acquisition is triggered by the arrival of a 
 "Post SR Injection Continuous"
@@ -30,7 +32,10 @@ The arrival of a  "Post SR Injection"
 trigger and the previous acquisition trigger marks the current 
 acquisition as a "post injection" acquisition.<br>
 <br>
-The ADC inputs are transformer coupled so a DC block must be present if the input signal contains any DC component.<br>
+The ADC inputs are transformer coupled so a DC block must be present if 
+the input signal contains any DC component.&nbsp; To avoid saturating 
+the trigger ADC channel a 100Ω resistor is placed in series with the 
+signal from the ADCIO_00 pin.&nbsp; The ADCIO_19 is driven with a logic 0 and so can be used as a ground connection.<br>
 <br>
 Sites without a compatible event system can apply a clock reference 
 directly to J109 and a turn marker signal to the second ADC input.<br><br>
