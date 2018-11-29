@@ -220,6 +220,9 @@ menuLabel {
   3 "Change From Previous Acquisition"
   4 "Change From Previous Injection"
 }
+allowDups {
+  1 1
+}
 symbols {
   3 "A=Change,Q=Q,W=delta"
   4 "A=Injection,Q=Qinj,W=inj"
