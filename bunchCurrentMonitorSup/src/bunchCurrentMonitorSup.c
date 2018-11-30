@@ -788,9 +788,9 @@ int32Write(void *pvt, asynUser *pasynUser, epicsInt32 value)
 
     default:
         if ((address & BCM_PROTOCOL_CMD_MASK_HI)==BCM_PROTOCOL_CMD_HI_LONGOUT) {
-            if (((address & BCM_PROTOCOL_CMD_MASK_LO) ==
-                                   BCM_PROTOCOL_CMD_LONGOUT_LO_GENERIC)
-             && ((address & BCM_PROTOCOL_CMD_MASK_IDX) ==
+            if ((address & (BCM_PROTOCOL_CMD_MASK_LO |
+                            BCM_PROTOCOL_CMD_MASK_IDX)) ==
+                                  (BCM_PROTOCOL_CMD_LONGOUT_LO_GENERIC |
                                    BCM_PROTOCOL_CMD_LONGOUT_ACQUISITION_SIZE)) {
                 value = CFG_SAMPLES_PER_PASS;
             }
@@ -881,6 +881,31 @@ int32Read(void *pvt, asynUser *pasynUser, epicsInt32 *value)
     return status;
 }
 static asynInt32 int32Methods = { int32Write, int32Read };
+
+/*
+ * asynUInt32Digital methods
+ * Just call on asynInt32 to do the work
+ */
+asynStatus
+uint32DigitalWrite(void *pvt, asynUser *pasynUser, epicsUInt32 value,
+                                                   epicsUInt32 mask)
+{
+    return int32Write(pvt, pasynUser, value);
+}
+
+asynStatus
+uint32DigitalRead(void *pvt, asynUser *pasynUser, epicsUInt32 *value,
+                                                  epicsUInt32 mask)
+{
+    asynStatus status;
+    epicsInt32 v;
+
+    status = int32Read(pvt, pasynUser, &v);
+    if (status == asynSuccess) *value = v;
+    return status;
+}
+static asynUInt32Digital uint32DigitalMethods = { uint32DigitalWrite,
+                                                  uint32DigitalRead };
 
 /*
  * asynFloat64 methods
@@ -1075,12 +1100,13 @@ bunchCurrentMonitorConfigure(const char *portName, const char *hostName,
      * Register ASYN interfaes
      */
     pInterfaces = &pdpvt->asynInterfaces;
-    pInterfaces->common.pinterface       = &commonMethods;
-    pInterfaces->int32.pinterface        = &int32Methods;
-    pInterfaces->float64.pinterface      = &float64Methods;
-    pInterfaces->int16Array.pinterface   = &int16ArrayMethods;
-    pInterfaces->float32Array.pinterface = &float32ArrayMethods;
-    pInterfaces->octet.pinterface        = &octetMethods;
+    pInterfaces->common.pinterface        = &commonMethods;
+    pInterfaces->int32.pinterface         = &int32Methods;
+    pInterfaces->uInt32Digital.pinterface = &uint32DigitalMethods;
+    pInterfaces->float64.pinterface       = &float64Methods;
+    pInterfaces->int16Array.pinterface    = &int16ArrayMethods;
+    pInterfaces->float32Array.pinterface  = &float32ArrayMethods;
+    pInterfaces->octet.pinterface         = &octetMethods;
     pInterfaces->int32CanInterrupt        = 1;
     pInterfaces->int16ArrayCanInterrupt   = 1;
     pInterfaces->float32ArrayCanInterrupt = 1;
