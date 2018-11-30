@@ -49,7 +49,7 @@ Injection Continuous".<br>
           </th>
         </tr>
         <tr>
-          <td style="text-align: center;" align="center" valign="middle">ADC_WF<br>
+          <td style="text-align: center;" align="center" valign="middle"><a name="ADC_WF"></a>ADC_WF<br>
           </td>
           <td style="vertical-align: middle; text-align: center;" align="center" valign="middle">F200<br>
           </td>
@@ -58,11 +58,11 @@ Injection Continuous".<br>
 <td align="center" valign="middle">Samples<br>
 per turn<br>
 </td>
-<td style="vertical-align: middle; text-align: left;">Raw ADC 
-values, left adjusted.<br>
-          </td>
+<td style="vertical-align: middle; text-align: left;">ADC 
+values from channel selected as the data source.&nbsp; Values are averaged and scaled to a range of [-32768,32767).<br>
+</td>
         </tr><tr>
-  <td align="center" valign="middle">SROC_WF<br>
+  <td align="center" valign="middle"><a name="SROC_WF"></a>SROC_WF<br>
   </td>
   <td align="center" valign="middle">F201<br>
   </td>
@@ -72,12 +72,7 @@ values, left adjusted.<br>
 
 per turn
   </td>
-  <td align="left" valign="middle">The state of the SROC signal 
-connected to the ADC card trigger input.&nbsp; A 
-logic FALSE is recorded in the waveform as a zero and a logic TRUE as 
-16384.&nbsp; Because each waveform element is the average of 1024 
-samples and because there is jitter on the timing signals the waveform 
-may contain values between 0 and 16384 as well.<br>
+  <td align="left" valign="middle">ADC values from channel selected as the trigger source.&nbsp; Values are averaged and scaled to a range of [-32768,32767).
 </td>
 </tr>
 <tr>
@@ -484,7 +479,7 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   </td>
   <td style="text-align: center;">mbbo<br>
   </td>
-  <td style="text-align: left;">Choose the ADC from which the data waveform values will be obtained.<br>
+  <td style="text-align: left;">Choose the ADC from which the <a href="#ADC_WF">ADC_WF</a> waveform values will be obtained.<br>
   </td>
 </tr>
 <tr>
@@ -494,7 +489,7 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   </td>
   <td style="text-align: center;">mbbo<br>
   </td>
-  <td style="text-align: left;">Choose the ADC from which the trigger waveform values will be obtained.</td>
+  <td style="text-align: left;">Choose the ADC from which the <a href="#SROC_WF">SROC_WF</a> waveform values will be obtained.</td>
 </tr>
 
 
@@ -783,13 +778,13 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   </td>
   <td style="text-align: center;">0x2113<br>
   </td>
-  <td style="text-align: left;">ADC channel from which data waveform values are being acquired.<br>
+  <td style="text-align: left;">ADC channel from which <a href="file:///Users/wenorum/xildev/src/siocbcm/documentation/EPICSnotes.html#ADC_WF">ADC_WF</a> waveform values are being acquired.<br>
   </td>
 </tr>
 <tr>
   <td style="text-align: center;">acq:trig:ADC:rbk</td>
   <td style="text-align: center;">0x2213</td>
-  <td style="text-align: left;">ADC channel from which trigger waveform values are being acquired.</td>
+  <td style="text-align: left;">ADC channel from which <a href="file:///Users/wenorum/xildev/src/siocbcm/documentation/EPICSnotes.html#SROC_WF">SROC_WF</a>  waveform values are being acquired.</td>
 </tr>
 <tr>
   <td style="text-align: center;">SFP:temp<br>
@@ -839,7 +834,7 @@ monitor software was built.&nbsp; INP="@asyn($(PORT) 0x0001)".</td>
 <tr><td style="text-align: center;"><span style="font-style:
               italic;"><span style="font-style: italic;"></span></span><a name="BunchQ_SI"></a>BunchQ_SI 
           </td><td style="text-align: center;">Soft Timestamp
-          </td><td style="text-align: left;">Human-readable representation of input waveform timestamps.&nbsp; SCAN=Passive, forward linked from <a href="#BunchQ_WF">$(P)$(R)BunchQ_WF</a>.
+          </td><td style="text-align: left;">Human-readable representation of input waveform timestamps.&nbsp; SCAN=Passive, forward linked from <a href="#BunchQ_WF">BunchQ_WF</a>.
 </td></tr><tr>
   <td style="text-align: center;"><span style="font-style:
               italic;"><span style="font-style: italic;"></span></span>BunchQinj_SI 
