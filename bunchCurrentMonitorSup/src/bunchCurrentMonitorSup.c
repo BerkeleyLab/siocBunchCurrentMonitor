@@ -788,8 +788,10 @@ int32Write(void *pvt, asynUser *pasynUser, epicsInt32 value)
 
     default:
         if ((address & BCM_PROTOCOL_CMD_MASK_HI)==BCM_PROTOCOL_CMD_HI_LONGOUT) {
-            if ((address & BCM_PROTOCOL_CMD_MASK_IDX) ==
-                                    BCM_PROTOCOL_CMD_LONGOUT_ACQUISITION_SIZE) {
+            if (((address & BCM_PROTOCOL_CMD_MASK_LO) ==
+                                   BCM_PROTOCOL_CMD_LONGOUT_LO_GENERIC)
+             && ((address & BCM_PROTOCOL_CMD_MASK_IDX) ==
+                                   BCM_PROTOCOL_CMD_LONGOUT_ACQUISITION_SIZE)) {
                 value = CFG_SAMPLES_PER_PASS;
             }
             pdpvt->commandPacket.command = address;
