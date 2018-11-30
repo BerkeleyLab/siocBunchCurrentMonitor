@@ -41,7 +41,9 @@ record(fanout, "$(P)$(R)reconnA_") {
 record(fanout, "$(P)$(R)reconnB_") {
     field(LNK1, "$(P)$(R)triggerDelay")
     field(LNK2, "$(P)$(R)squelchPPM")
-    field(LNK3, "$(P)$(R)clrPowerup_")
+    field(LNK3, "$(P)$(R)acq:data:ADC")
+    field(LNK4, "$(P)$(R)acq:trig:ADC")
+    field(LNK5, "$(P)$(R)clrPowerup_")
 }
 record(longout, "$(P)$(R)clrPowerup_") {
     field(DESC, "Clear FPGA power-up status")
@@ -77,6 +79,36 @@ record(bo, "$(P)$(R)acq:NoInterleave") {
     field(OUT,  "@asyn($(PORT) 0xF104 0)")
     field(ZNAM, "Interleaved")
     field(ONAM, "Direct")
+    info(autosaveFields_pass0, "VAL")
+}
+record(mbbo, "$(P)$(R)acq:data:ADC") {
+    field(DESC, "Set data channel ADC mux")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT) 0x1100 0)")
+    field(ZRST, "0")
+    field(ZRVL, "0")
+    field(ONST, "1")
+    field(ONVL, "1")
+    field(TWST, "2")
+    field(TWVL, "2")
+    field(THST, "3")
+    field(THVL, "3")
+    field(VAL,  "0")
+    info(autosaveFields_pass0, "VAL")
+}
+record(mbbo, "$(P)$(R)acq:trig:ADC") {
+    field(DESC, "Set trigger channel ADC mux")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT) 0x1101 0)")
+    field(ZRST, "0")
+    field(ZRVL, "0")
+    field(ONST, "1")
+    field(ONVL, "1")
+    field(TWST, "2")
+    field(TWVL, "2")
+    field(THST, "3")
+    field(THVL, "3")
+    field(VAL,  "1")
     info(autosaveFields_pass0, "VAL")
 }
 
@@ -285,6 +317,20 @@ record(bi, "$(P)$(R)softTrigger") {
     field(ZNAM, "Event")
     field(ONAM, "Software")
     field(OSV,  "MINOR")
+}
+record(longin, "$(P)$(R)acq:data:ADC:rbk") {
+    field(DESC, "Data channel multiplexer selection")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT), 0x2113, 0)")
+    field(SCAN, "I/O Intr")
+    field(TSE,  "-2")
+}
+record(longin, "$(P)$(R)acq:trig:ADC:rbk") {
+    field(DESC, "Trigger channel multiplexer selection")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT), 0x2213, 0)")
+    field(SCAN, "I/O Intr")
+    field(TSE,  "-2")
 }
 
 #
