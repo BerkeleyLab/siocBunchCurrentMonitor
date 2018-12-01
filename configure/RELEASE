@@ -24,7 +24,6 @@
 
 # Variables and paths to dependent modules:
 
-ALS_BPMCC  = /usr/local/epics/R3.15.4/modules/instrument/ALS_BPM_CC/head
 ASYN       = /usr/local/epics/R3.15.4/modules/soft/synApps_5_8/support/asyn4-30
 AUTOSAVE   = /usr/local/epics/R3.15.4/modules/soft/autosave/R5-8
 IOCEXIT    = /usr/local/epics/R3.15.4/modules/soft/iocExit/iocExit-2-0
