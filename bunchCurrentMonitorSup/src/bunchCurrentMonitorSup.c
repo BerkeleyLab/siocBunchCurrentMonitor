@@ -898,7 +898,7 @@ uint32DigitalRead(void *pvt, asynUser *pasynUser, epicsUInt32 *value,
                                                   epicsUInt32 mask)
 {
     asynStatus status;
-    epicsInt32 v;
+    epicsInt32 v = 0;
 
     status = int32Read(pvt, pasynUser, &v);
     if (status == asynSuccess) *value = v;

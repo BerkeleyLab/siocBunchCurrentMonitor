@@ -23,19 +23,12 @@
 # the CONFIG_SITE file.
 
 # Variables and paths to dependent modules:
-ASYN = /eda/epics/R3.15.5/modules/soft/asyn/asyn4-31
-AUTOSAVE   = /eda/epics/R3.15.5/modules/soft/autosave/autosave-5-1
-IOCEXIT    = /eda/epics/R3.15.5/modules/soft/iocExit/iocExit-2-0
 
-# If using the sequencer, point SNCSEQ at its top directory:
-#SNCSEQ = $(MODULES)/seq-ver
-
-# EPICS_BASE should appear last so earlier modules can override stuff:
-EPICS_BASE = /eda/epics/R3.15.5/base
-
-# Set RULES here if you want to use build rules from somewhere
-# other than EPICS_BASE:
-#RULES = $(MODULES)/build-rules
+ALS_BPMCC  = /usr/local/epics/R3.15.4/modules/instrument/ALS_BPM_CC/head
+ASYN       = /usr/local/epics/R3.15.4/modules/soft/synApps_5_8/support/asyn4-30
+AUTOSAVE   = /usr/local/epics/R3.15.4/modules/soft/autosave/R5-8
+IOCEXIT    = /usr/local/epics/R3.15.4/modules/soft/iocExit/iocExit-2-0
+EPICS_BASE = /usr/local/epics/R3.15.4/base
 
 # These allow developers to override the RELEASE variable settings
 # without having to modify the configure/RELEASE file itself.
