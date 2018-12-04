@@ -5,7 +5,7 @@
 # BCM_CONFIG
 epicsEnvSet "P" "$(P=SR1:)"
 epicsEnvSet "R" "$(R=BCM:)"
-epicsEnvSet "BCM_ADDRESS" "$(BCM_ADDRESS=131.243.196.168)"
+epicsEnvSet "BCM_ADDRESS" "$(BCM_ADDRESS=131.243.196.245)"
 epicsEnvSet "BCM_BUNCHES_PER_TURN" "$(BCM_BUNCHES_PER_TURN=328)"
 epicsEnvSet "BCM_SAMPLES_PER_TURN" "$(BCM_SAMPLES_PER_TURN=26240)"
 < envPaths
