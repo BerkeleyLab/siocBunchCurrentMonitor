@@ -14,7 +14,7 @@ else:
                 description= 'Communicate with bunch current monitor console.',
                 formatter_class=argparse.ArgumentDefaultsHelpFormatter,
                 epilog='Type ^C to terminate session.')
-    parser.add_argument('-a', '--address', default='192.168.1.225', help='Target IP name or address')
+    parser.add_argument('-a', '--address', default='131.243.196.245', help='Target IP name or address')
     args = parser.parse_args()
     address = args.address
 
