@@ -49,16 +49,22 @@ directly to J109 and a turn marker signal to the second ADC input.<br><br>
 <h2>Bunch Current Measurement<br>
 </h2>
 The following figure shows an example of a signal from a single 
-bunch.&nbsp; The long green bar marks the peak sample and the short 
+bunch.&nbsp; The entire plot is a single ALS RF bucket wide (~2 
+ns).&nbsp; The long green bar marks the peak sample and the short 
 green bars mark the samples used to compute the bunch 
 current.&nbsp;&nbsp; The length of the short green bars marks the 
 'squelch' level below which samples are ignored.&nbsp; The full scale 
 range of values is -32768 to 
 +32767.&nbsp; The blue trace is the trigger channel.<br>
+
+
+<img src="Cam.png" alt="" style=" width: 1075px; height: 396px;"><br>
 <br>
-
-
-<img src="RawADC.png" alt="" style=" width: 1612px; height: 594px;"><br>
+The following figure shows the signals from two adjacent bunches in the 
+ALS.&nbsp;  The entire plot is a two ALS RF bucket wide (~4 ns).&nbsp; 
+This and the preceding plot illustrate how little effect a bunch has on 
+the signal acquired from the subsequent bunch.<br>
+<img src="FirstTwo.png" alt="" style=" width: 1075px; height: 396px;"><br>
 <br>
 The bunch current measurement begins by removing any DC offset from the 
 acquired waveform.&nbsp; The charge in each bunch is then determined by the 
