@@ -166,7 +166,7 @@ As part of waveform processing some scalar ai records (DTYP=asynFloat64) are als
         <tr>
   <td style="text-align: center;">maximumQ<br>
   </td>
-  <td style="text-align: center;">F106<br>
+  <td style="text-align: center;">F108<br>
   </td>
   <td style="text-align: left;">Charge in largest bunch.&nbsp; &nbsp; Value is in units of mA unless the beam 
 current value is not available in which case the units are simply scaled
@@ -175,7 +175,7 @@ current value is not available in which case the units are simply scaled
 </tr>
 <tr>
   <td style="text-align: center;">maximumADC</td>
-  <td style="text-align: center;">F105<br>
+  <td style="text-align: center;">F107<br>
   </td>
   <td style="text-align: left;">Highest ADC reading.<br>
 </td>
@@ -408,7 +408,7 @@ Set DTYP=asynInt32 and OUT="@asyn($(PORT) <span style="font-style: italic;">xxx<
   </td>
   <td style="text-align: center;">longout<br>
   </td>
-  <td style="vertical-align: middle; text-align: left;">Part of the update on reconnect mechanism.&nbsp; Clears the FPGA 'power up' status.<br>
+  <td style="text-align: left;">Part of the update on reconnect mechanism.&nbsp; Clears the FPGA 'power up' status.<br>
   </td>
 </tr>
 <tr>
@@ -441,7 +441,24 @@ FPGAwhenever the record is processed.<br>
   </td>
   <td style="text-align: center;">bo<br>
   </td>
-  <td style="text-align: left;">Disabled interleaved acquisition.&nbsp; Raw ADC waveform will contain samples in the order they were acquired.<br>
+  <td style="text-align: left;">Disable interleaved acquisition.&nbsp; Raw waveforms will contain samples in the order they were acquired.<br>
+  </td>
+</tr>
+<tr>
+  <td style="text-align: center;">acq:negate:c0<br>
+  </td>
+  <td style="text-align: center;">0xF105</td>
+  <td style="text-align: center;">bo<br>
+  </td>
+  <td style="text-align: left;">Negate values in data ADC raw waveform.&nbsp; The peak finding algorithm searches for positive peaks only.<br>
+  </td>
+</tr>
+<tr>
+  <td style="vertical-align: middle; text-align: center;">acq:negate:c1</td>
+  <td style="text-align: center;">0xF106</td>
+  <td style="text-align: center;">bo<br>
+  </td>
+  <td style="text-align: left;">Negate values in trigger ADC raw waveform.&nbsp; The triggering algorithm searches for rising edges only.<br>
   </td>
 </tr>
 <tr>
@@ -451,7 +468,7 @@ FPGAwhenever the record is processed.<br>
           </td>
           <td style="text-align: center;">longout<br>
 </td>
-<td style="text-align: left;">Set the value, in scaled ADC counts, at which a rising value on ADC 1 will be taken as the trigger point.<br>
+<td style="text-align: left;">Set the value, in scaled ADC counts, at which a rising value on waveform 1 will be taken as the trigger point.<br>
 </td>
         </tr>
         <tr>
@@ -461,7 +478,7 @@ FPGAwhenever the record is processed.<br>
           <td style="text-align: center;">0xF101<br>
           </td>
           <td style="text-align: center;">longout</td>
-<td style="text-align: left;">Number of samples that the trigger point is delayed on the raw ADC waveform records.&nbsp; Range is 
+<td style="text-align: left;">Number of samples that the trigger point is delayed on the raw waveform records.&nbsp; Range is 
 number of samples corresponding to&nbsp; ±1 full turn.<br>
 </td>
         </tr><tr>
@@ -902,14 +919,7 @@ SCAN=Passive, forward linked from $(P)$(R)BunchQinj_WF.
         shown below.<br>
         <ol><li>The ASYN port name.&nbsp; Typically this is "BCM".<br>
 </li><li>The IPv4 address of the bunch current monitor module.</li><li>The priority at which the port threads will run.&nbsp; A
-            value of 0 or a missing value confirms the default medium priority.</li><li>An bitwise set of options</li>
-<ul>
-  <li>Bit 0 (0x1) – Set to indicate that the incoming ADC 
-values should be negated.&nbsp; The peak finding algorithm looks for positive peaks only.</li>
-  
-</ul>
-
-</ol></li><li>
+            value of 0 or a missing value results in the default medium priority.</li></ol></li><li>
         
         Load a database file or files describing the records associated
         with the bunch current monitor. <br>
