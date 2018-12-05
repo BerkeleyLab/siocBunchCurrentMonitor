@@ -10,10 +10,10 @@
     hardware is shown below.<br>
     <img src="BlockDiagram.svg" alt="" style=" width: 789px; height: 519px;"><br><br>
 The monitor consists of a Xilinx ZCU111 RF-SOC FPGA
-    board coupled to aXM-500 BALUN daughter card.&nbsp; The signal
+    board coupled to an XM-500 BALUN daughter card.&nbsp; The signal
     from an ALS storage ring button is taken to the first ADC input and 
 the storage ring orbit clock is taken to the second ADC input.&nbsp; The
- latter is used as a data acquisition alignment trigger.&nbsp; The
+ latter is used as a data acquisition alignment marker.&nbsp; The
     ADC RF clock synthesizer is driven from ZCU111 input J109 which in 
 turn is driven from a signal derived from the storage ring RF reference
     as provided by the timing
@@ -26,7 +26,7 @@ the data converter I/O mezzanine card.&nbsp; The firmware accumulates up
     analysis.&nbsp; Data acquisition is triggered by the arrival of a 
 "Post SR Injection Continuous"
     timing system event&nbsp;(event number&nbsp;70) or whenever
-    1.6&nbsp;seconds have elapsed, whichever comes first.&nbsp;&nbsp;
+    1.6&nbsp;seconds have elapsed since the beginning of the previous acquisition, whichever comes first.&nbsp;&nbsp;
 The arrival of a  "Post SR Injection"
     timing system event&nbsp;(event number 68) between an acquisition 
 trigger and the previous acquisition trigger marks the current 
@@ -35,7 +35,7 @@ acquisition as a "post injection" acquisition.<br>
 The ADC inputs are transformer coupled so a DC block must be present if 
 the input signal contains any DC component.&nbsp; To avoid saturating 
 the trigger ADC channel a 100Ω resistor is placed in series with the 
-signal from the ADCIO_00 pin.&nbsp; The ADCIO_19 is driven with a logic 0 and so can be used as a ground connection.<br>
+signal from the ADCIO_00 pin.&nbsp; The ADCIO_19 pin across from ADCIO_00 is driven with a logic 0 and so can be used as a ground connection.<br>
 <br>
 Sites without a compatible event system can apply a clock reference 
 directly to J109 and a turn marker signal to the second ADC input.<br><br>
@@ -49,7 +49,7 @@ directly to J109 and a turn marker signal to the second ADC input.<br><br>
 The following figure shows an example of a signal from a single 
 bunch.&nbsp; The long green bar marks the peak sample and the short 
 green bars mark the samples used to compute the bunch 
-current.&nbsp;&nbsp; The full scale range of values is -32768 to 
+current.&nbsp;&nbsp; The length of the short green bars marks the 'squelch' level below which samples are ignored.&nbsp; The full scale range of values is -32768 to 
 +32767.&nbsp; The blue trace is the trigger channel.<br>
 <br>
 
@@ -57,7 +57,7 @@ current.&nbsp;&nbsp; The full scale range of values is -32768 to
 <img src="RawADC.png" alt="" style=" width: 1612px; height: 594px;"><br>
 <br>
 The bunch current measurement begins by removing any DC offset from the 
-acquired waveform.&nbsp; The charge in each bunch is determined by the 
+acquired waveform.&nbsp; The charge in each bunch is then determined by the 
 following algorithm.<br>
 <ul>
   <li>Find peak.&nbsp; If peak is below an EPICS-settable threshold set the measured value for that bucket to zero.<br>
@@ -140,7 +140,7 @@ have adequate range to track the ALS storage ring RF.</p>
 <ol style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">
 <li>Depress the "Recovery" push button on the front panel while the 
 system is powering up or rebooting.&nbsp; This sets the IPv4 network 
-address to 192.168.1.128 and the Ethernet MAC address to AA:4C:42:4E:4C:01.<span class="Apple-converted-space">&nbsp;</span><br></li><li>Connect the user timing chassis to a 192.168.1.0/24 network and run the <a href="#scriptCONSOLE">console.py</a> from a host on that same network.<br>
+address to 192.168.1.128 and the Ethernet MAC address to AA:4C:42:4E:4C:01.<span class="Apple-converted-space">&nbsp;</span><br></li><li>Connect the user timing chassis to a 192.168.1.0/24 network and run the <a href="#scriptCONSOLE">console.py</a> script from a host on that same network.<br>
 </li>
   <li>Use the <a href="#cmdMAC">mac</a> and/or <a href="#cmdNET">net</a> commands to set the ethernet and/or IPv4 addresses.</li>
   <li>Reboot or power cycle the system.</li>
@@ -171,7 +171,7 @@ the system through its USB console serial port (115200-8N1) to issue the
 
 
 <h2 style=" caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">Console Commands</h2>
-<p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">The FPGA sends startup and diagnostic messages to its USB console serial port.&nbsp; The serial port is run at 115200-8N1.&nbsp;<span class="Apple-converted-space">&nbsp;</span>UDP network access<span class="Apple-converted-space">&nbsp;</span>to
+<p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">The FPGA sends startup and diagnostic messages to its USB console serial port and to a UDP port accessible by the <a href="file:///Users/wenorum/xildev/src/siocbcm/documentation/Firmware.html#scriptCONSOLE">console.py</a> script.&nbsp; The serial port is run at 115200-8N1.&nbsp;<span class="Apple-converted-space">&nbsp;</span>UDP network access<span class="Apple-converted-space">&nbsp;</span>to
  the console is also provided.&nbsp; Commands are entered using a simple
  command line interpreter.&nbsp; There is no command history and the 
 only editing available is the backspace or delete key which erases the 
@@ -244,7 +244,8 @@ raw table with first column the horizontal offset, the second column the
 <dl>
 <dt>
         <span style="font-weight: bold;"><a name="scriptCONSOLE"></a>console.py [-a IP_name_or_address]<br>
-</span></dt><dd>Connect to the console port of the FPGA.</dd></dl>
+</span></dt><dd>Connect to the console port of the FPGA.&nbsp; Type a Control-C to terminate the session.<br>
+</dd></dl>
 <h2>TFTP server</h2>
 <p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">The
  FPGA firmware, bootstrap loader and executable image are stored in a 
