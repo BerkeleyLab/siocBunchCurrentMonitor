@@ -67,7 +67,7 @@ first_index = (final_index - ((SAMPLES_PER_BUCKET/2) + 1) + ADC_LEN) % ADC_LEN
 # Shift that to be the specified bucket number
 delayChange = (first_index + ADC_LEN - \
               ((args.cam - FIRST_BUCKET_NUMBER) * SAMPLES_PER_BUCKET)) % ADC_LEN
-newDelay = (dly + delayChange) % ADC_LEN
+newDelay = (dly + ADC_LEN - delayChange) % ADC_LEN
 print 'Trigger delay value %d' % (dly),
 if (delayChange == 0):
     if (args.update):
