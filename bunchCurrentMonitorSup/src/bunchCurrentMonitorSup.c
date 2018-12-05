@@ -31,8 +31,10 @@
 #  define A_INTERNAL_VALUE_IDX_SQUELCH_LEVEL    0x02
 #  define A_INTERNAL_VALUE_IDX_SET_BEAM_CURRENT 0x03
 #  define A_INTERNAL_VALUE_IDX_NO_INTERLEAVE    0x04
-#  define A_INTERNAL_VALUE_IDX_MAXIMUM_ADC      0x05
-#  define A_INTERNAL_VALUE_IDX_MAXIMUM_CHARGE   0x06
+#  define A_INTERNAL_VALUE_IDX_NEGATE_DATA      0x05
+#  define A_INTERNAL_VALUE_IDX_NEGATE_TRIGGER   0x06
+#  define A_INTERNAL_VALUE_IDX_MAXIMUM_ADC      0x07
+#  define A_INTERNAL_VALUE_IDX_MAXIMUM_CHARGE   0x08
 # define A_IOC_LO_POLL_WAVEFORMS            0x200
 #  define A_WAVEFORMS_IDX_ADC                   0x00
 #  define A_WAVEFORMS_IDX_SROC                  0x01
@@ -69,11 +71,6 @@
  * Constrain index to value range
  */
 #define WRAP_SAMPLE_INDEX(ix) (((ix)+CFG_SAMPLES_PER_PASS)%CFG_SAMPLES_PER_PASS)
-
-/*
- * Option bits
- */
-#define OPTION_NEGATE                   0x1
 
 /*
  * Bits in acqStatus
@@ -116,7 +113,6 @@ typedef struct drvPvt {
     /*
      * Local state
      */
-    int             options;
     int             squelch;
     int             triggerDelay;
     int             triggerLevel;
@@ -133,6 +129,7 @@ typedef struct drvPvt {
      * Waveforms
      */
     int             noInterleave;
+    int             negate[2];
     epicsUInt32     acquisitionPOSIXseconds;
     epicsUInt32     acquisitionTicks;
     epicsUInt16     waveformNumber;
@@ -566,8 +563,9 @@ readWaveforms(drvPvt *pdpvt, asynUser *pasynUser, int nRead)
         int srcIdx = 3;
         while ((srcIdx < nRead) && (readOffset < CFG_SAMPLES_PER_PASS)) {
             epicsUInt32 v = pdpvt->replyPacket.args[srcIdx];
-            pdpvt->rawADC[destIdx] = pdpvt->options & OPTION_NEGATE ? -v : v;
-            pdpvt->rawSROC[destIdx] = v >> 16;
+            pdpvt->rawADC[destIdx] = pdpvt->negate[0] ? -v : v;
+            v >>= 16;
+            pdpvt->rawSROC[destIdx] = pdpvt->negate[1] ? -v : v;
             srcIdx++;
             readOffset++;
             destIdx += pdpvt->noInterleave ? 1 : CFG_INTERLEAVE_STRIDE;
@@ -784,6 +782,14 @@ int32Write(void *pvt, asynUser *pasynUser, epicsInt32 value)
 
     case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_NO_INTERLEAVE:
         pdpvt->noInterleave = (value != 0);
+        break;
+
+    case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_NEGATE_DATA:
+        pdpvt->negate[0] = (value != 0);
+        break;
+
+    case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_NEGATE_TRIGGER:
+        pdpvt->negate[1] = (value != 0);
         break;
 
     default:
@@ -1034,7 +1040,7 @@ setLink(portLink *link, drvPvt *pdpvt, const char *ext, const char *hostInfo, in
 
 static void
 bunchCurrentMonitorConfigure(const char *portName, const char *hostName,
-                             int priority, int options)
+                             int priority)
 {
     drvPvt *pdpvt;
     asynStandardInterfaces *pInterfaces;
@@ -1048,7 +1054,6 @@ bunchCurrentMonitorConfigure(const char *portName, const char *hostName,
     pdpvt = (drvPvt *)callocMustSucceed(1, sizeof(drvPvt), portName);
     pdpvt->portName = epicsStrDup(portName);
     if (priority == 0) priority = epicsThreadPriorityMedium;
-    pdpvt->options = options;
     pdpvt->rawADC = (epicsInt16 *)callocMustSucceed(CFG_SAMPLES_PER_PASS,
                                                 sizeof(epicsInt16), portName);
     pdpvt->rawSROC = (epicsInt16 *)callocMustSucceed(CFG_SAMPLES_PER_PASS,
@@ -1127,17 +1132,15 @@ bunchCurrentMonitorConfigure(const char *portName, const char *hostName,
 static const iocshArg bunchCurrentMonitorConfigureArg0 = { "port",iocshArgString};
 static const iocshArg bunchCurrentMonitorConfigureArg1 = { "host",iocshArgString};
 static const iocshArg bunchCurrentMonitorConfigureArg2 = { "priority",iocshArgInt};
-static const iocshArg bunchCurrentMonitorConfigureArg3 = { "options",iocshArgInt};
 static const iocshArg *bunchCurrentMonitorConfigureArgs[] = {
                     &bunchCurrentMonitorConfigureArg0,
                     &bunchCurrentMonitorConfigureArg1,
-                    &bunchCurrentMonitorConfigureArg2,
-                    &bunchCurrentMonitorConfigureArg3 };
+                    &bunchCurrentMonitorConfigureArg2 };
 static const iocshFuncDef bunchCurrentMonitorConfigureFuncDef =
-      {"bunchCurrentMonitorConfigure", 4, bunchCurrentMonitorConfigureArgs};
+      {"bunchCurrentMonitorConfigure", 3, bunchCurrentMonitorConfigureArgs};
 static void bunchCurrentMonitorConfigureCallFunc(const iocshArgBuf *args)
 {
-    bunchCurrentMonitorConfigure(args[0].sval, args[1].sval, args[2].ival, args[3].ival);
+    bunchCurrentMonitorConfigure(args[0].sval, args[1].sval, args[2].ival);
 }
 
 static void

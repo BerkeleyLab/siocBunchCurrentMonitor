@@ -43,7 +43,12 @@ record(fanout, "$(P)$(R)reconnB_") {
     field(LNK2, "$(P)$(R)squelchPPM")
     field(LNK3, "$(P)$(R)acq:data:ADC")
     field(LNK4, "$(P)$(R)acq:trig:ADC")
-    field(LNK5, "$(P)$(R)clrPowerup_")
+    field(LNK5, "$(P)$(R)acq:negate:c0")
+    field(LNK6, "$(P)$(R)acq:negate:c1")
+    field(FLNK, "$(P)$(R)reconnC_")
+}
+record(fanout, "$(P)$(R)reconnC_") {
+    field(LNK1, "$(P)$(R)clrPowerup_")
 }
 record(longout, "$(P)$(R)clrPowerup_") {
     field(DESC, "Clear FPGA power-up status")

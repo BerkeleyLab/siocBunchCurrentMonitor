@@ -13,9 +13,9 @@ file "perBuildDate.template"
 
 file "perADC.template"
 { pattern
-{ P  R,    PORT,         C, H }
- { \$(P),\$(R),\$(PORT), 0, 0 }
- { \$(P),\$(R),\$(PORT), 1, 1 }
+{ P  R,    PORT,         C, IH, OH }
+ { \$(P),\$(R),\$(PORT), 0,  0,  5 }
+ { \$(P),\$(R),\$(PORT), 1,  1,  6 }
 }
 
 file "perSysmonChan.template"
