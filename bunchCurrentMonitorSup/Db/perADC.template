@@ -21,7 +21,7 @@ record(bi, "$(P)$(R)ADC_$(C):overVoltage") {
 record(bo, "$(P)$(R)acq:negate:c$(C)") {
     field(DESC, "Negate channel $(C)")
     field(DTYP, "asynInt32")
-    field(INP,  "@asyn($(PORT), 0xF10$(OH), 1)")
+    field(OUT,  "@asyn($(PORT), 0xF10$(OH), 1)")
     field(ZNAM, "Normal")
     field(ONAM, "Negate")
     info(autosaveFields_pass0, "VAL")
