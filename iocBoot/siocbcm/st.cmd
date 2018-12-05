@@ -22,8 +22,8 @@ bunchCurrentMonitor_registerRecordDeviceDriver pdbbase
 
 ###############################################################################
 # Set up ASYN ports
-# Port name, IP address, priority, bunchesPerTurn, samplesPerTurn, options
-bunchCurrentMonitorConfigure("BCM", "$(BCM_ADDRESS)", 0, 1)
+# Port name, IP address, priority, bunchesPerTurn, samplesPerTurn
+bunchCurrentMonitorConfigure("BCM", "$(BCM_ADDRESS)", 0)
 asynSetTraceIOMask("BCM_CMD",-1,0x4)
 asynSetTraceMask("BCM_CMD",-1,0x1)
 
