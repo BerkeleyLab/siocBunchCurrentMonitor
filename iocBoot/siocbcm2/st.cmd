@@ -11,7 +11,7 @@ epicsEnvSet "BCM_SAMPLES_PER_TURN" "$(BCM_SAMPLES_PER_TURN=26240)"
 < envPaths
 epicsEnvSet "EPICS_CA_MAX_ARRAY_BYTES" "260000"
 epicsEnvSet "IOCSH_PS1" "$(IOC)> "
-epicsEnvSet "AUTOSAVE_PATH" "$(BCM_AUTOSAVE_PATH=/home/crconfs1/prod/ioc_data/siocbcm/autosave)"
+epicsEnvSet "AUTOSAVE_PATH" "$(BCM_AUTOSAVE_PATH=/home/crconfs1/prod/ioc_data/siocbcm2/autosave)"
 
 ###############################################################################
 # Register all support components
@@ -31,7 +31,7 @@ asynSetTraceMask("BCM_CMD",-1,0x1)
 # Load record instances
 dbLoadRecords("db/bunchCurrentMonitorSup.db","P=$(P),R=$(R),BCM_BUNCHES_PER_TURN=$(BCM_BUNCHES_PER_TURN),BCM_SAMPLES_PER_TURN=$(BCM_SAMPLES_PER_TURN),PORT=BCM")
 #dbLoadRecords("db/bcmCamCurrent.db","P=$(P),R=$(R),CAM=Cam")
-#dbLoadRecords("db/iocExit.db","IOC=$(IOC)")
+dbLoadRecords("db/iocExit.db","IOC=$(IOC)")
 dbLoadRecords("db/asynRecord.db","P=$(IOC),R=:asyn,PORT=BCM,ADDR=0,OMAX=0,IMAX=0")
 
 #############################################################################
