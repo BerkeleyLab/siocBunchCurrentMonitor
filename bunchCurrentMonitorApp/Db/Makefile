@@ -12,6 +12,7 @@ include $(TOP)/configure/CONFIG
 # databases, templates, substitutions like this
 DB_INSTALLS += $(ASYN)/db/asynRecord.db
 DB_INSTALLS += $(AUTOSAVE)/asApp/Db/save_restoreStatus.db
+DB_INSTALLS += $(IOCEXIT)/db/iocExit.db
 
 #----------------------------------------------------
 # If <anyname>.db template is not named <anyname>*.template add
