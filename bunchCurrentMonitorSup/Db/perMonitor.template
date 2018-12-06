@@ -43,8 +43,8 @@ record(fanout, "$(P)$(R)reconnB_") {
     field(LNK2, "$(P)$(R)squelchPPM")
     field(LNK3, "$(P)$(R)acq:data:ADC")
     field(LNK4, "$(P)$(R)acq:trig:ADC")
-    field(LNK5, "$(P)$(R)acq:negate:c0")
-    field(LNK6, "$(P)$(R)acq:negate:c1")
+    field(LNK5, "$(P)$(R)acq:data:negate")
+    field(LNK6, "$(P)$(R)acq:trig:negate")
     field(FLNK, "$(P)$(R)reconnC_")
 }
 record(fanout, "$(P)$(R)reconnC_") {
@@ -114,6 +114,22 @@ record(mbbo, "$(P)$(R)acq:trig:ADC") {
     field(THST, "3")
     field(THVL, "3")
     field(VAL,  "1")
+    info(autosaveFields_pass0, "VAL")
+}
+record(bo, "$(P)$(R)acq:data:negate") {
+    field(DESC, "Negate data channel")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT), 0xF105, 1)")
+    field(ZNAM, "Normal")
+    field(ONAM, "Negate")
+    info(autosaveFields_pass0, "VAL")
+}
+record(bo, "$(P)$(R)acq:trig:negate") {
+    field(DESC, "Negate trigger channel")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT), 0xF106, 1)")
+    field(ZNAM, "Normal")
+    field(ONAM, "Negate")
     info(autosaveFields_pass0, "VAL")
 }
 
