@@ -538,10 +538,9 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
             scaleFactor = pdpvt->beamCurrent / (totalCount * 1e6);
         pdpvt->maxQ = 0;
         for (i = 0 ; i < CFG_BUNCHES_PER_TURN ; i++) {
+            pdpvt->bunchQ[i] *= scaleFactor;
             pdpvt->bunchQdelta[i] = (pdpvt->bunchQ[i] - pdpvt->bunchQprev[i]);
             pdpvt->bunchQprev[i] = pdpvt->bunchQ[i];
-            pdpvt->bunchQ[i] *= scaleFactor;
-            pdpvt->bunchQdelta[i] *= scaleFactor;
             if (pdpvt->bunchQ[i] > pdpvt->maxQ) pdpvt->maxQ = pdpvt->bunchQ[i];
         }
     }
