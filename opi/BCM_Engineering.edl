@@ -1906,7 +1906,20 @@ beginObjectProperties
 major 4
 minor 0
 release 0
-x 347
+x 320
+y 220
+w 301
+h 133
+
+beginGroup
+
+# (Group)
+object activeGroupClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 321
 y 335
 w 274
 h 18
@@ -1919,7 +1932,7 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 561
+x 535
 y 336
 w 60
 h 16
@@ -1938,7 +1951,7 @@ beginObjectProperties
 major 4
 minor 7
 release 0
-x 508
+x 482
 y 335
 w 50
 h 16
@@ -1962,7 +1975,7 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 347
+x 321
 y 336
 w 157
 h 17
@@ -1986,7 +1999,7 @@ beginObjectProperties
 major 4
 minor 0
 release 0
-x 347
+x 321
 y 310
 w 274
 h 18
@@ -1999,7 +2012,7 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 561
+x 535
 y 311
 w 60
 h 16
@@ -2018,7 +2031,7 @@ beginObjectProperties
 major 4
 minor 7
 release 0
-x 508
+x 482
 y 310
 w 50
 h 16
@@ -2042,7 +2055,7 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 347
+x 321
 y 311
 w 157
 h 17
@@ -2066,7 +2079,7 @@ beginObjectProperties
 major 4
 minor 0
 release 0
-x 346
+x 320
 y 285
 w 274
 h 18
@@ -2079,7 +2092,7 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 560
+x 534
 y 286
 w 60
 h 16
@@ -2098,7 +2111,7 @@ beginObjectProperties
 major 4
 minor 7
 release 0
-x 507
+x 481
 y 285
 w 50
 h 16
@@ -2122,7 +2135,7 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 346
+x 320
 y 286
 w 157
 h 17
@@ -2146,9 +2159,9 @@ beginObjectProperties
 major 4
 minor 0
 release 0
-x 346
+x 320
 y 250
-w 221
+w 301
 h 25
 
 beginGroup
@@ -2159,9 +2172,28 @@ beginObjectProperties
 major 4
 minor 0
 release 0
-x 507
+x 541
 y 250
-w 60
+w 80
+h 25
+fgColor index 14
+bgColor index 31
+inconsistentColor index 21
+topShadowColor index 30
+botShadowColor index 32
+controlPv "$(P)$(R)acq:trig:negate"
+font "helvetica-medium-r-14.0"
+endObjectProperties
+
+# (Menu Button)
+object activeMenuButtonClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 481
+y 250
+w 50
 h 25
 fgColor index 14
 bgColor index 31
@@ -2179,7 +2211,7 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 346
+x 320
 y 257
 w 157
 h 16
@@ -2203,9 +2235,9 @@ beginObjectProperties
 major 4
 minor 0
 release 0
-x 346
+x 320
 y 220
-w 221
+w 301
 h 25
 
 beginGroup
@@ -2216,9 +2248,28 @@ beginObjectProperties
 major 4
 minor 0
 release 0
-x 507
+x 541
 y 220
-w 60
+w 80
+h 25
+fgColor index 14
+bgColor index 31
+inconsistentColor index 21
+topShadowColor index 30
+botShadowColor index 32
+controlPv "$(P)$(R)acq:data:negate"
+font "helvetica-medium-r-14.0"
+endObjectProperties
+
+# (Menu Button)
+object activeMenuButtonClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 481
+y 220
+w 50
 h 25
 fgColor index 14
 bgColor index 31
@@ -2236,7 +2287,7 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 346
+x 320
 y 227
 w 157
 h 16
@@ -2248,6 +2299,10 @@ useDisplayBg
 value {
   "Data ADC"
 }
+endObjectProperties
+
+endGroup
+
 endObjectProperties
 
 endGroup
