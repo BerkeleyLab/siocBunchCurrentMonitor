@@ -3,10 +3,10 @@ beginScreenProperties
 major 4
 minor 0
 release 1
-x 737
-y 371
+x 725
+y 448
 w 640
-h 370
+h 432
 font "helvetica-medium-r-18.0"
 ctlFont "helvetica-medium-r-12.0"
 btnFont "helvetica-bold-r-14.0"
@@ -1906,10 +1906,10 @@ beginObjectProperties
 major 4
 minor 0
 release 0
-x 320
-y 220
-w 301
-h 133
+x 100
+y 368
+w 170
+h 56
 
 beginGroup
 
@@ -1919,8 +1919,209 @@ beginObjectProperties
 major 4
 minor 0
 release 0
-x 321
-y 335
+x 100
+y 408
+w 170
+h 16
+
+beginGroup
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 245
+y 408
+w 25
+h 16
+font "helvetica-medium-r-14.0"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "C"
+}
+endObjectProperties
+
+# (Text Monitor)
+object activeXTextDspClass:noedit
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 191
+y 408
+w 50
+h 16
+controlPv "$(P)$(R)PL:temp"
+format "float"
+font "helvetica-medium-r-14.0"
+fontAlign "right"
+fgColor index 14
+fgAlarm
+bgColor index 2
+autoHeight
+precision 1
+nullColor index 7
+useHexPrefix
+useAlarmBorder
+newPos
+objType "monitors"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 100
+y 408
+w 85
+h 16
+font "helvetica-medium-r-14.0"
+fontAlign "right"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "PL"
+}
+endObjectProperties
+
+endGroup
+
+endObjectProperties
+
+# (Group)
+object activeGroupClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 100
+y 388
+w 170
+h 16
+
+beginGroup
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 245
+y 388
+w 25
+h 16
+font "helvetica-medium-r-14.0"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "C"
+}
+endObjectProperties
+
+# (Text Monitor)
+object activeXTextDspClass:noedit
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 191
+y 388
+w 50
+h 16
+controlPv "$(P)$(R)PS:temp"
+format "float"
+font "helvetica-medium-r-14.0"
+fontAlign "right"
+fgColor index 14
+fgAlarm
+bgColor index 2
+autoHeight
+precision 1
+nullColor index 7
+useHexPrefix
+useAlarmBorder
+newPos
+objType "monitors"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 100
+y 388
+w 85
+h 16
+font "helvetica-medium-r-14.0"
+fontAlign "right"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "PS"
+}
+endObjectProperties
+
+endGroup
+
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 132
+y 368
+w 126
+h 16
+font "helvetica-medium-r-14.0"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "FPGA Temperature"
+}
+autoSize
+endObjectProperties
+
+endGroup
+
+endObjectProperties
+
+# (Group)
+object activeGroupClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 317
+y 231
+w 301
+h 186
+
+beginGroup
+
+# (Group)
+object activeGroupClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 318
+y 399
 w 274
 h 18
 
@@ -1932,8 +2133,8 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 535
-y 336
+x 532
+y 400
 w 60
 h 16
 font "helvetica-medium-r-14.0"
@@ -1951,8 +2152,8 @@ beginObjectProperties
 major 4
 minor 7
 release 0
-x 482
-y 335
+x 479
+y 399
 w 50
 h 16
 controlPv "$(P)$(R)squelchPPM"
@@ -1975,8 +2176,8 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 321
-y 336
+x 318
+y 400
 w 157
 h 17
 font "helvetica-medium-r-14.0"
@@ -1999,8 +2200,8 @@ beginObjectProperties
 major 4
 minor 0
 release 0
-x 321
-y 310
+x 317
+y 373
 w 274
 h 18
 
@@ -2012,8 +2213,88 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 535
-y 311
+x 531
+y 374
+w 60
+h 16
+font "helvetica-medium-r-14.0"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "Passes"
+}
+endObjectProperties
+
+# (Text Control)
+object activeXTextDspClass
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 478
+y 373
+w 50
+h 16
+controlPv "$(P)$(R)acq:PassCount"
+font "helvetica-medium-r-14.0"
+fontAlign "right"
+fgColor index 14
+bgColor index 31
+editable
+autoHeight
+limitsFromDb
+nullColor index 7
+useHexPrefix
+newPos
+objType "controls"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 317
+y 374
+w 157
+h 17
+font "helvetica-medium-r-14.0"
+fontAlign "right"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "Average"
+}
+endObjectProperties
+
+endGroup
+
+endObjectProperties
+
+# (Group)
+object activeGroupClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 318
+y 348
+w 274
+h 18
+
+beginGroup
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 532
+y 349
 w 60
 h 16
 font "helvetica-medium-r-14.0"
@@ -2031,8 +2312,8 @@ beginObjectProperties
 major 4
 minor 7
 release 0
-x 482
-y 310
+x 479
+y 348
 w 50
 h 16
 controlPv "$(P)$(R)triggerLevel"
@@ -2055,8 +2336,8 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 321
-y 311
+x 318
+y 349
 w 157
 h 17
 font "helvetica-medium-r-14.0"
@@ -2079,8 +2360,8 @@ beginObjectProperties
 major 4
 minor 0
 release 0
-x 320
-y 285
+x 317
+y 323
 w 274
 h 18
 
@@ -2092,8 +2373,8 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 534
-y 286
+x 531
+y 324
 w 60
 h 16
 font "helvetica-medium-r-14.0"
@@ -2111,8 +2392,8 @@ beginObjectProperties
 major 4
 minor 7
 release 0
-x 481
-y 285
+x 478
+y 323
 w 50
 h 16
 controlPv "$(P)$(R)triggerDelay"
@@ -2135,8 +2416,8 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 320
-y 286
+x 317
+y 324
 w 157
 h 17
 font "helvetica-medium-r-14.0"
@@ -2159,8 +2440,64 @@ beginObjectProperties
 major 4
 minor 0
 release 0
-x 320
-y 250
+x 317
+y 291
+w 271
+h 25
+
+beginGroup
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 317
+y 298
+w 157
+h 16
+font "helvetica-medium-r-14.0"
+fontAlign "right"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "Acquisition"
+}
+endObjectProperties
+
+# (Menu Button)
+object activeMenuButtonClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 478
+y 291
+w 110
+h 25
+fgColor index 14
+bgColor index 31
+inconsistentColor index 21
+topShadowColor index 30
+botShadowColor index 32
+controlPv "$(P)$(R)acq:NoInterleave"
+font "helvetica-medium-r-14.0"
+endObjectProperties
+
+endGroup
+
+endObjectProperties
+
+# (Group)
+object activeGroupClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 317
+y 261
 w 301
 h 25
 
@@ -2172,8 +2509,8 @@ beginObjectProperties
 major 4
 minor 0
 release 0
-x 541
-y 250
+x 538
+y 261
 w 80
 h 25
 fgColor index 14
@@ -2191,8 +2528,8 @@ beginObjectProperties
 major 4
 minor 0
 release 0
-x 481
-y 250
+x 478
+y 261
 w 50
 h 25
 fgColor index 14
@@ -2211,8 +2548,8 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 320
-y 257
+x 317
+y 268
 w 157
 h 16
 font "helvetica-medium-r-14.0"
@@ -2235,8 +2572,8 @@ beginObjectProperties
 major 4
 minor 0
 release 0
-x 320
-y 220
+x 317
+y 231
 w 301
 h 25
 
@@ -2248,8 +2585,8 @@ beginObjectProperties
 major 4
 minor 0
 release 0
-x 541
-y 220
+x 538
+y 231
 w 80
 h 25
 fgColor index 14
@@ -2267,8 +2604,8 @@ beginObjectProperties
 major 4
 minor 0
 release 0
-x 481
-y 220
+x 478
+y 231
 w 50
 h 25
 fgColor index 14
@@ -2287,8 +2624,8 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 320
-y 227
+x 317
+y 238
 w 157
 h 16
 font "helvetica-medium-r-14.0"
