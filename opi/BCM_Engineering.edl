@@ -3,8 +3,8 @@ beginScreenProperties
 major 4
 minor 0
 release 1
-x 737
-y 371
+x 1150
+y 22
 w 640
 h 370
 font "helvetica-medium-r-18.0"
@@ -2223,8 +2223,8 @@ h 25
 fgColor index 14
 bgColor index 31
 inconsistentColor index 21
-topShadowColor index 32
-botShadowColor index 4
+topShadowColor index 30
+botShadowColor index 32
 controlPv "$(P)$(R)acq:data:ADC"
 indicatorPv "$(P)$(R)acq:data:ADC:rbk"
 font "helvetica-medium-r-14.0"
