@@ -22,7 +22,7 @@ file "perSysmonChan.template"
 { pattern
 { P  R,    PORT,                   NAME,    A,        EGU,           ESLO,    EOFF, PREC, LOPR,  HOPR,   LOLO,    LOW,   HIGH,   HIHI,  LLSV,   LSV,   HSV,  HHSV,       DESC }
  { \$(P),\$(R),\$(PORT)      "VccINT:V", 0x2102,      "V",        1.25e-3,       0,    4,    0,     5,   0.75,   0.80,   0.95,   1.00, MAJOR, MINOR, MINOR, MAJOR, "VccINT voltage" }
- { \$(P),\$(R),\$(PORT)      "VccINT:I", 0x2402,      "I",        1.25e-3,       0,    4,    0,     5,   0.40,   0.60,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "VccINT current" }
+ { \$(P),\$(R),\$(PORT)      "VccINT:I", 0x2402,      "I",        1.25e-3,       0,    4,    0,     5,   0.40,   0.60,    4.5,    4.8, MAJOR, MINOR, MINOR, MAJOR, "VccINT current" }
  { \$(P),\$(R),\$(PORT)   "VccINT_IO:V", 0x2103,      "V",        1.25e-3,       0,    4,    0,     5,   0.75,   0.80,   0.95,   1.00, MAJOR, MINOR, MINOR, MAJOR, "VccINT I/O BRAM voltage" }
  { \$(P),\$(R),\$(PORT)   "VccINT_IO:I", 0x2403,      "I",         500e-6,       0,    4,    0,     5,   0.10,   0.20,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "VccINT I/O BRAM current" }
  { \$(P),\$(R),\$(PORT)      "Vcc1V8:V", 0x2104,      "V",        1.25e-3,       0,    4,    0,     5,   1.60,   1.70,   1.90,   2.00, MAJOR, MINOR, MINOR, MAJOR, "1.8V supply voltage" }
