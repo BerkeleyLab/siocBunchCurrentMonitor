@@ -80,6 +80,15 @@
 #define ACQ_STATUS_TILE_PLL_LOCKED(t)   (0x1 << (16+(t)))
 
 /*
+ * FIR filter coefficients
+ */
+static double filterCoefficients[] = {
+#include "filterCoefficients.h"
+};
+#define FILTER_COEFFICIENT_COUNT (sizeof filterCoefficients / \
+                                                   sizeof filterCoefficients[0])
+
+/*
  * Links to lower port
  */
 typedef struct portLink {
@@ -1037,6 +1046,23 @@ setLink(portLink *link, drvPvt *pdpvt, const char *ext, const char *hostInfo, in
     return asynSuccess;
 }
 
+/*
+ * Scale filter coefficients to get unity DC gain
+ */
+static void
+fixFilterCoefficients(void)
+{
+    int i;
+    double sum = 0.0;
+
+    for (i = 0 ; i < FILTER_COEFFICIENT_COUNT ; i++) {
+        sum += filterCoefficients[i];
+    }
+    for (i = 0 ; i < FILTER_COEFFICIENT_COUNT ; i++) {
+        filterCoefficients[i] /= sum;
+    }
+}
+
 static void
 bunchCurrentMonitorConfigure(const char *portName, const char *hostName,
                              int priority)
@@ -1066,6 +1092,7 @@ bunchCurrentMonitorConfigure(const char *portName, const char *hostName,
     pdpvt->bunchQdelta = (epicsFloat32*)callocMustSucceed(CFG_BUNCHES_PER_TURN,
                                                 sizeof(epicsFloat32), portName);
     pdpvt->pasynUser= pasynManager->createAsynUser(NULL, NULL);
+    fixFilterCoefficients();
 
     /*
      * Set up full information for connection to FPGA
