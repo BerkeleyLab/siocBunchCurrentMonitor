@@ -48,7 +48,9 @@ record(fanout, "$(P)$(R)reconnB_") {
     field(FLNK, "$(P)$(R)reconnC_")
 }
 record(fanout, "$(P)$(R)reconnC_") {
-    field(LNK1, "$(P)$(R)clrPowerup_")
+    field(LNK1, "$(P)$(R)acq:data:filter")
+    field(LNK2, "$(P)$(R)acq:trig:filter")
+    field(LNK3, "$(P)$(R)clrPowerup_")
 }
 record(longout, "$(P)$(R)clrPowerup_") {
     field(DESC, "Clear FPGA power-up status")
@@ -130,6 +132,22 @@ record(bo, "$(P)$(R)acq:trig:negate") {
     field(OUT,  "@asyn($(PORT), 0xF106, 1)")
     field(ZNAM, "Normal")
     field(ONAM, "Negate")
+    info(autosaveFields_pass0, "VAL")
+}
+record(bo, "$(P)$(R)acq:data:filter") {
+    field(DESC, "Filter data channel")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT), 0xF107, 1)")
+    field(ZNAM, "Unfiltered")
+    field(ONAM, "Filter")
+    info(autosaveFields_pass0, "VAL")
+}
+record(bo, "$(P)$(R)acq:trig:filter") {
+    field(DESC, "Filter trigger channel")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT), 0xF108, 1)")
+    field(ZNAM, "Unfiltered")
+    field(ONAM, "Filter")
     info(autosaveFields_pass0, "VAL")
 }
 
@@ -255,7 +273,7 @@ record(ai, "$(P)$(R)MaximumADC") {
     field(DESC, "Maximum ADC value")
     field(DTYP, "asynFloat64")
     field(TSE,  "-2")
-    field(INP,  "@asyn($(PORT), 0xF107, 1)")
+    field(INP,  "@asyn($(PORT), 0xF109, 1)")
     field(EGU,  "counts")
     field(PREC, "4")
     field(SCAN, "I/O Intr")
@@ -264,7 +282,7 @@ record(ai, "$(P)$(R)MaximumQ") {
     field(DESC, "Maximum charge in a bunch")
     field(DTYP, "asynFloat64")
     field(TSE,  "-2")
-    field(INP,  "@asyn($(PORT), 0xF108, 1)")
+    field(INP,  "@asyn($(PORT), 0xF10A, 1)")
     field(EGU,  "mA")
     field(PREC, "3")
     field(HIGH, "5.5")

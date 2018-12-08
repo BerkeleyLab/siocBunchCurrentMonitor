@@ -33,8 +33,10 @@
 #  define A_INTERNAL_VALUE_IDX_NO_INTERLEAVE    0x04
 #  define A_INTERNAL_VALUE_IDX_NEGATE_DATA      0x05
 #  define A_INTERNAL_VALUE_IDX_NEGATE_TRIGGER   0x06
-#  define A_INTERNAL_VALUE_IDX_MAXIMUM_ADC      0x07
-#  define A_INTERNAL_VALUE_IDX_MAXIMUM_CHARGE   0x08
+#  define A_INTERNAL_VALUE_IDX_FILTER_DATA      0x07
+#  define A_INTERNAL_VALUE_IDX_FILTER_TRIGGER   0x08
+#  define A_INTERNAL_VALUE_IDX_MAXIMUM_ADC      0x09
+#  define A_INTERNAL_VALUE_IDX_MAXIMUM_CHARGE   0x0A
 # define A_IOC_LO_POLL_WAVEFORMS            0x200
 #  define A_WAVEFORMS_IDX_ADC                   0x00
 #  define A_WAVEFORMS_IDX_SROC                  0x01
@@ -138,7 +140,10 @@ typedef struct drvPvt {
      * Waveforms
      */
     int             noInterleave;
-    int             negate[2];
+    int             negateData;
+    int             negateTrigger;
+    int             filterData;
+    int             filterTrigger;
     epicsUInt32     acquisitionPOSIXseconds;
     epicsUInt32     acquisitionTicks;
     epicsUInt16     waveformNumber;
@@ -572,9 +577,9 @@ readWaveforms(drvPvt *pdpvt, asynUser *pasynUser, int nRead)
         int srcIdx = 3;
         while ((srcIdx < nRead) && (readOffset < CFG_SAMPLES_PER_PASS)) {
             epicsUInt32 v = pdpvt->replyPacket.args[srcIdx];
-            pdpvt->rawADC[destIdx] = pdpvt->negate[0] ? -v : v;
+            pdpvt->rawADC[destIdx] = pdpvt->negateData ? -v : v;
             v >>= 16;
-            pdpvt->rawSROC[destIdx] = pdpvt->negate[1] ? -v : v;
+            pdpvt->rawSROC[destIdx] = pdpvt->negateTrigger ? -v : v;
             srcIdx++;
             readOffset++;
             destIdx += pdpvt->noInterleave ? 1 : CFG_INTERLEAVE_STRIDE;
@@ -704,8 +709,8 @@ processWaveforms(drvPvt *pdpvt, asynUser *pasynUser, asynStatus status)
 
     setTimeStamp(&pdpvt->whenAcquired, pdpvt, status);
     if (status == asynSuccess) {
-        applyFilter(pdpvt, pdpvt->rawADC);
-        applyFilter(pdpvt, pdpvt->rawSROC);
+        if (pdpvt->filterData) applyFilter(pdpvt, pdpvt->rawADC);
+        if (pdpvt->filterTrigger) applyFilter(pdpvt, pdpvt->rawSROC);
         triggerLocation = findTrigger(pdpvt);
         if (triggerLocation >= 0) {
             pdpvt->triggerPresent = 1;
@@ -816,11 +821,19 @@ int32Write(void *pvt, asynUser *pasynUser, epicsInt32 value)
         break;
 
     case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_NEGATE_DATA:
-        pdpvt->negate[0] = (value != 0);
+        pdpvt->negateData = (value != 0);
         break;
 
     case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_NEGATE_TRIGGER:
-        pdpvt->negate[1] = (value != 0);
+        pdpvt->negateTrigger = (value != 0);
+        break;
+
+    case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_FILTER_DATA:
+        pdpvt->filterData = (value != 0);
+        break;
+
+    case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_FILTER_TRIGGER:
+        pdpvt->filterTrigger = (value != 0);
         break;
 
     default:
