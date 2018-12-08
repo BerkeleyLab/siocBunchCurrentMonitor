@@ -143,6 +143,7 @@ typedef struct drvPvt {
     epicsUInt32     acquisitionTicks;
     epicsUInt16     waveformNumber;
     epicsTimeStamp  whenAcquired;
+    epicsInt16     *tbuf;
     epicsInt16     *rawADC;
     epicsInt16     *rawSROC;
     epicsInt16     *peakLocation;
@@ -674,6 +675,26 @@ findTrigger(drvPvt *pdpvt)
 }
 
 /*
+ * Apply digital filter
+ */
+static void
+applyFilter(drvPvt *pdpvt, int16_t *buf)
+{
+    int i, j;
+
+    for (i = 0 ; i < CFG_SAMPLES_PER_PASS ; i++) {
+        double sum = 0.0;
+        for (j = 0 ; j < FILTER_COEFFICIENT_COUNT ; j++) {
+            sum += buf[WRAP_SAMPLE_INDEX(i+j)] * filterCoefficients[j];
+        }
+        if (sum > 32767) sum = 32767;
+        if (sum < -32768) sum = -32768;
+        pdpvt->tbuf[WRAP_SAMPLE_INDEX(i+(FILTER_COEFFICIENT_COUNT/2))] = sum;
+    }
+    memcpy(buf, pdpvt->tbuf, CFG_SAMPLES_PER_PASS * sizeof(*buf));
+}
+
+/*
  * Process a new set of acquired waveforms
  */
 static asynStatus
@@ -683,6 +704,8 @@ processWaveforms(drvPvt *pdpvt, asynUser *pasynUser, asynStatus status)
 
     setTimeStamp(&pdpvt->whenAcquired, pdpvt, status);
     if (status == asynSuccess) {
+        applyFilter(pdpvt, pdpvt->rawADC);
+        applyFilter(pdpvt, pdpvt->rawSROC);
         triggerLocation = findTrigger(pdpvt);
         if (triggerLocation >= 0) {
             pdpvt->triggerPresent = 1;
@@ -1079,6 +1102,8 @@ bunchCurrentMonitorConfigure(const char *portName, const char *hostName,
     pdpvt = (drvPvt *)callocMustSucceed(1, sizeof(drvPvt), portName);
     pdpvt->portName = epicsStrDup(portName);
     if (priority == 0) priority = epicsThreadPriorityMedium;
+    pdpvt->tbuf = (epicsInt16 *)callocMustSucceed(CFG_SAMPLES_PER_PASS,
+                                                sizeof(epicsInt16), portName);
     pdpvt->rawADC = (epicsInt16 *)callocMustSucceed(CFG_SAMPLES_PER_PASS,
                                                 sizeof(epicsInt16), portName);
     pdpvt->rawSROC = (epicsInt16 *)callocMustSucceed(CFG_SAMPLES_PER_PASS,
