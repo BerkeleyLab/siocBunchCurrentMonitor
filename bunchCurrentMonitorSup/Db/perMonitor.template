@@ -318,7 +318,7 @@ record(stringin, "$(P)$(R)BunchQ_SI") {
     field(DESC, "Time of most recent acquisition")
     field(DTYP, "Soft Timestamp")
     field(INP,  "@%Y-%m-%d %H:%M:%S.%03f")
-    field(TSEL, "$(P)$(R)ADC_WF.TIME")
+    field(TSEL, "$(P)$(R)data:raw.TIME")
 }
 
 #
