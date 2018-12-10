@@ -652,6 +652,8 @@ rotateBuffers(drvPvt *pdpvt, int shift)
 {
     rotateBuffer(pdpvt->dataRaw, shift, CFG_SAMPLES_PER_PASS);
     rotateBuffer(pdpvt->trigRaw, shift, CFG_SAMPLES_PER_PASS);
+    rotateBuffer(pdpvt->dataFiltered, shift, CFG_SAMPLES_PER_PASS);
+    rotateBuffer(pdpvt->trigFiltered, shift, CFG_SAMPLES_PER_PASS);
 }
 
 /*
@@ -1017,7 +1019,6 @@ asynFloat64ArrayWrite(void *pvt, asynUser *pasynUser, epicsFloat64 *value, size_
         return asynError;
     }
     pdpvt->filterCoefficientCount = n;
-printf("filterCoefficientCount:%d\n", pdpvt->filterCoefficientCount);
     memcpy(pdpvt->filterCoefficients, value, l);
     return asynSuccess;
 }
@@ -1032,7 +1033,6 @@ asynFloat64ArrayRead(void *pvt, asynUser *pasynUser, epicsFloat64 *value, size_t
     if (n) {
         memcpy(value, pdpvt->filterCoefficients, n * sizeof *value);
     }
-printf("========== hmmmmmm readback not a good idea!\n");
     *nIn = n;
     return asynSuccess;
 }
