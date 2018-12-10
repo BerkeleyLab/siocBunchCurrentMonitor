@@ -51,8 +51,6 @@
 # define A_IOC_LO_ACQ_STATUS_PLL_LOCKED     0x500
 # define A_IOC_LO_TRIGGER_STATUS            0x600
 # define A_IOC_LO_FILTER_COEFFICIENTS       0x700
-#  define A_FILTER_COEFFICENTS_DATA             0x00
-#  define A_FILTER_COEFFICENTS_TRIG             0x01
 
 /*
  * Number of times to retry a command
@@ -1019,6 +1017,7 @@ asynFloat64ArrayWrite(void *pvt, asynUser *pasynUser, epicsFloat64 *value, size_
         return asynError;
     }
     pdpvt->filterCoefficientCount = n;
+printf("filterCoefficientCount:%d\n", pdpvt->filterCoefficientCount);
     memcpy(pdpvt->filterCoefficients, value, l);
     return asynSuccess;
 }
@@ -1033,6 +1032,7 @@ asynFloat64ArrayRead(void *pvt, asynUser *pasynUser, epicsFloat64 *value, size_t
     if (n) {
         memcpy(value, pdpvt->filterCoefficients, n * sizeof *value);
     }
+printf("========== hmmmmmm readback not a good idea!\n");
     *nIn = n;
     return asynSuccess;
 }

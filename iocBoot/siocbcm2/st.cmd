@@ -11,7 +11,7 @@ epicsEnvSet "BCM_SAMPLES_PER_TURN" "$(BCM_SAMPLES_PER_TURN=26240)"
 < envPaths
 epicsEnvSet "EPICS_CA_MAX_ARRAY_BYTES" "260000"
 epicsEnvSet "IOCSH_PS1" "$(IOC)> "
-epicsEnvSet "AUTOSAVE_PATH" "$(BCM_AUTOSAVE_PATH=/home/crconfs1/prod/ioc_data/siocbcm2/autosave)"
+epicsEnvSet "AUTOSAVE_PATH" "$(BCM_AUTOSAVE_PATH=/home/crconfs1/prod/ioc_data/$(IOC)/autosave)"
 
 ###############################################################################
 # Register all support components
@@ -40,6 +40,7 @@ dbLoadRecords("db/asynRecord.db","P=$(IOC),R=:asyn,PORT=BCM,ADDR=0,OMAX=0,IMAX=0
 set_savefile_path("$(AUTOSAVE_PATH)")
 set_requestfile_path("$(AUTOSAVE_PATH)")
 set_pass0_restoreFile("autosave.sav")
+set_pass1_restoreFile("autosave.sav")
 save_restoreSet_status_prefix("$(IOC):")
 dbLoadRecords("db/save_restoreStatus.db", "P=$(IOC):")
 
