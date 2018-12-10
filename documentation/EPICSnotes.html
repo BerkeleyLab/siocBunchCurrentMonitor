@@ -41,52 +41,77 @@ Injection Continuous".<br>
             ASYN<br>
             Subaddress<br>
           </th>
-          <td align="center" valign="middle"><b>FTVL</b><br>
+          <td style="text-align: center;"><b>FTVL</b><br>
 </td>
-<td align="center" valign="middle"><b>NELM</b><br>
+<td style="text-align: center;"><b>NELM</b><br>
 </td>
 <th style="vertical-align: middle; text-align: center;">Description<br>
           </th>
         </tr>
         <tr>
-          <td style="text-align: center;" align="center" valign="middle"><a name="data:raw"></a>data:raw<br>
+          <td style="text-align: center;"><a name="data:raw"></a>data:raw<br>
           </td>
-          <td style="vertical-align: middle; text-align: center;" align="center" valign="middle">F200<br>
+          <td style="text-align: center;">F200<br>
           </td>
-          <td align="center" valign="middle">SHORT<br>
+          <td style="text-align: center;">SHORT<br>
 </td>
-<td align="center" valign="middle">Samples<br>
+<td style="text-align: center;">Samples<br>
 per turn<br>
 </td>
-<td style="vertical-align: middle; text-align: left;">ADC 
+<td style="text-align: left;">ADC 
 values from channel selected as the data source.&nbsp; Values are averaged and scaled to a range of [-32768,32767).<br>
 </td>
         </tr><tr>
-  <td align="center" valign="middle"><a name="trig:raw"></a>trig:raw<br>
+  <td style="text-align: center;"><a name="trig:raw"></a>trig:raw<br>
   </td>
-  <td align="center" valign="middle">F201<br>
+  <td style="text-align: center;">F201<br>
   </td>
-  <td align="center" valign="middle">SHORT<br>
+  <td style="text-align: center;">SHORT<br>
   </td>
-  <td align="center" valign="middle">Samples<br>
+  <td style="text-align: center;">Samples<br>
 
 per turn
   </td>
-  <td align="left" valign="middle">ADC values from channel selected as the trigger source.&nbsp; Values are averaged and scaled to a range of [-32768,32767).
+  <td style="text-align: left;">ADC values from channel selected as the trigger source.&nbsp; Values are averaged and scaled to a range of [-32768,32767).
 </td>
 </tr>
 <tr>
-  <td align="center" valign="middle">Peaks_WF<br>
+  <td style="text-align: center;">data:filtered<br>
   </td>
-  <td align="center" valign="middle">F202<br>
+  <td style="text-align: center;">F202<br>
   </td>
-  <td align="center" valign="middle">SHORT<br>
+  <td style="text-align: center;">SHORT<br>
   </td>
-  <td align="center" valign="middle">Samples<br>
+  <td style="text-align: center;">Samples<br>
+per turn<br>
+  </td>
+  <td style="text-align: left;">Filtered version of data:raw.<br>
+  </td>
+</tr>
+<tr>
+  <td style="text-align: center;">trig:filtered<br>
+  </td>
+  <td style="text-align: center;">F203<br>
+  </td>
+  <td style="text-align: center;">SHORT<br>
+  </td>
+  <td style="text-align: center;">Samples<br>
+per&nbsp; turn<br>
+  </td>
+  <td style="text-align: left;">Filtered version of trig:raw.</td>
+</tr>
+<tr>
+  <td style="text-align: center;">Peaks_WF<br>
+  </td>
+  <td style="text-align: center;">F204<br>
+  </td>
+  <td style="text-align: center;">SHORT<br>
+  </td>
+  <td style="text-align: center;">Samples<br>
 
 per turn
   </td>
-  <td align="left" valign="middle">Shows the locations of the peaks in 
+  <td style="text-align: left;">Shows the locations of the peaks in 
 the :data:raw record as chosen by the peak finding algorithm.&nbsp; A 
 value of 5000 indicates that the corresponding location in the :data:raw 
 record has been chosen as a&nbsp; bunch peak.&nbsp; A value equal to the
@@ -96,17 +121,17 @@ corresponding :data:raw value is unused in the charge computation.<br>
   </td>
 </tr>
 <tr>
-  <td align="center" valign="middle"><a name="BunchQ_WF"></a>BunchQ_WF<br>
+  <td style="text-align: center;"><a name="BunchQ_WF"></a>BunchQ_WF<br>
   </td>
-  <td align="center" valign="middle">F203<br>
+  <td style="text-align: center;">F205<br>
   </td>
-  <td align="center" valign="middle">FLOAT<br>
+  <td style="text-align: center;">FLOAT<br>
   </td>
-  <td align="center" valign="middle">Bunches<br>
+  <td style="text-align: center;">Bunches<br>
 
 per turn
   </td>
-  <td align="left" valign="middle">Shows the results of the peak 
+  <td style="text-align: left;">Shows the results of the peak 
 analysis algorithm.&nbsp; The values are in units of mA unless the beam 
 current value is not available in which case the units are simply scaled
  ADC counts.&nbsp; The record name implies that the units are those of 
@@ -116,11 +141,11 @@ corresponding <a href="#BunchQ_SI">string input time stamp record</a> with an â€
 </td>
 </tr><tr>
   <td style="text-align: center;">BunchQdelta_WF</td>
-  <td style=" text-align: center; vertical-align: middle;">F204<br>
+  <td style="text-align: center;">F206<br>
   </td>
   <td style="text-align: center;">FLOAT<br>
   </td>
-  <td style=" text-align: center;">Bunches<br>
+  <td style="text-align: center;">Bunches<br>
 
 
 per turn</td>
@@ -128,12 +153,12 @@ per turn</td>
   </td>
 </tr>
 <tr>
-  <td style="vertical-align: middle; text-align: center;">BunchQinj_WF</td>
-  <td style=" text-align: center; vertical-align: middle;">F205<br>
+  <td style="text-align: center;">BunchQinj_WF</td>
+  <td style="text-align: center;">F207<br>
   </td>
   <td style="text-align: center;">FLOAT<br>
   </td>
-  <td style=" text-align: center;">Bunches<br>
+  <td style="text-align: center;">Bunches<br>
 
 
 per turn</td>
@@ -932,6 +957,7 @@ SCAN=Passive, forward linked from $(P)$(R)BunchQinj_WF.
 
 
   
+
 
 
 
