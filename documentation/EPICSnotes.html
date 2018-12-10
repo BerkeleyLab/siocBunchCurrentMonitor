@@ -49,7 +49,7 @@ Injection Continuous".<br>
           </th>
         </tr>
         <tr>
-          <td style="text-align: center;" align="center" valign="middle"><a name="ADC_WF"></a>ADC_WF<br>
+          <td style="text-align: center;" align="center" valign="middle"><a name="data:raw"></a>data:raw<br>
           </td>
           <td style="vertical-align: middle; text-align: center;" align="center" valign="middle">F200<br>
           </td>
@@ -62,7 +62,7 @@ per turn<br>
 values from channel selected as the data source.&nbsp; Values are averaged and scaled to a range of [-32768,32767).<br>
 </td>
         </tr><tr>
-  <td align="center" valign="middle"><a name="SROC_WF"></a>SROC_WF<br>
+  <td align="center" valign="middle"><a name="trig:raw"></a>trig:raw<br>
   </td>
   <td align="center" valign="middle">F201<br>
   </td>
@@ -87,12 +87,12 @@ per turn
 per turn
   </td>
   <td align="left" valign="middle">Shows the locations of the peaks in 
-the :ADC_WF record as chosen by the peak finding algorithm.&nbsp; A 
-value of 5000 indicates that the corresponding location in the :ADC_WF 
+the :data:raw record as chosen by the peak finding algorithm.&nbsp; A 
+value of 5000 indicates that the corresponding location in the :data:raw 
 record has been chosen as a&nbsp; bunch peak.&nbsp; A value equal to the
- squelch level indicates that the corresponding :ADC_WF value has been 
+ squelch level indicates that the corresponding :data:raw value has been 
 used to compute the charge.&nbsp; A value of 0 indicates that the 
-corresponding :ADC_WF value is unused in the charge computation.<br>
+corresponding :data:raw value is unused in the charge computation.<br>
   </td>
 </tr>
 <tr>
@@ -496,7 +496,7 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   </td>
   <td style="text-align: center;">mbbo<br>
   </td>
-  <td style="text-align: left;">Choose the ADC from which the <a href="#ADC_WF">ADC_WF</a> waveform values will be obtained.<br>
+  <td style="text-align: left;">Choose the ADC from which the <a href="#data:raw">data:raw</a> waveform values will be obtained.<br>
   </td>
 </tr>
 <tr>
@@ -506,7 +506,7 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   </td>
   <td style="text-align: center;">mbbo<br>
   </td>
-  <td style="text-align: left;">Choose the ADC from which the <a href="#SROC_WF">SROC_WF</a> waveform values will be obtained.</td>
+  <td style="text-align: left;">Choose the ADC from which the <a href="#trig:raw">trig:raw</a> waveform values will be obtained.</td>
 </tr>
 
 
@@ -795,13 +795,13 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   </td>
   <td style="text-align: center;">0x2113<br>
   </td>
-  <td style="text-align: left;">ADC channel from which <a href="file:///Users/wenorum/xildev/src/siocbcm/documentation/EPICSnotes.html#ADC_WF">ADC_WF</a> waveform values are being acquired.<br>
+  <td style="text-align: left;">ADC channel from which <a href="file:///Users/wenorum/xildev/src/siocbcm/documentation/EPICSnotes.html#data:raw">data:raw</a> waveform values are being acquired.<br>
   </td>
 </tr>
 <tr>
   <td style="text-align: center;">acq:trig:ADC:rbk</td>
   <td style="text-align: center;">0x2213</td>
-  <td style="text-align: left;">ADC channel from which <a href="file:///Users/wenorum/xildev/src/siocbcm/documentation/EPICSnotes.html#SROC_WF">SROC_WF</a>  waveform values are being acquired.</td>
+  <td style="text-align: left;">ADC channel from which <a href="file:///Users/wenorum/xildev/src/siocbcm/documentation/EPICSnotes.html#trig:raw">trig:raw</a>  waveform values are being acquired.</td>
 </tr>
 <tr>
   <td style="text-align: center;">SFP:temp<br>
