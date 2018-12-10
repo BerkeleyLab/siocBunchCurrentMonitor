@@ -717,7 +717,7 @@ processWaveforms(drvPvt *pdpvt, asynUser *pasynUser, asynStatus status)
     setTimeStamp(&pdpvt->whenAcquired, pdpvt, status);
     if (status == asynSuccess) {
         applyFilter(pdpvt, pdpvt->dataRaw, pdpvt->dataFiltered);
-        applyFilter(pdpvt, pdpvt->trigRaw, pdpvt->dataFiltered);
+        applyFilter(pdpvt, pdpvt->trigRaw, pdpvt->trigFiltered);
         triggerLocation = findTrigger(pdpvt);
         if (triggerLocation >= 0) {
             pdpvt->triggerPresent = 1;
