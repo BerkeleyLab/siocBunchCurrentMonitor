@@ -85,7 +85,7 @@ per turn
   <td style="text-align: center;">Samples<br>
 per turn<br>
   </td>
-  <td style="text-align: left;">Filtered version of data:raw.<br>
+  <td style="text-align: left;">Filtered version of data:raw.&nbsp; Filter coefficients are in the&nbsp;<a href="#filterCoefficients">acq:filter</a> record.<br>
   </td>
 </tr>
 <tr>
@@ -98,7 +98,7 @@ per turn<br>
   <td style="text-align: center;">Samples<br>
 per&nbsp; turn<br>
   </td>
-  <td style="text-align: left;">Filtered version of trig:raw.</td>
+  <td style="text-align: left;">Filtered version of trig:raw.&nbsp; Filter coefficients are in the&nbsp;<a href="file:///Users/wenorum/xildev/src/siocbcm2/documentation/EPICSnotes.html#filterCoefficients">acq:filter</a> record.</td>
 </tr>
 <tr>
   <td style="text-align: center;">Peaks_WF<br>
@@ -234,10 +234,10 @@ current value is not available in which case the units are simply scaled
 </table>
 
     <span style="font-weight: bold;"></span><br>
-<h2>Waveform Record<br>
+<h2>Waveform Records<br>
     </h2>
 
-    Set SCAN=Passive", PINI="YES", DTYP=asynInt16Array, INP="@asyn($(PORT) <span style="font-style: italic;">xxx</span>)", where <span style="font-style: italic;"></span> $(PORT) expands to the port
+    Set SCAN=Passive", PINI="YES", DTYP=asynInt16ArrayIn, INP="@asyn($(PORT) <span style="font-style: italic;">xxx</span>)", where <span style="font-style: italic;"></span> $(PORT) expands to the port
     name in the bunchCurrentMonitorConfigure command and <span style="font-style:
       italic;">xxx</span> is the numeric value&nbsp; shown in the
     following table.<br>
@@ -286,8 +286,65 @@ per turn<br>
 </table>
 
     <br>
-    <h2>Binary Input Records<br>
+<br>
+Set PINI="YES", DTYP=asynFloat64ArrayOut, INP="@asyn($(PORT) <span style="font-style: italic;">xxx</span>)", where <span style="font-style: italic;"></span> $(PORT) expands to the port
+    name in the bunchCurrentMonitorConfigure command and <span style="font-style:
+      italic;">xxx</span> is the numeric value&nbsp; shown in the
+    following table.<br>
+
+
+    <br>
+
+
+    
+<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" cellspacing="2" cellpadding="2" border="1">
+
+
+      <tbody>
+        <tr>
+          <td style="text-align: center;"><span style="font-weight:
+              bold;">Name</span><br>
+          </td>
+          <th style="text-align: center;">
+            
+            ASYN<br>
+            Subaddress<br>
+          </th>
+          <td align="center" valign="middle"><b>FTVL</b><br>
+</td>
+<td align="center" valign="middle"><b>NELM</b><br>
+</td>
+<th style="vertical-align: middle; text-align: center;">Description<br>
+          </th>
+        </tr>
+        
+
+<tr>
+  <td style="text-align: center;"><a name="filterCoefficients"></a>acq:filter<br>
+  </td>
+  <td style="text-align: center;">0xF700<br>
+  </td>
+  <td style="text-align: center;">DOUBLE<br>
+  </td>
+  <td style="text-align: center;">200<br>
+  </td>
+  <td style="vertical-align: middle; text-align: left;">Up to 200 coefficients of FIR filter coefficients applied to raw ADC values.<br>
+  </td>
+</tr>
+
+
+      </tbody>
+    
+</table>
+
+
+    <br>
+
+    
+    
+<h2>Binary Input Records<br>
     </h2>
+
     &nbsp;Set DTYP=asynInt32, SCAN="I/O Intr" , and INP="@asyn($(PORT) <span style="font-style: italic;">xxx</span>)", where <span style="font-style: italic;"></span> $(PORT) expands to the port
     name in the bunchCurrentMonitorConfigure command and <span style="font-style:
       italic;">xxx</span> is a numeric value as described in the
