@@ -48,8 +48,8 @@ record(fanout, "$(P)$(R)reconnB_") {
     field(FLNK, "$(P)$(R)reconnC_")
 }
 record(fanout, "$(P)$(R)reconnC_") {
-    field(LNK1, "$(P)$(R)acq:data:filter")
-    field(LNK2, "$(P)$(R)acq:trig:filter")
+    field(LNK1, "$(P)$(R)data:filter")
+    field(LNK2, "$(P)$(R)trig:filter")
     field(LNK3, "$(P)$(R)clrPowerup_")
 }
 record(longout, "$(P)$(R)clrPowerup_") {
@@ -134,22 +134,6 @@ record(bo, "$(P)$(R)acq:trig:negate") {
     field(ONAM, "Negate")
     info(autosaveFields_pass0, "VAL")
 }
-record(bo, "$(P)$(R)acq:data:filter") {
-    field(DESC, "Filter data channel")
-    field(DTYP, "asynInt32")
-    field(OUT,  "@asyn($(PORT), 0xF107, 1)")
-    field(ZNAM, "Unfiltered")
-    field(ONAM, "Filter")
-    info(autosaveFields_pass0, "VAL")
-}
-record(bo, "$(P)$(R)acq:trig:filter") {
-    field(DESC, "Filter trigger channel")
-    field(DTYP, "asynInt32")
-    field(OUT,  "@asyn($(PORT), 0xF108, 1)")
-    field(ZNAM, "Unfiltered")
-    field(ONAM, "Filter")
-    info(autosaveFields_pass0, "VAL")
-}
 
 #
 # Waveform processing
@@ -206,7 +190,7 @@ record(longin, "$(P)$(R)waveformPoll_") {
     field(INP,  "@asyn($(PORT) 0xF200 0)")
     field(SCAN, ".5 second")
 }
-record(waveform, "$(P)$(R)ADC_WF") {
+record(waveform, "$(P)$(R)data:raw") {
     field(DESC, "Raw ADC waveform")
     field(DTYP, "asynInt16ArrayIn")
     field(TSE,  "-2")
@@ -215,7 +199,7 @@ record(waveform, "$(P)$(R)ADC_WF") {
     field(FTVL, "SHORT")
     field(SCAN, "I/O Intr")
 }
-record(waveform, "$(P)$(R)SROC_WF") {
+record(waveform, "$(P)$(R)trig:raw") {
     field(DESC, "Raw trigger (SROC) waveform")
     field(DTYP, "asynInt16ArrayIn")
     field(TSE,  "-2")
@@ -224,11 +208,29 @@ record(waveform, "$(P)$(R)SROC_WF") {
     field(FTVL, "SHORT")
     field(SCAN, "I/O Intr")
 }
+record(waveform, "$(P)$(R)data:filtered") {
+    field(DESC, "Filtered ADC waveform")
+    field(DTYP, "asynInt16ArrayIn")
+    field(TSE,  "-2")
+    field(INP,  "@asyn($(PORT), 0xF201, 1)")
+    field(NELM, "$(BCM_SAMPLES_PER_TURN)")
+    field(FTVL, "SHORT")
+    field(SCAN, "I/O Intr")
+}
+record(waveform, "$(P)$(R)trig:filtered") {
+    field(DESC, "Filtered trigger (SROC) waveform")
+    field(DTYP, "asynInt16ArrayIn")
+    field(TSE,  "-2")
+    field(INP,  "@asyn($(PORT), 0xF202, 1)")
+    field(NELM, "$(BCM_SAMPLES_PER_TURN)")
+    field(FTVL, "SHORT")
+    field(SCAN, "I/O Intr")
+}
 record(waveform, "$(P)$(R)Peaks_WF") {
     field(DESC, "Peak finding results")
     field(DTYP, "asynInt16ArrayIn")
     field(TSE,  "-2")
-    field(INP,  "@asyn($(PORT), 0xF202, 1)")
+    field(INP,  "@asyn($(PORT), 0xF203, 1)")
     field(NELM, "$(BCM_SAMPLES_PER_TURN)")
     field(FTVL, "SHORT")
     field(SCAN, "I/O Intr")
@@ -237,7 +239,7 @@ record(waveform, "$(P)$(R)BunchQ_WF") {
     field(DESC, "Per-bunch charge")
     field(DTYP, "asynFloat32ArrayIn")
     field(TSE,  "-2")
-    field(INP,  "@asyn($(PORT), 0xF203, 1)")
+    field(INP,  "@asyn($(PORT), 0xF204, 1)")
     field(NELM, "$(BCM_BUNCHES_PER_TURN)")
     field(FTVL, "FLOAT")
     field(EGU,  "mA")
@@ -248,7 +250,7 @@ record(waveform, "$(P)$(R)BunchQdelta_WF") {
     field(DESC, "Change in per-bunch charge")
     field(DTYP, "asynFloat32ArrayIn")
     field(TSE,  "-2")
-    field(INP,  "@asyn($(PORT), 0xF204, 1)")
+    field(INP,  "@asyn($(PORT), 0xF205, 1)")
     field(NELM, "$(BCM_BUNCHES_PER_TURN)")
     field(FTVL, "FLOAT")
     field(EGU,  "mA")
@@ -258,12 +260,32 @@ record(waveform, "$(P)$(R)BunchQinj_WF") {
     field(DESC, "Change in charge from previous injection")
     field(DTYP, "asynFloat32ArrayIn")
     field(TSE,  "-2")
-    field(INP,  "@asyn($(PORT), 0xF205, 1)")
+    field(INP,  "@asyn($(PORT), 0xF206, 1)")
     field(NELM, "$(BCM_BUNCHES_PER_TURN)")
     field(FTVL, "FLOAT")
     field(EGU,  "mA")
     field(SCAN, "I/O Intr")
     field(FLNK, "$(P)$(R)BunchQinj_SI")
+}
+
+#
+# Digital filter coefficients
+#
+record(waveform, "$(P)$(R)data:filter") {
+    field(DESC, "ADC filter coefficients")
+    field(DTYP, "asynInt64ArrayIn")
+    field(INP,  "@asyn($(PORT), 0xF700, 1)")
+    field(NELM, "200")
+    field(FTVL, "DOUBLE")
+    info(autosaveFields_pass0, "VAL")
+}
+record(waveform, "$(P)$(R)trig:filter") {
+    field(DESC, "Trigger filter coefficient")
+    field(DTYP, "asynInt64ArrayIn")
+    field(INP,  "@asyn($(PORT), 0xF700, 1)")
+    field(NELM, "200")
+    field(FTVL, "DOUBLE")
+    info(autosaveFields_pass0, "VAL")
 }
 
 #

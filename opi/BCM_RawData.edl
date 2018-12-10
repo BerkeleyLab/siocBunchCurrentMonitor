@@ -80,9 +80,9 @@ y2Max 1
 # Trace Properties
 numTraces 3
 yPv {
-  0 "$(P)$(R)ADC_WF"
+  0 "$(P)$(R)data:raw"
   1 "$(P)$(R)Peaks_WF"
-  2 "$(P)$(R)SROC_WF"
+  2 "$(P)$(R)trig:raw"
 }
 plotStyle {
   1 "needle"

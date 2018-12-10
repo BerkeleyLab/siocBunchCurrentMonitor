@@ -38,16 +38,21 @@
 #  define A_INTERNAL_VALUE_IDX_MAXIMUM_ADC      0x09
 #  define A_INTERNAL_VALUE_IDX_MAXIMUM_CHARGE   0x0A
 # define A_IOC_LO_POLL_WAVEFORMS            0x200
-#  define A_WAVEFORMS_IDX_ADC                   0x00
-#  define A_WAVEFORMS_IDX_SROC                  0x01
-#  define A_WAVEFORMS_IDX_PEAK_LOCATION         0x02
-#  define A_WAVEFORMS_IDX_BUNCH_Q               0x03
-#  define A_WAVEFORMS_IDX_BUNCH_Q_DELTA         0x04
-#  define A_WAVEFORMS_IDX_BUNCH_Q_INJ           0x05
+#  define A_WAVEFORMS_IDX_DATA_RAW              0x00
+#  define A_WAVEFORMS_IDX_TRIG_RAW              0x01
+#  define A_WAVEFORMS_IDX_DATA_FILTERED         0x02
+#  define A_WAVEFORMS_IDX_TRIG_FILTERED         0x03
+#  define A_WAVEFORMS_IDX_PEAK_LOCATION         0x04
+#  define A_WAVEFORMS_IDX_BUNCH_Q               0x05
+#  define A_WAVEFORMS_IDX_BUNCH_Q_DELTA         0x06
+#  define A_WAVEFORMS_IDX_BUNCH_Q_INJ           0x07
 # define A_IOC_LO_ACQ_STATUS_CLIPPING       0x300
 # define A_IOC_LO_ACQ_STATUS_OVER_VOLTAGE   0x400
 # define A_IOC_LO_ACQ_STATUS_PLL_LOCKED     0x500
 # define A_IOC_LO_TRIGGER_STATUS            0x600
+# define A_IOC_LO_FILTER_COEFFICIENTS       0x700
+#  define A_FILTER_COEFFICENTS_DATA             0x00
+#  define A_FILTER_COEFFICENTS_TRIG             0x01
 
 /*
  * Number of times to retry a command
@@ -80,15 +85,6 @@
 #define ACQ_STATUS_CLIPPING(a)          (0x1 << (2*(a)))
 #define ACQ_STATUS_OVER_VOLTAGE(a)      (0x2 << (2*(a)))
 #define ACQ_STATUS_TILE_PLL_LOCKED(t)   (0x1 << (16+(t)))
-
-/*
- * FIR filter coefficients
- */
-static double filterCoefficients[] = {
-#include "filterCoefficients.h"
-};
-#define FILTER_COEFFICIENT_COUNT (sizeof filterCoefficients / \
-                                                   sizeof filterCoefficients[0])
 
 /*
  * Links to lower port
@@ -142,21 +138,26 @@ typedef struct drvPvt {
     int             noInterleave;
     int             negateData;
     int             negateTrigger;
-    int             filterData;
-    int             filterTrigger;
     epicsUInt32     acquisitionPOSIXseconds;
     epicsUInt32     acquisitionTicks;
     epicsUInt16     waveformNumber;
     epicsTimeStamp  whenAcquired;
-    epicsInt16     *tbuf;
-    epicsInt16     *rawADC;
-    epicsInt16     *rawSROC;
+    epicsInt16     *dataRaw;
+    epicsInt16     *trigRaw;
+    epicsInt16     *dataFiltered;
+    epicsInt16     *trigFiltered;
     epicsInt16     *peakLocation;
     epicsFloat32   *bunchQ;
     epicsFloat32   *bunchQprev;
     epicsFloat32   *bunchQdelta;
     epicsInt16      peakADC;
     double          maxQ;
+
+    /*
+     * FIR filter coefficients
+     */
+    int             filterCoefficientCount;
+    double         *filterCoefficients;
 
     /*
      * Statistics
@@ -345,8 +346,10 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
 
         pnode = (interruptNode *)ellNext(&pnode->node);
         switch(idx) {
-        case A_WAVEFORMS_IDX_ADC:           buf = pdpvt->rawADC;       break;
-        case A_WAVEFORMS_IDX_SROC:          buf = pdpvt->rawSROC;      break;
+        case A_WAVEFORMS_IDX_DATA_RAW:      buf = pdpvt->dataRaw;      break;
+        case A_WAVEFORMS_IDX_TRIG_RAW:      buf = pdpvt->trigRaw;      break;
+        case A_WAVEFORMS_IDX_DATA_FILTERED: buf = pdpvt->dataFiltered; break;
+        case A_WAVEFORMS_IDX_TRIG_FILTERED: buf = pdpvt->trigFiltered; break;
         case A_WAVEFORMS_IDX_PEAK_LOCATION: buf = pdpvt->peakLocation; break;
         default:                                                       continue;
         }
@@ -447,16 +450,16 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
     /* Find peak, remove DC offset */
     pdpvt->peakADC = 0;
     for (i = 0 ; i < CFG_SAMPLES_PER_PASS ; i++) {
-        sum += pdpvt->rawADC[i];
+        sum += pdpvt->dataRaw[i];
     }
     sum /= CFG_SAMPLES_PER_PASS;
     for (i = 0 ; i < CFG_SAMPLES_PER_PASS ; i++) {
-        int a = pdpvt->rawADC[i];
+        int a = pdpvt->dataRaw[i];
         int v = a - sum;
         if (a > pdpvt->peakADC) pdpvt->peakADC = a;
         if (v > 32767) v = 32767;
         if (v < -32768) v = -32768;
-        pdpvt->rawADC[i] = v;
+        pdpvt->dataRaw[i] = v;
         if (v > peakValue) {
             peakValue = v;
             indexOfPeak = i;
@@ -491,7 +494,7 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
             peakValue = -100000;
             for (j = -searchHalfwidth ; j <= searchHalfwidth ; j++) {
                 ix = WRAP_SAMPLE_INDEX(nominalCenter + j);
-                s = pdpvt->rawADC[ix];
+                s = pdpvt->dataRaw[ix];
                 if (s == peakValue) {
                     flatTop++;
                     if ((flatTop & 0x1) == 0)
@@ -515,7 +518,7 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
                  */
                 for (j = 1 ; j <= halfWidthMax ; j++) {
                     ix = WRAP_SAMPLE_INDEX(actualCenter - j);
-                    s = pdpvt->rawADC[ix];
+                    s = pdpvt->dataRaw[ix];
                     if (s < cutoff)
                         break;
                     sum += s;
@@ -527,7 +530,7 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
                  */
                 for (j = 1 ; j <= halfWidthMax ; j++) {
                     ix = WRAP_SAMPLE_INDEX(actualCenter + j);
-                    s = pdpvt->rawADC[ix];
+                    s = pdpvt->dataRaw[ix];
                     if (s < cutoff)
                         break;
                     sum += s;
@@ -577,9 +580,9 @@ readWaveforms(drvPvt *pdpvt, asynUser *pasynUser, int nRead)
         int srcIdx = 3;
         while ((srcIdx < nRead) && (readOffset < CFG_SAMPLES_PER_PASS)) {
             epicsUInt32 v = pdpvt->replyPacket.args[srcIdx];
-            pdpvt->rawADC[destIdx] = pdpvt->negateData ? -v : v;
+            pdpvt->dataRaw[destIdx] = pdpvt->negateData ? -v : v;
             v >>= 16;
-            pdpvt->rawSROC[destIdx] = pdpvt->negateTrigger ? -v : v;
+            pdpvt->trigRaw[destIdx] = pdpvt->negateTrigger ? -v : v;
             srcIdx++;
             readOffset++;
             destIdx += pdpvt->noInterleave ? 1 : CFG_INTERLEAVE_STRIDE;
@@ -649,8 +652,8 @@ rotateBuffer(int16_t *buf, int shift, int size)
 static void
 rotateBuffers(drvPvt *pdpvt, int shift)
 {
-    rotateBuffer(pdpvt->rawADC, shift, CFG_SAMPLES_PER_PASS);
-    rotateBuffer(pdpvt->rawSROC, shift, CFG_SAMPLES_PER_PASS);
+    rotateBuffer(pdpvt->dataRaw, shift, CFG_SAMPLES_PER_PASS);
+    rotateBuffer(pdpvt->trigRaw, shift, CFG_SAMPLES_PER_PASS);
 }
 
 /*
@@ -664,13 +667,13 @@ findTrigger(drvPvt *pdpvt)
     int idx = 0, limit = CFG_SAMPLES_PER_PASS + (CFG_SAMPLES_PER_PASS / 2);
     int threshold = pdpvt->triggerLevel - TRIGGER_HYSTERESIS;
 
-    while (pdpvt->rawSROC[WRAP_SAMPLE_INDEX(idx)] > threshold) {
+    while (pdpvt->trigRaw[WRAP_SAMPLE_INDEX(idx)] > threshold) {
         if (idx >= limit) {
             return -1;
         }
         idx++;
     }
-    while (pdpvt->rawSROC[WRAP_SAMPLE_INDEX(idx)] < pdpvt->triggerLevel) {
+    while (pdpvt->trigRaw[WRAP_SAMPLE_INDEX(idx)] < pdpvt->triggerLevel) {
         if (idx >= limit) {
             return -1;
         }
@@ -683,20 +686,24 @@ findTrigger(drvPvt *pdpvt)
  * Apply digital filter
  */
 static void
-applyFilter(drvPvt *pdpvt, int16_t *buf)
+applyFilter(drvPvt *pdpvt, int16_t *src, int16_t *dest)
 {
     int i, j;
 
-    for (i = 0 ; i < CFG_SAMPLES_PER_PASS ; i++) {
-        double sum = 0.0;
-        for (j = 0 ; j < FILTER_COEFFICIENT_COUNT ; j++) {
-            sum += buf[WRAP_SAMPLE_INDEX(i+j)] * filterCoefficients[j];
+    if (pdpvt->filterCoefficients && (pdpvt->filterCoefficientCount > 0)) {
+        for (i = 0 ; i < CFG_SAMPLES_PER_PASS ; i++) {
+            double sum = 0.0;
+            for (j = 0 ; j < pdpvt->filterCoefficientCount ; j++) {
+                sum += src[WRAP_SAMPLE_INDEX(i+j)]*pdpvt->filterCoefficients[j];
+            }
+            if (sum > 32767) sum = 32767;
+            if (sum < -32768) sum = -32768;
+            dest[WRAP_SAMPLE_INDEX(i+(pdpvt->filterCoefficientCount/2))] = sum;
         }
-        if (sum > 32767) sum = 32767;
-        if (sum < -32768) sum = -32768;
-        pdpvt->tbuf[WRAP_SAMPLE_INDEX(i+(FILTER_COEFFICIENT_COUNT/2))] = sum;
     }
-    memcpy(buf, pdpvt->tbuf, CFG_SAMPLES_PER_PASS * sizeof(*buf));
+    else{
+        memcpy(dest, src, CFG_SAMPLES_PER_PASS * sizeof *dest);
+    }
 }
 
 /*
@@ -709,8 +716,8 @@ processWaveforms(drvPvt *pdpvt, asynUser *pasynUser, asynStatus status)
 
     setTimeStamp(&pdpvt->whenAcquired, pdpvt, status);
     if (status == asynSuccess) {
-        if (pdpvt->filterData) applyFilter(pdpvt, pdpvt->rawADC);
-        if (pdpvt->filterTrigger) applyFilter(pdpvt, pdpvt->rawSROC);
+        applyFilter(pdpvt, pdpvt->dataRaw, pdpvt->dataFiltered);
+        applyFilter(pdpvt, pdpvt->trigRaw, pdpvt->dataFiltered);
         triggerLocation = findTrigger(pdpvt);
         if (triggerLocation >= 0) {
             pdpvt->triggerPresent = 1;
@@ -826,14 +833,6 @@ int32Write(void *pvt, asynUser *pasynUser, epicsInt32 value)
 
     case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_NEGATE_TRIGGER:
         pdpvt->negateTrigger = (value != 0);
-        break;
-
-    case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_FILTER_DATA:
-        pdpvt->filterData = (value != 0);
-        break;
-
-    case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_FILTER_TRIGGER:
-        pdpvt->filterTrigger = (value != 0);
         break;
 
     default:
@@ -1001,6 +1000,46 @@ asynInt16ArrayRead(void *pvt, asynUser *pasynUser, epicsInt16 *value, size_t n, 
 static asynInt16Array int16ArrayMethods = { NULL, asynInt16ArrayRead };
 
 /*
+ * asynFloat64Array methods
+ * Filter coefficients.
+ */
+static asynStatus
+asynFloat64ArrayWrite(void *pvt, asynUser *pasynUser, epicsFloat64 *value, size_t n)
+{
+    drvPvt *pdpvt = (drvPvt *)pvt;
+    size_t l = n * sizeof *value;
+
+    free(pdpvt->filterCoefficients);
+    pdpvt->filterCoefficients = malloc(l);
+    if (pdpvt->filterCoefficients == NULL) {
+        pdpvt->filterCoefficientCount = 0;
+        epicsSnprintf(pasynUser->errorMessage, pasynUser->errorMessageSize,
+                        "Unable to allocate memory for %u filter coefficients",
+                                                               (unsigned int)n);
+        return asynError;
+    }
+    pdpvt->filterCoefficientCount = n;
+    memcpy(pdpvt->filterCoefficients, value, l);
+    return asynSuccess;
+}
+static asynStatus
+asynFloat64ArrayRead(void *pvt, asynUser *pasynUser, epicsFloat64 *value, size_t n, size_t *nIn)
+{
+    drvPvt *pdpvt = (drvPvt *)pvt;
+
+    if (n > pdpvt->filterCoefficientCount) {
+        n = pdpvt->filterCoefficientCount;
+    }
+    if (n) {
+        memcpy(value, pdpvt->filterCoefficients, n * sizeof *value);
+    }
+    *nIn = n;
+    return asynSuccess;
+}
+static asynFloat64Array float64ArrayMethods =
+                                { asynFloat64ArrayWrite, asynFloat64ArrayRead };
+
+/*
  * asynOctet methods
  */
 static asynStatus
@@ -1082,23 +1121,6 @@ setLink(portLink *link, drvPvt *pdpvt, const char *ext, const char *hostInfo, in
     return asynSuccess;
 }
 
-/*
- * Scale filter coefficients to get unity DC gain
- */
-static void
-fixFilterCoefficients(void)
-{
-    int i;
-    double sum = 0.0;
-
-    for (i = 0 ; i < FILTER_COEFFICIENT_COUNT ; i++) {
-        sum += filterCoefficients[i];
-    }
-    for (i = 0 ; i < FILTER_COEFFICIENT_COUNT ; i++) {
-        filterCoefficients[i] /= sum;
-    }
-}
-
 static void
 bunchCurrentMonitorConfigure(const char *portName, const char *hostName,
                              int priority)
@@ -1115,11 +1137,13 @@ bunchCurrentMonitorConfigure(const char *portName, const char *hostName,
     pdpvt = (drvPvt *)callocMustSucceed(1, sizeof(drvPvt), portName);
     pdpvt->portName = epicsStrDup(portName);
     if (priority == 0) priority = epicsThreadPriorityMedium;
-    pdpvt->tbuf = (epicsInt16 *)callocMustSucceed(CFG_SAMPLES_PER_PASS,
+    pdpvt->dataRaw = (epicsInt16 *)callocMustSucceed(CFG_SAMPLES_PER_PASS,
                                                 sizeof(epicsInt16), portName);
-    pdpvt->rawADC = (epicsInt16 *)callocMustSucceed(CFG_SAMPLES_PER_PASS,
+    pdpvt->trigRaw = (epicsInt16 *)callocMustSucceed(CFG_SAMPLES_PER_PASS,
                                                 sizeof(epicsInt16), portName);
-    pdpvt->rawSROC = (epicsInt16 *)callocMustSucceed(CFG_SAMPLES_PER_PASS,
+    pdpvt->dataFiltered = (epicsInt16 *)callocMustSucceed(CFG_SAMPLES_PER_PASS,
+                                                sizeof(epicsInt16), portName);
+    pdpvt->trigFiltered = (epicsInt16 *)callocMustSucceed(CFG_SAMPLES_PER_PASS,
                                                 sizeof(epicsInt16), portName);
     pdpvt->peakLocation = (epicsInt16*)callocMustSucceed(CFG_SAMPLES_PER_PASS,
                                                 sizeof(epicsInt16), portName);
@@ -1130,7 +1154,6 @@ bunchCurrentMonitorConfigure(const char *portName, const char *hostName,
     pdpvt->bunchQdelta = (epicsFloat32*)callocMustSucceed(CFG_BUNCHES_PER_TURN,
                                                 sizeof(epicsFloat32), portName);
     pdpvt->pasynUser= pasynManager->createAsynUser(NULL, NULL);
-    fixFilterCoefficients();
 
     /*
      * Set up full information for connection to FPGA
@@ -1175,6 +1198,7 @@ bunchCurrentMonitorConfigure(const char *portName, const char *hostName,
     pInterfaces->float64.pinterface       = &float64Methods;
     pInterfaces->int16Array.pinterface    = &int16ArrayMethods;
     pInterfaces->float32Array.pinterface  = &float32ArrayMethods;
+    pInterfaces->float64Array.pinterface  = &float64ArrayMethods;
     pInterfaces->octet.pinterface         = &octetMethods;
     pInterfaces->int32CanInterrupt        = 1;
     pInterfaces->int16ArrayCanInterrupt   = 1;
