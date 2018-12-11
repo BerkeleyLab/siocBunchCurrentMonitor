@@ -441,7 +441,7 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
     int peakValue = -100000;
     int indexOfPeak = 0;
     int totalCount = 0;
-    int halfWidthMax = (CFG_SAMPLES_PER_PASS / CFG_BUNCHES_PER_TURN) / 3;
+    int halfWidthMax = SAMPLES_PER_BUCKET / 3;
     int searchHalfwidth = halfWidthMax / 2;
     int i;
 
