@@ -453,8 +453,9 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
     sum /= CFG_SAMPLES_PER_PASS;
     for (i = 0 ; i < CFG_SAMPLES_PER_PASS ; i++) {
         int a = pdpvt->dataFiltered[i];
+        int r = pdpvt->dataRaw[i];
         int v = a - sum;
-        if (a > pdpvt->peakADC) pdpvt->peakADC = a;
+        if (r > pdpvt->peakADC) pdpvt->peakADC = r;
         if (v > 32767) v = 32767;
         if (v < -32768) v = -32768;
         pdpvt->dataFiltered[i] = v;
