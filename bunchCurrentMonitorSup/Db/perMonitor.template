@@ -49,7 +49,8 @@ record(fanout, "$(P)$(R)reconnB_") {
 }
 record(fanout, "$(P)$(R)reconnC_") {
     field(LNK1, "$(P)$(R)acq:filter")
-    field(LNK2, "$(P)$(R)clrPowerup_")
+    field(LNK2, "$(P)$(R)acq:filterDelay")
+    field(LNK3, "$(P)$(R)clrPowerup_")
 }
 record(longout, "$(P)$(R)clrPowerup_") {
     field(DESC, "Clear FPGA power-up status")
@@ -276,6 +277,12 @@ record(waveform, "$(P)$(R)acq:filter") {
     field(INP,  "@asyn($(PORT), 0xF700, 1)")
     field(NELM, "200")
     field(FTVL, "DOUBLE")
+    info(autosaveFields_pass0, "VAL")
+}
+record(longout, "$(P)$(R)acq:filterDelay") {
+    field(DESC, "ADC filter group delay")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT), 0xF107, 1)")
     info(autosaveFields_pass0, "VAL")
 }
 

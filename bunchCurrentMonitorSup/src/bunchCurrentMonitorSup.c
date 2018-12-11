@@ -33,8 +33,7 @@
 #  define A_INTERNAL_VALUE_IDX_NO_INTERLEAVE    0x04
 #  define A_INTERNAL_VALUE_IDX_NEGATE_DATA      0x05
 #  define A_INTERNAL_VALUE_IDX_NEGATE_TRIGGER   0x06
-#  define A_INTERNAL_VALUE_IDX_FILTER_DATA      0x07
-#  define A_INTERNAL_VALUE_IDX_FILTER_TRIGGER   0x08
+#  define A_INTERNAL_VALUE_IDX_FILTER_DELAY     0x07
 #  define A_INTERNAL_VALUE_IDX_MAXIMUM_ADC      0x09
 #  define A_INTERNAL_VALUE_IDX_MAXIMUM_CHARGE   0x0A
 # define A_IOC_LO_POLL_WAVEFORMS            0x200
@@ -156,6 +155,7 @@ typedef struct drvPvt {
      */
     int             filterCoefficientCount;
     double         *filterCoefficients;
+    int             filterDelay;
 
     /*
      * Statistics
@@ -698,7 +698,7 @@ applyFilter(drvPvt *pdpvt, int16_t *src, int16_t *dest)
             }
             if (sum > 32767) sum = 32767;
             if (sum < -32768) sum = -32768;
-            dest[WRAP_SAMPLE_INDEX(i+(pdpvt->filterCoefficientCount/2))] = sum;
+            dest[WRAP_SAMPLE_INDEX(i+pdpvt->filterDelay)] = sum;
         }
     }
     else{
@@ -833,6 +833,10 @@ int32Write(void *pvt, asynUser *pasynUser, epicsInt32 value)
 
     case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_NEGATE_TRIGGER:
         pdpvt->negateTrigger = (value != 0);
+        break;
+
+    case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_FILTER_DELAY:
+        pdpvt->filterDelay = value;
         break;
 
     default:
