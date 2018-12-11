@@ -689,6 +689,7 @@ static void
 applyFilter(drvPvt *pdpvt, int16_t *src, int16_t *dest)
 {
     int i, j;
+    int offset = pdpvt->filterCoefficientCount - pdpvt->filterDelay;
 
     if (pdpvt->filterCoefficients && (pdpvt->filterCoefficientCount > 0)) {
         for (i = 0 ; i < CFG_SAMPLES_PER_PASS ; i++) {
@@ -698,7 +699,7 @@ applyFilter(drvPvt *pdpvt, int16_t *src, int16_t *dest)
             }
             if (sum > 32767) sum = 32767;
             if (sum < -32768) sum = -32768;
-            dest[WRAP_SAMPLE_INDEX(i+pdpvt->filterDelay)] = sum;
+            dest[WRAP_SAMPLE_INDEX(i+offset)] = sum;
         }
     }
     else{

@@ -283,6 +283,8 @@ record(longout, "$(P)$(R)acq:filterDelay") {
     field(DESC, "ADC filter group delay")
     field(DTYP, "asynInt32")
     field(OUT,  "@asyn($(PORT), 0xF107, 1)")
+    field(LOPR, "-400")
+    field(HOPR, "400")
     info(autosaveFields_pass0, "VAL")
 }
 
