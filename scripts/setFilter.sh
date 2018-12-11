@@ -13,6 +13,7 @@ case "$#" in
     1)  P="$1" ;;
     *)  echo "Usage: $0 [prefix]" >&2 ; exit 1 ;;
 esac
+caput "${P}acq:filterDelay" 33
 caput -a "${P}acq:filter" 67 \
  0.042882207190374708 \
  0.0023978955086124388 \
