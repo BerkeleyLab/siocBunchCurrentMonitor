@@ -38,7 +38,7 @@ def getPV(suffix):
         sys.exit(1)
     return pv
     
-pvWF = getPV('ADC_WF')
+pvWF = getPV('data:filtered')
 adc = pvWF.value
 if (len(adc) != ADC_LEN):
     print >>sys.stderr, 'Waveform length is %d samples -- expected %d.' % (len(adc), ADC_LEN)
