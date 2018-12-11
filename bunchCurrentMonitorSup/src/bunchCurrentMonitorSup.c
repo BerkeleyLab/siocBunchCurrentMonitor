@@ -448,16 +448,16 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
     /* Find peak, remove DC offset */
     pdpvt->peakADC = 0;
     for (i = 0 ; i < CFG_SAMPLES_PER_PASS ; i++) {
-        sum += pdpvt->dataRaw[i];
+        sum += pdpvt->dataFiltered[i];
     }
     sum /= CFG_SAMPLES_PER_PASS;
     for (i = 0 ; i < CFG_SAMPLES_PER_PASS ; i++) {
-        int a = pdpvt->dataRaw[i];
+        int a = pdpvt->dataFiltered[i];
         int v = a - sum;
         if (a > pdpvt->peakADC) pdpvt->peakADC = a;
         if (v > 32767) v = 32767;
         if (v < -32768) v = -32768;
-        pdpvt->dataRaw[i] = v;
+        pdpvt->dataFiltered[i] = v;
         if (v > peakValue) {
             peakValue = v;
             indexOfPeak = i;
@@ -492,7 +492,7 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
             peakValue = -100000;
             for (j = -searchHalfwidth ; j <= searchHalfwidth ; j++) {
                 ix = WRAP_SAMPLE_INDEX(nominalCenter + j);
-                s = pdpvt->dataRaw[ix];
+                s = pdpvt->dataFiltered[ix];
                 if (s == peakValue) {
                     flatTop++;
                     if ((flatTop & 0x1) == 0)
@@ -516,7 +516,7 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
                  */
                 for (j = 1 ; j <= halfWidthMax ; j++) {
                     ix = WRAP_SAMPLE_INDEX(actualCenter - j);
-                    s = pdpvt->dataRaw[ix];
+                    s = pdpvt->dataFiltered[ix];
                     if (s < cutoff)
                         break;
                     sum += s;
@@ -528,7 +528,7 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
                  */
                 for (j = 1 ; j <= halfWidthMax ; j++) {
                     ix = WRAP_SAMPLE_INDEX(actualCenter + j);
-                    s = pdpvt->dataRaw[ix];
+                    s = pdpvt->dataFiltered[ix];
                     if (s < cutoff)
                         break;
                     sum += s;
@@ -667,13 +667,13 @@ findTrigger(drvPvt *pdpvt)
     int idx = 0, limit = CFG_SAMPLES_PER_PASS + (CFG_SAMPLES_PER_PASS / 2);
     int threshold = pdpvt->triggerLevel - TRIGGER_HYSTERESIS;
 
-    while (pdpvt->trigRaw[WRAP_SAMPLE_INDEX(idx)] > threshold) {
+    while (pdpvt->trigFiltered[WRAP_SAMPLE_INDEX(idx)] > threshold) {
         if (idx >= limit) {
             return -1;
         }
         idx++;
     }
-    while (pdpvt->trigRaw[WRAP_SAMPLE_INDEX(idx)] < pdpvt->triggerLevel) {
+    while (pdpvt->trigFiltered[WRAP_SAMPLE_INDEX(idx)] < pdpvt->triggerLevel) {
         if (idx >= limit) {
             return -1;
         }
