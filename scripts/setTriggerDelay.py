@@ -62,7 +62,7 @@ if (final_index < 0):
 
 # Determine sample index, which if placed first, would make the
 # bucket with the peak signal be the first (0 or 1) bucket.
-first_index = (final_index - ((SAMPLES_PER_BUCKET/3) + 1) + ADC_LEN) % ADC_LEN 
+first_index = (max_index - (SAMPLES_PER_BUCKET/4) + ADC_LEN) % ADC_LEN 
 
 # Shift that to be the specified bucket number
 delayChange = (first_index + ADC_LEN - \
