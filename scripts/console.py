@@ -6,6 +6,8 @@ import sys
 import termios
 import threading
 import tty
+import signal
+import sys
 
 if ((len(sys.argv) == 2) and (sys.argv[1][0] != '-')):
     address = sys.argv[1]
@@ -41,10 +43,16 @@ t = threading.Thread(target=fetchFromFPGA)
 t.daemon = True
 t.start()
 
+def signal_handler(sig, frame):
+    global ttySettings
+    termios.tcsetattr(fd, termios.TCSADRAIN, ttySettings)
+    sys.exit(1)
+
 if (sys.stdin.isatty() and sys.stdout.isatty()):
     isatty = True
     fd = sys.stdin.fileno()
     ttySettings = termios.tcgetattr(fd)
+    signal.signal(signal.SIGTERM, signal_handler)
     tty.setraw(fd)
 else:
     isatty = False
@@ -54,6 +62,6 @@ while (True):
     if (isatty):
         if (c == '\003'):
             termios.tcsetattr(fd, termios.TCSADRAIN, ttySettings)
-            sys.exit(1)
+            sys.exit(0)
     consoleSock.sendto(c, (address, consolePort))
     forceFlush = True
