@@ -75,9 +75,9 @@ if (delayChange == 0):
     else:
         print 'already correct.'
 elif (abs(delayChange) <= 2):
-    print ', should be %d -- close enough, no need to update.' % (newDelay)
+    print 'should be %d -- close enough, no need to update.' % (newDelay)
 else:
-    print ', %s be %d.' % ('will' if args.update else 'should', newDelay)
+    print '%s be %d.' % ('will' if args.update else 'should', newDelay)
     if (args.update):
         if (pvTriggerDelay.put(newDelay, wait=True) != 1):
             print >>sys.stderr, 'Unable to write value to "%s".' % (pvTriggerDelay.pvname)

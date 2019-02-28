@@ -68,7 +68,9 @@ This and the preceding plot illustrate how little effect a bunch has on
 the signal acquired from the subsequent bunch.<br>
 <img src="FirstTwo.png" alt="" style=" width: 1075px; height: 396px;"><br>
 <br>
-The bunch current measurement begins by removing any DC offset from the filtered&nbsp; waveform.&nbsp; The charge in each bunch is then determined by the 
+The bunch current measurement begins by removing any DC offset from the 
+filtered&nbsp; waveform.&nbsp; The charge in each bunch is then 
+determined by the 
 following algorithm.<br>
 <ul>
   <li>Find peak.&nbsp; If peak is below an EPICS-settable threshold set the measured value for that bucket to zero.<br>
@@ -185,8 +187,7 @@ the system through its USB console serial port (115200-8N1) to issue the
 
 
 <h2 style=" caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">Console Commands</h2>
-<p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">The FPGA sends startup and diagnostic messages to its USB console serial port and to a UDP port accessible through the <a href="file:///Users/wenorum/xildev/src/siocbcm/documentation/Firmware.html#scriptCONSOLE">console.py</a> script.&nbsp; The serial port is run at 115200-8N1.&nbsp;<span class="Apple-converted-space">&nbsp;</span>UDP network access<span class="Apple-converted-space">&nbsp;</span>to
- the console is also provided.&nbsp; Commands are entered using a simple
+<p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">The FPGA sends startup and diagnostic messages to its USB console serial port and to a UDP port accessible through the <a href="file:///Users/wenorum/xildev/src/siocbcm/documentation/Firmware.html#scriptCONSOLE">console.py</a> script.&nbsp; The serial port is run at 115200-8N1.&nbsp;<span class="Apple-converted-space"></span> Commands are entered using a simple
  command line interpreter.&nbsp; There is no command history and the 
 only editing available is the backspace or delete key which erases the 
 character currently at the end of the line.&nbsp; A carriage-return or 
@@ -203,7 +204,7 @@ of a command is needed.&nbsp; The commands are:<br></p>
 <dd>The debugging flags are set to the specified value, if one is given.&nbsp; The bits are</dd>
 </dl>
 <ul style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none; margin-left: 40px;">
-<li>Bit 0 &nbsp; — Enable messages related to the EPICS UDP port..<br></li><li>Bit 1 &nbsp; — Enable messages related to the TFTP UDP port.t.</li><li>Bit 2 &nbsp; — Enable 'Cancel readout' messsages when the IOC fails to
+<li>Bit 0 &nbsp; — Enable messages related to the EPICS UDP port.<br></li><li>Bit 1 &nbsp; — Enable messages related to the TFTP UDP port.</li><li>Bit 2 &nbsp; — Enable 'Cancel readout' messsages when the IOC fails to
  read a complete waveform within 5 seconds of acquisition completing.<br>
 </li><li>Bit 3 &nbsp; — Enable 'Soft trigger' messsages when an 
 acquisition is triggered as the result of more than 1.6 seconds elapsing
