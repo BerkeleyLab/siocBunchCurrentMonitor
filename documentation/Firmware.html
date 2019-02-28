@@ -172,15 +172,17 @@ the system through its USB console serial port (115200-8N1) to issue the
   <li>GPIO_LED_6 (DS12) — Event system 'Pulse Per Second' (Event 125)</li>
   <li>GPIO_LED_7 (DS11) — Event system 'Heartbeat' (Event 122)</li>
 </ul>
-<h2>PMOD 0 Connector<br>
-</h2>
+<h2>PMOD 0 Connector (J48)</h2>
+<p>This connector is used for front-panel control and status:<br>
+</p>
+
 
 
 <ul>
-<li>Bit 0 — Input with pull-up resistor.&nbsp; Pull to ground at startup
+<li>Bit 0, Pin 1 — Input with pull-up resistor.&nbsp; Pull to ground (e.g. J48-9) at startup
  to force IP and ethernet MAC addresses to their 'recovery mode' values 
 (192.168.1.128/24 and AA:4C:42:4E:4C:01, respectively).</li>
-  <li>Bit 1 — Event system 'Heartbeat' marker output.<br>
+  <li>Bit 1, Pin 3 — Event system 'Heartbeat' marker output.<br>
   </li>
   
 </ul>
