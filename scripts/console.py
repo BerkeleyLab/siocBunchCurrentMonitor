@@ -12,11 +12,8 @@ import sys
 if ((len(sys.argv) == 2) and (sys.argv[1][0] != '-')):
     address = sys.argv[1]
 else:
-    parser = argparse.ArgumentParser(
-                description= 'Communicate with bunch current monitor console.',
-                formatter_class=argparse.ArgumentDefaultsHelpFormatter,
-                epilog='Type ^C to terminate session.')
-    parser.add_argument('-a', '--address', default='131.243.196.245', help='Target IP name or address')
+    parser = argparse.ArgumentParser(description='Communicate with kicker driver console.', formatter_class=argparse.ArgumentDefaultsHelpFormatter)
+    parser.add_argument('-a', '--address', default='192.168.1.180', help='Target IP name or address')
     args = parser.parse_args()
     address = args.address
 
