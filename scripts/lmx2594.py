@@ -1,3 +1,5 @@
+#!/usr/bin/env python
+
 #
 # Show/set LMX2594 registers
 #
