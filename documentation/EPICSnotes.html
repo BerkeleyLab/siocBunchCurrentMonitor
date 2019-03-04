@@ -339,11 +339,88 @@ Set PINI="YES", DTYP=asynFloat64ArrayOut, INP="@asyn($(PORT) <span style="font-s
 
 
     <br>
+The LMX2594 frequency synthesizers which provide the RF ADC clock are 
+set to values appropriate for the Advanced Light Source storage 
+ring.&nbsp; Other sites can use the two records described in the 
+following table to set synthesizer register contents to values 
+appropriate for their installation.&nbsp; Set FTVL="LONG", NELM="113", 
+INP="@asyn($(PORT) <span style="font-style: italic;">xxx</span>)", where <span style="font-style: italic;"></span> $(PORT) expands to the port
+    name in the bunchCurrentMonitorConfigure command and <span style="font-style:
+      italic;">xxx</span> is the numeric value&nbsp; shown in the
+    following table.&nbsp; A script is provided which can write the 
+registers based on the values read from a TICS Pro file.&nbsp; The same 
+script can also print the current register values.&nbsp; Typically the 
+script would be run once to set the registers to the values provided by 
+TICS Pro and then use the EPICS autosave/restore facility to load the 
+registers on subsequent FPGA startups.<br>
+
+
+
+    <br>
+
+
+
+    
+<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" cellspacing="2" cellpadding="2" border="1">
+
+
+
+      <tbody>
+        <tr>
+          <td style="text-align: center;"><span style="font-weight:
+              bold;">Name</span><br>
+          </td>
+          <th style="text-align: center;">
+            
+            ASYN<br>
+            Subaddress<br>
+          </th>
+          <td style="text-align: center;"><b>DTYP</b></td>
+
+
+<th style="text-align: center;">Description<br>
+          </th>
+        </tr>
+        
+
+<tr>
+  <td style="text-align: center;">RF_ADC_CLK<br>
+  </td>
+  <td style="text-align: center;">0x4000<br>
+  </td>
+  <td style="text-align: center;">asynInt32ArrayOut</td>
+
+  
+  <td style="text-align: left;">The value to write to the LMX2594 registers in the order set by the Texas Instruments TICS Pro application.<br>
+  </td>
+</tr><tr>
+    <td style="text-align: center;">RF_ADC_CLK_rbk</td>
+    <td style="text-align: center;">0x4100</td>
+    <td style="text-align: center;">asynInt32ArrayIn</td>
+    <td style="text-align: left;">The contents of the LMX2594 registers.<br>
+    </td>
+  </tr>
+
+
+
+      </tbody>
+    
+</table>
+
+
+
+    <br>
+
+
+    
+    
+
 
     
     
 <h2>Binary Input Records<br>
     </h2>
+
 
     &nbsp;Set DTYP=asynInt32, SCAN="I/O Intr" , and INP="@asyn($(PORT) <span style="font-style: italic;">xxx</span>)", where <span style="font-style: italic;"></span> $(PORT) expands to the port
     name in the bunchCurrentMonitorConfigure command and <span style="font-style:
@@ -494,7 +571,7 @@ Set DTYP=asynInt32 and OUT="@asyn($(PORT) <span style="font-style: italic;">xxx<
   </td>
 </tr>
 <tr>
-  <td style="text-align: center;">acq:SetSampleCount<br>
+  <td style="text-align: center;">acq:SampleCount<br>
   </td>
   <td style="text-align: center;">0x1001<br>
   </td>
@@ -503,7 +580,7 @@ Set DTYP=asynInt32 and OUT="@asyn($(PORT) <span style="font-style: italic;">xxx<
   <td style="text-align: left;">Set number of samples per 
 acquisition.&nbsp; The value written to the record is unimportant.&nbsp;
  The configuration value, as specified in config.h, is sent to the 
-FPGAwhenever the record is processed.<br>
+FPGA whenever the record is processed.<br>
   </td>
 </tr>
 <tr>
@@ -515,6 +592,39 @@ FPGAwhenever the record is processed.<br>
   </td>
   <td style="text-align: left;">Set the number of passes over which to acquire and average data.<br>
   </td>
+</tr>
+<tr>
+  <td style="text-align: center;">acq:EVRperTurn<br>
+  </td>
+  <td style="text-align: center;">0x1003<br>
+  </td>
+  <td style="text-align: center;">longout<br>
+  </td>
+  <td style="text-align: left;">Set number of event receive clocks per turn.&nbsp; The value written to the record is unimportant.&nbsp;
+ The configuration value, as specified in config.h, is sent to the 
+FPGA whenever the record is processed.</td>
+</tr>
+<tr>
+  <td style="text-align: center;">acq:TriggerEvent<br>
+  </td>
+  <td style="text-align: center;">0x1004<br>
+  </td>
+  <td style="text-align: center;">longout<br>
+  </td>
+  <td style="text-align: left;">Set the timing system event to trigger an acquisition.&nbsp; The value written to the record is unimportant.&nbsp;
+ The configuration value, as specified in config.h, is sent to the 
+FPGA whenever the record is processed.</td>
+</tr>
+<tr>
+  <td style="text-align: center;">acq:InjectionEvent<br>
+  </td>
+  <td style="text-align: center;">0x1005<br>
+  </td>
+  <td style="text-align: center;">longout<br>
+  </td>
+  <td style="text-align: left;">Set the timing system event that indiates that the subsequent acquisition trigger event follows an injection.&nbsp; The value written to the record is unimportant.&nbsp;
+ The configuration value, as specified in config.h, is sent to the 
+FPGA whenever the record is processed.</td>
 </tr>
 <tr>
   <td style="text-align: center;">acq:NoInterleave<br>
@@ -1023,6 +1133,7 @@ SCAN=Passive, forward linked from $(P)$(R)BunchQinj_WF.
 
 
   
+
 
 
 
