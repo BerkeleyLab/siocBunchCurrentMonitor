@@ -316,7 +316,7 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
         epicsFloat32 *buf;
 
         pnode = (interruptNode *)ellNext(&pnode->node);
-        switch(idx) {
+        switch (idx) {
         case A_WAVEFORMS_IDX_BUNCH_Q:       buf = pdpvt->bunchQ;        break;
         case A_WAVEFORMS_IDX_BUNCH_Q_DELTA: buf = pdpvt->bunchQdelta;   break;
         case A_WAVEFORMS_IDX_BUNCH_Q_INJ:
@@ -343,7 +343,7 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
         epicsInt16 *buf;
 
         pnode = (interruptNode *)ellNext(&pnode->node);
-        switch(idx) {
+        switch (idx) {
         case A_WAVEFORMS_IDX_DATA_RAW:      buf = pdpvt->dataRaw;      break;
         case A_WAVEFORMS_IDX_TRIG_RAW:      buf = pdpvt->trigRaw;      break;
         case A_WAVEFORMS_IDX_DATA_FILTERED: buf = pdpvt->dataFiltered; break;
@@ -369,7 +369,7 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
         epicsFloat64 x;
 
         pnode = (interruptNode *)ellNext(&pnode->node);
-        switch(float64Interrupt->addr) {
+        switch (float64Interrupt->addr) {
         case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_MAXIMUM_ADC:
             x = pdpvt->peakADC;
             break;
@@ -410,7 +410,7 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
                 break;
 
             case A_IOC_LO_TRIGGER_STATUS:
-                switch(idx) {
+                switch (idx) {
                 case 0:
                     v = pdpvt->triggerPresent;
                     break;
@@ -591,7 +591,7 @@ readWaveforms(drvPvt *pdpvt, asynUser *pasynUser, int nRead)
             break;
         }
         pdpvt->commandPacket.args[0] = readOffset;
-        status = cmdWriteRead (pdpvt, pasynUser, 1, &nRead);
+        status = cmdWriteRead(pdpvt, pasynUser, 1, &nRead);
         if (status != asynSuccess) return status;
         if (nRead <= 3) {
             epicsSnprintf(pasynUser->errorMessage, pasynUser->errorMessageSize,
@@ -802,9 +802,13 @@ int32Write(void *pvt, asynUser *pasynUser, epicsInt32 value)
     drvPvt *pdpvt = (drvPvt *)pvt;
     int address;
     asynStatus status;
+    int ahi, alo, idx;
 
     if ((status = pasynManager->getAddr(pasynUser, &address)) != asynSuccess)
         return status;
+    ahi = address & BCM_PROTOCOL_CMD_MASK_HI;
+    alo = address & BCM_PROTOCOL_CMD_MASK_LO;
+    idx = address & BCM_PROTOCOL_CMD_MASK_IDX;
     switch (address) {
     case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_TRIGGER_LEVEL:
         pdpvt->triggerLevel = value;
@@ -842,17 +846,30 @@ int32Write(void *pvt, asynUser *pasynUser, epicsInt32 value)
         break;
 
     default:
-        if ((address & BCM_PROTOCOL_CMD_MASK_HI)==BCM_PROTOCOL_CMD_HI_LONGOUT) {
-            if ((address & (BCM_PROTOCOL_CMD_MASK_LO |
-                            BCM_PROTOCOL_CMD_MASK_IDX)) ==
-                                  (BCM_PROTOCOL_CMD_LONGOUT_LO_GENERIC |
-                                   BCM_PROTOCOL_CMD_LONGOUT_ACQUISITION_SIZE)) {
-                value = CFG_SAMPLES_PER_PASS;
+        if (ahi == BCM_PROTOCOL_CMD_HI_LONGOUT) {
+            if (alo == BCM_PROTOCOL_CMD_LONGOUT_LO_GENERIC) {
+                switch (idx) {
+                case BCM_PROTOCOL_CMD_LONGOUT_ACQUISITION_SIZE:
+                    value = CFG_SAMPLES_PER_PASS;
+                    break;
+                case BCM_PROTOCOL_CMD_LONGOUT_EVR_CLOCKS_PER_TURN:
+                    value = CFG_EVR_CLOCKS_PER_TURN;
+                    break;
+                case BCM_PROTOCOL_CMD_LONGOUT_EVENT_TRIGGER:
+                    value = CFG_EVENT_TRIGGER;
+                    break;
+                case BCM_PROTOCOL_CMD_LONGOUT_EVENT_INJECTION:
+                    value = CFG_EVENT_INJECTION;
+                    break;
+                }
             }
-            pdpvt->commandPacket.command = address;
-            pdpvt->commandPacket.args[0] = value;
-            status = cmdWriteRead(pdpvt, pasynUser, 1, NULL);
-            break;
+            if ((alo == BCM_PROTOCOL_CMD_LONGOUT_LO_GENERIC)
+             || (alo == BCM_PROTOCOL_CMD_LONGOUT_LO_SET_ACQ_MUX)) {
+                pdpvt->commandPacket.command = address;
+                pdpvt->commandPacket.args[0] = value;
+                status = cmdWriteRead(pdpvt, pasynUser, 1, NULL);
+                break;
+            }
         }
         epicsSnprintf(pasynUser->errorMessage, pasynUser->errorMessageSize,
                                                        "Invalid write address");
@@ -878,14 +895,14 @@ int32Read(void *pvt, asynUser *pasynUser, epicsInt32 *value)
     switch (ahi) {
     case BCM_PROTOCOL_CMD_HI_SYSMON:
         pdpvt->commandPacket.command = address;
-        status = cmdWriteRead (pdpvt, pasynUser, 0, &nRead);
+        status = cmdWriteRead(pdpvt, pasynUser, 0, &nRead);
         processMonitorPacket(pdpvt, status, nRead);
         if (nRead >= 1) *value = pdpvt->replyPacket.args[nRead-1];
         break;
 
     case BCM_PROTOCOL_CMD_HI_LONGIN:
         pdpvt->commandPacket.command = address;
-        status = cmdWriteRead (pdpvt, pasynUser, 0, &nRead);
+        status = cmdWriteRead(pdpvt, pasynUser, 0, &nRead);
         if ((status == asynSuccess) && (nRead != 1)) {
             epicsSnprintf(pasynUser->errorMessage, pasynUser->errorMessageSize,
                                                                "Bad read size");
@@ -906,7 +923,7 @@ int32Read(void *pvt, asynUser *pasynUser, epicsInt32 *value)
         else if (alo == A_IOC_LO_POLL_WAVEFORMS) {
             pdpvt->commandPacket.command = BCM_PROTOCOL_CMD_HI_WAVEFORM;
             pdpvt->commandPacket.args[0] = 0;
-            status = cmdWriteRead (pdpvt, pasynUser, 1, &nRead);
+            status = cmdWriteRead(pdpvt, pasynUser, 1, &nRead);
             *value = nRead;
             if (status == asynSuccess) {
                 if ((nRead < 4)
@@ -975,11 +992,84 @@ static asynFloat64 float64Methods = { NULL, NULL };
 static asynFloat32Array float32ArrayMethods = { NULL, NULL };
 
 /*
+ * asynInt32Array methods
+ * RF clock PLL configuration
+ */
+static asynStatus
+int32ArrayWrite(void *pvt, asynUser *pasynUser, epicsInt32 *value, size_t n)
+{
+    drvPvt *pdpvt = (drvPvt *)pvt;
+    asynStatus status;
+    int address, ahi, alo, idx;
+    int i, nRead;
+
+    if ((status = pasynManager->getAddr(pasynUser, &address)) != asynSuccess)
+        return status;
+    ahi = address & BCM_PROTOCOL_CMD_MASK_HI;
+    alo = address & BCM_PROTOCOL_CMD_MASK_LO;
+    idx = address & BCM_PROTOCOL_CMD_MASK_IDX;
+    switch (ahi) {
+    case BCM_PROTOCOL_CMD_HI_PLL_CONFIG:
+        if (idx == 0) {
+            pdpvt->commandPacket.command = address;
+            if (n > BCM_PROTOCOL_ARG_CAPACITY) n = BCM_PROTOCOL_ARG_CAPACITY;
+            for (i = 0 ; i < n ; i++) {
+                pdpvt->commandPacket.args[i] = value[i];
+            }
+            status = cmdWriteRead(pdpvt, pasynUser, n, &nRead);
+            break;
+        }
+        /* Fall through to default */
+    default:
+        epicsSnprintf(pasynUser->errorMessage, pasynUser->errorMessageSize,
+                                                             "Invalid address");
+        return asynError;
+    }
+    return asynSuccess;
+}
+static asynStatus
+int32ArrayRead(void *pvt, asynUser *pasynUser, epicsInt32 *value, size_t n, size_t *nIn)
+{
+    drvPvt *pdpvt = (drvPvt *)pvt;
+    asynStatus status;
+    int address, ahi, alo, idx;
+    int i, nRead;
+
+    if ((status = pasynManager->getAddr(pasynUser, &address)) != asynSuccess)
+        return status;
+    ahi = address & BCM_PROTOCOL_CMD_MASK_HI;
+    alo = address & BCM_PROTOCOL_CMD_MASK_LO;
+    idx = address & BCM_PROTOCOL_CMD_MASK_IDX;
+    switch (ahi) {
+    case BCM_PROTOCOL_CMD_HI_PLL_CONFIG:
+        if (idx == 0) {
+            pdpvt->commandPacket.command = address;
+            status = cmdWriteRead(pdpvt, pasynUser, 0, &nRead);
+            if (status == asynSuccess) {
+                if (n > nRead) n = nRead;
+                for (i = 0 ; i < n ; i++) {
+                    value[i] = pdpvt->replyPacket.args[i];
+                }
+                *nIn = n;
+            }
+            break;
+        }
+        /* Fall through to default */
+    default:
+        epicsSnprintf(pasynUser->errorMessage, pasynUser->errorMessageSize,
+                                                             "Invalid address");
+        return asynError;
+    }
+    return asynSuccess;
+}
+static asynInt32Array int32ArrayMethods = { int32ArrayWrite, int32ArrayRead };
+
+/*
  * asynInt16Array methods
  * Only use is to fill x-axis waveform on startup
  */
 static asynStatus
-asynInt16ArrayRead(void *pvt, asynUser *pasynUser, epicsInt16 *value, size_t n, size_t *nIn)
+int16ArrayRead(void *pvt, asynUser *pasynUser, epicsInt16 *value, size_t n, size_t *nIn)
 {
     int i;
     int address;
@@ -1003,7 +1093,7 @@ asynInt16ArrayRead(void *pvt, asynUser *pasynUser, epicsInt16 *value, size_t n, 
     *nIn = n;
     return asynSuccess;
 }
-static asynInt16Array int16ArrayMethods = { NULL, asynInt16ArrayRead };
+static asynInt16Array int16ArrayMethods = { NULL, int16ArrayRead };
 
 /*
  * asynFloat64Array methods
@@ -1070,7 +1160,7 @@ octetRead(void *pvt, asynUser *pasynUser, char *data, size_t maxchars, size_t *n
         return asynError;
     }
     pdpvt->commandPacket.command = address;
-    status = cmdWriteRead (pdpvt, pasynUser, 0, &nRead);
+    status = cmdWriteRead(pdpvt, pasynUser, 0, &nRead);
     if (status != asynSuccess) return status;
     if (nRead != 1) {
         epicsSnprintf(pasynUser->errorMessage, pasynUser->errorMessageSize,
@@ -1203,6 +1293,7 @@ bunchCurrentMonitorConfigure(const char *portName, const char *hostName,
     pInterfaces->uInt32Digital.pinterface = &uint32DigitalMethods;
     pInterfaces->float64.pinterface       = &float64Methods;
     pInterfaces->int16Array.pinterface    = &int16ArrayMethods;
+    pInterfaces->int32Array.pinterface    = &int32ArrayMethods;
     pInterfaces->float32Array.pinterface  = &float32ArrayMethods;
     pInterfaces->float64Array.pinterface  = &float64ArrayMethods;
     pInterfaces->octet.pinterface         = &octetMethods;

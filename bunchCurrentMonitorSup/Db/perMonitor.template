@@ -31,26 +31,33 @@ record(calcout, "$(P)$(R)reconnChk_") {
 record(fanout, "$(P)$(R)reconnA_") {
     field(LNK1, "$(P)$(R)firmwareBuildDate")
     field(LNK2, "$(P)$(R)softwareBuildDate")
-    field(LNK3, "$(P)$(R)acq:SetSampleCount")
-    field(LNK4, "$(P)$(R)acq:PassCount")
-    field(LNK5, "$(P)$(R)acq:NoInterleave")
-    field(LNK6, "$(P)$(R)triggerLevel")
+    field(LNK3, "$(P)$(R)RF_ADC_CLK_rbk")
     field(PINI, "YES")
     field(FLNK, "$(P)$(R)reconnB_")
 }
 record(fanout, "$(P)$(R)reconnB_") {
-    field(LNK1, "$(P)$(R)triggerDelay")
-    field(LNK2, "$(P)$(R)squelchPPM")
-    field(LNK3, "$(P)$(R)acq:data:ADC")
-    field(LNK4, "$(P)$(R)acq:trig:ADC")
-    field(LNK5, "$(P)$(R)acq:data:negate")
-    field(LNK6, "$(P)$(R)acq:trig:negate")
+    field(LNK1, "$(P)$(R)acq:SampleCount")
+    field(LNK2, "$(P)$(R)acq:PassCount")
+    field(LNK3, "$(P)$(R)acq:EVRperTurn")
+    field(LNK4, "$(P)$(R)acq:TriggerEvent")
+    field(LNK5, "$(P)$(R)acq:InjectionEvent")
+    field(LNK6, "$(P)$(R)acq:NoInterleave")
     field(FLNK, "$(P)$(R)reconnC_")
 }
 record(fanout, "$(P)$(R)reconnC_") {
-    field(LNK1, "$(P)$(R)acq:filter")
-    field(LNK2, "$(P)$(R)acq:filterDelay")
-    field(LNK3, "$(P)$(R)clrPowerup_")
+    field(LNK1, "$(P)$(R)triggerLevel")
+    field(LNK2, "$(P)$(R)triggerDelay")
+    field(LNK3, "$(P)$(R)squelchPPM")
+    field(LNK4, "$(P)$(R)acq:data:ADC")
+    field(LNK5, "$(P)$(R)acq:trig:ADC")
+    field(LNK6, "$(P)$(R)acq:data:negate")
+    field(FLNK, "$(P)$(R)reconnD_")
+}
+record(fanout, "$(P)$(R)reconnD_") {
+    field(LNK1, "$(P)$(R)acq:trig:negate")
+    field(LNK2, "$(P)$(R)acq:filter")
+    field(LNK3, "$(P)$(R)acq:filterDelay")
+    field(LNK4, "$(P)$(R)clrPowerup_")
 }
 record(longout, "$(P)$(R)clrPowerup_") {
     field(DESC, "Clear FPGA power-up status")
@@ -59,12 +66,33 @@ record(longout, "$(P)$(R)clrPowerup_") {
 }
 
 #
+# RF ADC clock PLL configuration
+#
+record(waveform, "$(P)$(R)RF_ADC_CLK") {
+    field(DESC, "Set RF ADC clock PLL regsters")
+    field(DTYP, "asynInt32ArrayOut")
+    field(INP,  "@asyn($(PORT), 0x4000, 1)")
+    field(NELM, "113")
+    field(FTVL, "LONG")
+    field(FLNK, "$(P)$(R)RF_ADC_CLK_rbk")
+}
+record(waveform, "$(P)$(R)RF_ADC_CLK_rbk") {
+    field(DESC, "Get RF ADC clock PLL regsters")
+    field(DTYP, "asynInt32ArrayIn")
+    field(INP,  "@asyn($(PORT), 0x4100, 1)")
+    field(NELM, "113")
+    field(FTVL, "LONG")
+    field(PINI, "YES")
+}
+
+#
 # Acquisition modifiers
-# The sample count record is special in that the record value is unimportant.
+# The sample count, EVR clocks per turn, trigger event and injection event
+# records are special in that the record value is unimportant.
 # The configuration value, as specified in config.h, is sent to
 # the FPGA whenever the record is processed.
 #
-record(longout, "$(P)$(R)acq:SetSampleCount") {
+record(longout, "$(P)$(R)acq:SampleCount") {
     field(DESC, "Set number of samples per acquisition")
     field(DTYP, "asynInt32")
     field(OUT,  "@asyn($(PORT) 0x1001 0)")
@@ -79,6 +107,26 @@ record(longout, "$(P)$(R)acq:PassCount") {
     field(DRVH, "4096")
     field(VAL,  "4096")
     info(autosaveFields_pass0, "VAL")
+}
+record(longout, "$(P)$(R)acq:EVRperTurn") {
+    field(DESC, "Set EVR clocks per turn")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT) 0x1003 0)")
+    field(LOPR, "16")
+    field(HOPR, "1023")
+    field(DRVL, "16")
+    field(DRVH, "1023")
+    field(VAL,  "1023")
+}
+record(longout, "$(P)$(R)acq:TriggerEvent") {
+    field(DESC, "Event number to trigger acquisition")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT) 0x1004 0)")
+}
+record(longout, "$(P)$(R)acq:InjectionEvent") {
+    field(DESC, "Event number indicating true injection")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT) 0x1005 0)")
 }
 record(bo, "$(P)$(R)acq:NoInterleave") {
     field(DESC, "Disable interleaved acquisition")
