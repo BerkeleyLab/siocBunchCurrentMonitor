@@ -347,12 +347,13 @@ appropriate for their installation.&nbsp; Set FTVL="LONG", NELM="113",
 INP="@asyn($(PORT) <span style="font-style: italic;">xxx</span>)", where <span style="font-style: italic;"></span> $(PORT) expands to the port
     name in the bunchCurrentMonitorConfigure command and <span style="font-style:
       italic;">xxx</span> is the numeric value&nbsp; shown in the
-    following table.&nbsp; A script is provided which can write the 
-registers based on the values read from a TICS Pro file.&nbsp; The same 
-script can also print the current register values.&nbsp; Typically the 
-script would be run once to set the registers to the values provided by 
-TICS Pro and then use the EPICS autosave/restore facility to load the 
-registers on subsequent FPGA startups.<br>
+    following table.&nbsp; A <a href="Firmware.html#lmx2594">script</a> 
+is provided which can write the registers based on the values read from a
+ TICS Pro file.&nbsp; The same script can also print the current 
+register values.&nbsp; Typically the script would be run once to set the
+ registers to the values provided by TICS Pro and then use the EPICS 
+autosave/restore facility to load the registers on subsequent FPGA 
+startups.<br>
 
 
 
