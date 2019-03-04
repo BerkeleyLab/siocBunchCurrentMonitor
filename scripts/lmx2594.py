@@ -46,7 +46,7 @@ try:
     regs = [0] * 113
     for r in raw:
         i = r >> 16
-        regs[i] = r
+        regs[i] = r & 0xFFFF
         if (args.verbose):
             print "%3d 0x%06X" % (i, r)
     print "       rb_VCO_SEL: %d" % ((regs[110] >> 5) & 0x7)
@@ -58,9 +58,9 @@ try:
     print "             MULT: %d" % ((regs[10] >> 7) & 0x1F)
     print "            PLL_R: %d" % ((regs[11] >> 4) & 0xFF)
     print "        PLL_R_PRE: %d" % (regs[12] & 0xFFF)
-    print "            PLL_N: %d" % (((regs[34]&0x7)<<16)|(regs[36]&0xFFFF))
-    print "          PLL_NUM: %d" % (((regs[42]&0xFFFF)<<16)|(regs[43]&0xFFFF))
-    print "          PLL_DEN: %d" % (((regs[38]&0xFFFF)<<16)|(regs[39]&0xFFFF))
+    print "            PLL_N: %d" % (((regs[34] & 0x7) << 16) | regs[36])
+    print "          PLL_NUM: %d" % ((regs[42] << 16) | regs[43])
+    print "          PLL_DEN: %d" % ((regs[38] <<16 ) | regs[39])
     chDiv = (  2,  4,  6,  8, 12, 16, 24, 32,
               48, 64, 72, 96,128,192,256,384,
              512,768,  0,  0,  0,  0,  0,  0,
