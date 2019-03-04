@@ -1000,13 +1000,12 @@ int32ArrayWrite(void *pvt, asynUser *pasynUser, epicsInt32 *value, size_t n)
 {
     drvPvt *pdpvt = (drvPvt *)pvt;
     asynStatus status;
-    int address, ahi, alo, idx;
+    int address, ahi, idx;
     int i, nRead;
 
     if ((status = pasynManager->getAddr(pasynUser, &address)) != asynSuccess)
         return status;
     ahi = address & BCM_PROTOCOL_CMD_MASK_HI;
-    alo = address & BCM_PROTOCOL_CMD_MASK_LO;
     idx = address & BCM_PROTOCOL_CMD_MASK_IDX;
     switch (ahi) {
     case BCM_PROTOCOL_CMD_HI_PLL_CONFIG:
@@ -1032,13 +1031,12 @@ int32ArrayRead(void *pvt, asynUser *pasynUser, epicsInt32 *value, size_t n, size
 {
     drvPvt *pdpvt = (drvPvt *)pvt;
     asynStatus status;
-    int address, ahi, alo, idx;
+    int address, ahi, idx;
     int i, nRead;
 
     if ((status = pasynManager->getAddr(pasynUser, &address)) != asynSuccess)
         return status;
     ahi = address & BCM_PROTOCOL_CMD_MASK_HI;
-    alo = address & BCM_PROTOCOL_CMD_MASK_LO;
     idx = address & BCM_PROTOCOL_CMD_MASK_IDX;
     switch (ahi) {
     case BCM_PROTOCOL_CMD_HI_PLL_CONFIG:
