@@ -49,27 +49,31 @@ directly to J109 and a turn marker signal to the second ADC input.<br><br>
 <h2>Bunch Current Measurement<br>
 </h2>
 The following figure shows an example of a signal from a single 
-bunch.&nbsp; The entire plot is a single ALS RF bucket wide (~2 
+bunch.&nbsp; The entire plot is about threee ALS RF buckets wide (~10 
 ns).&nbsp; The yellow trace is the raw ADC samples and the red trace is 
-the filtered ADC samples.&nbsp; The long green bar marks the peak sample
+the filtered ADC samples.&nbsp; In this case the filter is a simple 20 
+sample boxcar.&nbsp; The long green bar marks the peak sample
  and the short 
 green bars mark the samples used to compute the bunch 
 current.&nbsp;&nbsp; The length of the short green bars marks the 
 'squelch' level below which samples are ignored.&nbsp; The full scale 
 range of values is -32768 to 
-+32767.&nbsp; The light and dark blue traces are the raw and filtered trigger channels, respectively.<br>
++32767.&nbsp; The light and dark blue traces are the raw and filtered 
+trigger channels, respectively.<br>
+The raw data shows considerable asymmetry and ringing at around 2 
+GHz.&nbsp; The filter provides almost complete attenuation of the latter.<br>
 
 
 <img src="Cam.png" alt="" style=" width: 1075px; height: 396px;"><br>
 <br>
-The following figure shows the signals from two adjacent bunches in the 
-ALS.&nbsp;  The entire plot is a two ALS RF bucket wide (~4 ns).&nbsp; 
+The following figure shows the signals from three adjacent bunches in the 
+ALS.&nbsp;  The entire plot is about three ALS RF buckets wide (~5 ns).&nbsp; 
 This and the preceding plot illustrate how little effect a bunch has on 
-the signal acquired from the subsequent bunch.<br>
-<img src="FirstTwo.png" alt="" style=" width: 1075px; height: 396px;"><br>
+the signal acquired from the subsequent bunch even with the filter in place.<br>
+<img src="Three.png" alt="" style=" width: 1075px; height: 396px;"><br>
 <br>
 The bunch current measurement begins by removing any DC offset from the 
-filtered&nbsp; waveform.&nbsp; The charge in each bunch is then 
+filtered waveform.&nbsp; The charge in each bunch is then 
 determined by the 
 following algorithm.<br>
 <ul>
