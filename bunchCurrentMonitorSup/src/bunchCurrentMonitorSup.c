@@ -663,9 +663,15 @@ setTimestamp(drvPvt *pdpvt, int isValid,
         }
     }
     else {
+        if (!pdpvt->timeDifferenceWarned) {
+            asynPrint(pdpvt->cmdLink.pasynUserOctet, ASYN_TRACE_ERROR,
+                     "%s: FPGA time bad -- using IOC time.\n", pdpvt->portName);
+            pdpvt->timeDifferenceWarned = 1;
+        }
         *ts = iocTime;
     }
 }
+
 /*
  * Rotate acquisition buffers to get trigger in desired location
  */
