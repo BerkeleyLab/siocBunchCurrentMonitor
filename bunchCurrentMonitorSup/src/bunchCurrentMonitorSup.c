@@ -20,6 +20,12 @@
 #include "config.h"
 
 /*
+ * Time conversion
+ */
+#define NOMINAL_RF_FREQUENCY 499.642e6
+#define NS_PER_TICK (1.0e9 / ((NOMINAL_RF_FREQUENCY / 4)))
+
+/*
  * Local ASYN subaddress
  * Augments values in bcmProtocol.h
  */
@@ -162,6 +168,9 @@ typedef struct drvPvt {
      */
     unsigned long   commandCount[COMMAND_RETRY_LIMIT+1];
     unsigned long   commandFailedCount;
+    int             timeDifferenceWarned;
+    int             timeDifferenceWarnCount;
+
 
     /*
      * Scaling
@@ -609,21 +618,54 @@ readWaveforms(drvPvt *pdpvt, asynUser *pasynUser, int nRead)
 }
 
 /*
- * Set timestamp from value provided by FPGA, if available, othersize from IOC.
+ * Get time from data or system
  */
 static void
-setTimeStamp(epicsTimeStamp *ts, drvPvt *pdpvt, asynStatus status)
+setTimestamp(drvPvt *pdpvt, int isValid,
+              epicsUInt32 seconds, epicsUInt32 ticks, epicsTimeStamp *ts)
 {
-    if (status == asynSuccess) {
-        ts->secPastEpoch = pdpvt->replyPacket.args[0] -
-                                                   POSIX_SECONDS_AT_EPICS_EPOCH;
-        ts->nsec = pdpvt->replyPacket.args[1] * (1e9/CFG_NOMINAL_EVR_TICKS_PER_SECOND);
+    double x;
+    epicsTimeStamp iocTime;
+
+    epicsTimeGetCurrent(&iocTime);
+    if (isValid && (seconds != 0) && ((x = ticks * NS_PER_TICK) < 5.5e9)) {
+        int diff;
+        if (seconds > POSIX_TIME_AT_EPICS_EPOCH)
+            ts->secPastEpoch = seconds - POSIX_TIME_AT_EPICS_EPOCH;
+        else
+            ts->secPastEpoch = seconds;
+        if (x < 1e9) {
+            ts->nsec = x;
+        }
+        else {
+            uint64_t n = x;
+            ts->secPastEpoch += n / 1000000000;
+            ts->nsec = n % 1000000000;
+        }
+        diff = ts->secPastEpoch - iocTime.secPastEpoch;
+        if (abs(diff) > 5) {
+            if (!pdpvt->timeDifferenceWarned) {
+                if (pdpvt->timeDifferenceWarnCount < 100) {
+                    asynPrint(pdpvt->cmdLink.pasynUserOctet, ASYN_TRACE_ERROR,
+                               "%s: FPGA - IOC seconds: %d.\n",
+                                                         pdpvt->portName, diff);
+                    pdpvt->timeDifferenceWarned = 1;
+                    pdpvt->timeDifferenceWarnCount++;
+                }
+            }
+        }
+        else {
+            if (pdpvt->timeDifferenceWarned) {
+                asynPrint(pdpvt->cmdLink.pasynUserOctet, ASYN_TRACE_ERROR,
+                          "%s: FPGA/IOC time stamps agree.\n", pdpvt->portName);
+                pdpvt->timeDifferenceWarned = 0;
+            }
+        }
     }
     else {
-        epicsTimeGetCurrent(ts);
+        *ts = iocTime;
     }
 }
-
 /*
  * Rotate acquisition buffers to get trigger in desired location
  */
@@ -716,7 +758,9 @@ processWaveforms(drvPvt *pdpvt, asynUser *pasynUser, asynStatus status)
 {
     int triggerLocation, shift;
 
-    setTimeStamp(&pdpvt->whenAcquired, pdpvt, status);
+    setTimestamp(pdpvt, (status == asynSuccess),
+                 pdpvt->replyPacket.args[0], pdpvt->replyPacket.args[1],
+                 &pdpvt->whenAcquired);
     if (status == asynSuccess) {
         applyFilter(pdpvt, pdpvt->dataRaw, pdpvt->dataFiltered);
         applyFilter(pdpvt, pdpvt->trigRaw, pdpvt->trigFiltered);
@@ -750,7 +794,8 @@ processMonitorPacket(drvPvt *pdpvt, asynStatus status, int replyArgCount)
     if ((status == asynSuccess) && (replyArgCount < 2)) {
         status = asynError;
     }
-    setTimeStamp(&when, pdpvt, status);
+    setTimestamp(pdpvt, (status == asynSuccess),
+                 pdpvt->replyPacket.args[0], pdpvt->replyPacket.args[1], &when);
     pasynManager->interruptStart(pdpvt->asynInterfaces.int32InterruptPvt, &pclientList);
     pnode = (interruptNode *)ellFirst(pclientList);
     while (pnode) {
