@@ -61,7 +61,7 @@ y2Max 1
 # Trace Properties
 numTraces 1
 xPv {
-  0 "$(P)$(R)bunchNumbers"
+  0 "$(P)$(R)bunchNumbers_WF"
 }
 yPv {
   0 "$(P)$(R)BunchQ_WF"

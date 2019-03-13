@@ -223,7 +223,7 @@ record(longout, "$(P)$(R)squelchPPM") {
 #
 # Waveforms
 #
-record(waveform, "$(P)$(R)bunchNumbers") {
+record(waveform, "$(P)$(R)bunchNumbers_WF") {
     field(DESC, "X-axis waveform")
     field(DTYP, "asynInt16ArrayIn")
     field(INP,  "@asyn($(PORT), 0xF000, 1)")
@@ -238,7 +238,7 @@ record(longin, "$(P)$(R)waveformPoll_") {
     field(INP,  "@asyn($(PORT) 0xF200 0)")
     field(SCAN, ".5 second")
 }
-record(waveform, "$(P)$(R)data:raw") {
+record(waveform, "$(P)$(R)data:raw_WF") {
     field(DESC, "Raw ADC waveform")
     field(DTYP, "asynInt16ArrayIn")
     field(TSE,  "-2")
@@ -247,7 +247,7 @@ record(waveform, "$(P)$(R)data:raw") {
     field(FTVL, "SHORT")
     field(SCAN, "I/O Intr")
 }
-record(waveform, "$(P)$(R)trig:raw") {
+record(waveform, "$(P)$(R)trig:raw_WF") {
     field(DESC, "Raw trigger (SROC) waveform")
     field(DTYP, "asynInt16ArrayIn")
     field(TSE,  "-2")
@@ -256,7 +256,7 @@ record(waveform, "$(P)$(R)trig:raw") {
     field(FTVL, "SHORT")
     field(SCAN, "I/O Intr")
 }
-record(waveform, "$(P)$(R)data:filtered") {
+record(waveform, "$(P)$(R)data:filtered_WF") {
     field(DESC, "Filtered ADC waveform")
     field(DTYP, "asynInt16ArrayIn")
     field(TSE,  "-2")
@@ -265,7 +265,7 @@ record(waveform, "$(P)$(R)data:filtered") {
     field(FTVL, "SHORT")
     field(SCAN, "I/O Intr")
 }
-record(waveform, "$(P)$(R)trig:filtered") {
+record(waveform, "$(P)$(R)trig:filtered_WF") {
     field(DESC, "Filtered trigger (SROC) waveform")
     field(DTYP, "asynInt16ArrayIn")
     field(TSE,  "-2")

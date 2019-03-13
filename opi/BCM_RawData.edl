@@ -80,11 +80,11 @@ y2Max 1
 # Trace Properties
 numTraces 5
 yPv {
-  0 "$(P)$(R)data:raw"
+  0 "$(P)$(R)data:raw_WF"
   1 "$(P)$(R)Peaks_WF"
-  2 "$(P)$(R)trig:raw"
-  3 "$(P)$(R)data:filtered"
-  4 "$(P)$(R)trig:filtered"
+  2 "$(P)$(R)trig:raw_WF"
+  3 "$(P)$(R)data:filtered_WF"
+  4 "$(P)$(R)trig:filtered_WF"
 }
 plotStyle {
   1 "needle"
