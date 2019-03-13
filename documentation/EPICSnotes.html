@@ -49,7 +49,7 @@ Injection Continuous".<br>
           </th>
         </tr>
         <tr>
-          <td style="text-align: center;"><a name="data:raw"></a>data:raw<br>
+          <td style="text-align: center;"><a name="data:raw"></a>data:raw_WF<br>
           </td>
           <td style="text-align: center;">F200<br>
           </td>
@@ -59,10 +59,10 @@ Injection Continuous".<br>
 per turn<br>
 </td>
 <td style="text-align: left;">ADC 
-values from channel selected as the data source.&nbsp; Values are averaged and scaled to a range of [-32768,32767).<br>
+values from channel selected as the data source.&nbsp; Values are averaged and scaled to a range of [-32768,32767].<br>
 </td>
         </tr><tr>
-  <td style="text-align: center;"><a name="trig:raw"></a>trig:raw<br>
+  <td style="text-align: center;"><a name="trig:raw"></a>trig:raw_WF<br>
   </td>
   <td style="text-align: center;">F201<br>
   </td>
@@ -72,11 +72,11 @@ values from channel selected as the data source.&nbsp; Values are averaged and s
 
 per turn
   </td>
-  <td style="text-align: left;">ADC values from channel selected as the trigger source.&nbsp; Values are averaged and scaled to a range of [-32768,32767).
+  <td style="text-align: left;">ADC values from channel selected as the trigger source.&nbsp; Values are averaged and scaled to a range of [-32768,32767].
 </td>
 </tr>
 <tr>
-  <td style="text-align: center;">data:filtered<br>
+  <td style="text-align: center;">data:filtered_WF<br>
   </td>
   <td style="text-align: center;">F202<br>
   </td>
@@ -89,7 +89,7 @@ per turn<br>
   </td>
 </tr>
 <tr>
-  <td style="text-align: center;">trig:filtered<br>
+  <td style="text-align: center;">trig:filtered_WF<br>
   </td>
   <td style="text-align: center;">F203<br>
   </td>
@@ -623,7 +623,9 @@ FPGA whenever the record is processed.</td>
   </td>
   <td style="text-align: center;">longout<br>
   </td>
-  <td style="text-align: left;">Set the timing system event that indiates that the subsequent acquisition trigger event follows an injection.&nbsp; The value written to the record is unimportant.&nbsp;
+  <td style="text-align: left;">Set the timing system event that 
+indiates that the subsequent acquisition trigger event follows an 
+injection.&nbsp; The value written to the record is unimportant.&nbsp;
  The configuration value, as specified in config.h, is sent to the 
 FPGA whenever the record is processed.</td>
 </tr>
