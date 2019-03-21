@@ -60,24 +60,32 @@ yShowLabelGrid
 y2AxisSrc "AutoScale"
 y2Max 1
 # Trace Properties
-numTraces 1
+numTraces 2
 xPv {
   0 "$(P)$(R)bunchNumbers_WF"
+  1 "$(P)$(R)bunchNumbers_WF"
 }
 yPv {
   0 "$(P)$(R)BunchQ_WF"
+  1 "$(P)$(R)BunchQinj_WF"
 }
 plotStyle {
   0 "needle"
+  1 "needle"
 }
 lineThickness {
   0 2
 }
 plotUpdateMode {
   0 "xOrY"
+  1 "xOrY"
+}
+ySigned {
+  1 1
 }
 plotColor {
   0 index 21
+  1 index 25
 }
 endObjectProperties
 
