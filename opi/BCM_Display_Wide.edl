@@ -59,24 +59,32 @@ yShowLabelGrid
 y2AxisSrc "AutoScale"
 y2Max 1
 # Trace Properties
-numTraces 1
+numTraces 2
 xPv {
   0 "$(P)$(R)bunchNumbers_WF"
+  1 "$(P)$(R)bunchNumbers_WF"
 }
 yPv {
   0 "$(P)$(R)BunchQ_WF"
+  1 "$(P)$(R)BunchQinj_WF"
 }
 plotStyle {
   0 "needle"
+  1 "needle"
 }
 lineThickness {
   0 2
 }
 plotUpdateMode {
   0 "xOrY"
+  1 "xOrY"
+}
+ySigned {
+  1 1
 }
 plotColor {
   0 index 21
+  1 index 26
 }
 endObjectProperties
 
@@ -187,31 +195,6 @@ value {
   "No Trigger Event"
 }
 autoSize
-endObjectProperties
-
-# (Text Monitor)
-object activeXTextDspClass:noedit
-beginObjectProperties
-major 4
-minor 7
-release 0
-x 3
-y 38
-w 200
-h 16
-controlPv "$(P)$(R)BunchQ_SI"
-font "helvetica-medium-r-14.0"
-fgColor index 14
-fgAlarm
-bgColor index 19
-useDisplayBg
-autoHeight
-limitsFromDb
-nullColor index 7
-useHexPrefix
-useAlarmBorder
-newPos
-objType "monitors"
 endObjectProperties
 
 # (Group)
@@ -453,5 +436,72 @@ value {
   "ADC 3 OVER VOLTAGE"
 }
 autoSize
+endObjectProperties
+
+# (Group)
+object activeGroupClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 3
+y 22
+w 200
+h 34
+
+beginGroup
+
+# (Text Monitor)
+object activeXTextDspClass:noedit
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 3
+y 40
+w 200
+h 16
+controlPv "$(P)$(R)BunchQinj_SI"
+font "helvetica-medium-r-14.0"
+fgColor index 25
+fgAlarm
+bgColor index 19
+useDisplayBg
+autoHeight
+limitsFromDb
+nullColor index 7
+useHexPrefix
+useAlarmBorder
+newPos
+objType "monitors"
+endObjectProperties
+
+# (Text Monitor)
+object activeXTextDspClass:noedit
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 3
+y 22
+w 200
+h 16
+controlPv "$(P)$(R)BunchQ_SI"
+font "helvetica-medium-r-14.0"
+fgColor index 20
+fgAlarm
+bgColor index 19
+useDisplayBg
+autoHeight
+limitsFromDb
+nullColor index 7
+useHexPrefix
+useAlarmBorder
+newPos
+objType "monitors"
+endObjectProperties
+
+endGroup
+
 endObjectProperties
 
