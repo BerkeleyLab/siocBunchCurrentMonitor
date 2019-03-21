@@ -3,7 +3,7 @@
 ###############################################################################
 # Set up environment
 # BCM_CONFIG
-epicsEnvSet "P" "$(P=SR1:)"
+epicsEnvSet "P" "$(P=SR02S:)"
 epicsEnvSet "R" "$(R=BCM:)"
 epicsEnvSet "BCM_ADDRESS" "$(BCM_ADDRESS=131.243.196.245)"
 epicsEnvSet "BCM_BUNCHES_PER_TURN" "$(BCM_BUNCHES_PER_TURN=328)"
