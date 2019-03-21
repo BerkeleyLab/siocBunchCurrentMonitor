@@ -89,31 +89,6 @@ plotColor {
 }
 endObjectProperties
 
-# (Text Monitor)
-object activeXTextDspClass:noedit
-beginObjectProperties
-major 4
-minor 7
-release 0
-x 3
-y 38
-w 200
-h 16
-controlPv "$(P)$(R)BunchQ_SI"
-font "helvetica-medium-r-14.0"
-fgColor index 14
-fgAlarm
-bgColor index 19
-useDisplayBg
-autoHeight
-limitsFromDb
-nullColor index 7
-useHexPrefix
-useAlarmBorder
-newPos
-objType "monitors"
-endObjectProperties
-
 # (Group)
 object activeGroupClass
 beginObjectProperties
@@ -462,5 +437,72 @@ value {
   "ADC 3 OVER VOLTAGE"
 }
 autoSize
+endObjectProperties
+
+# (Group)
+object activeGroupClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 3
+y 22
+w 200
+h 34
+
+beginGroup
+
+# (Text Monitor)
+object activeXTextDspClass:noedit
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 3
+y 40
+w 200
+h 16
+controlPv "$(P)$(R)BunchQinj_SI"
+font "helvetica-medium-r-14.0"
+fgColor index 25
+fgAlarm
+bgColor index 19
+useDisplayBg
+autoHeight
+limitsFromDb
+nullColor index 7
+useHexPrefix
+useAlarmBorder
+newPos
+objType "monitors"
+endObjectProperties
+
+# (Text Monitor)
+object activeXTextDspClass:noedit
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 3
+y 22
+w 200
+h 16
+controlPv "$(P)$(R)BunchQ_SI"
+font "helvetica-medium-r-14.0"
+fgColor index 20
+fgAlarm
+bgColor index 19
+useDisplayBg
+autoHeight
+limitsFromDb
+nullColor index 7
+useHexPrefix
+useAlarmBorder
+newPos
+objType "monitors"
+endObjectProperties
+
+endGroup
+
 endObjectProperties
 
