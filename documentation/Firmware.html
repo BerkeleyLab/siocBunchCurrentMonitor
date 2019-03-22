@@ -82,8 +82,11 @@ following algorithm.<br>
   <li>Once all raw values have been determined convert the raw values to
  current per bucket by multiplying by the total beam current as measured
  by the DCCT and dividing by the sum of all raw values.</li></ul>
-<p>The following figure shows an example of a complete acquisition. The 
-blue trace is the trigger signal (storage ring orbit clock).</p>
+<p>The following figure shows an example of a complete 
+acquisition.&nbsp; The red plot shows the current in each bunch and the 
+blue the change caused by the most recent injection.&nbsp; The red and but text shows the time of the most recent acquisition and the time of the most recent injection, respectively.<br>
+<img src="FullTrace.png" alt="" style=" width: 1122px; height: 634px;"><br>
+</p>
 <ul>
 
 </ul>
@@ -94,7 +97,10 @@ blue trace is the trigger signal (storage ring orbit clock).</p>
 
 </div>
 
+<br>
+<br>
 <h2>Data Acquisition Sampling Clock Generation</h2>
+
 
     The ADC sampling clock is synchronized to the storage ring RF
     reference provided by the facility timing system.&nbsp; The RF reference signal scaled by a factor of eight
