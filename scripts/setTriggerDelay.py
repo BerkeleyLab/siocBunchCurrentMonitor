@@ -18,6 +18,7 @@ parser = argparse.ArgumentParser(description='Set bunch current monitor trigger 
 parser.add_argument('-c', '--cam', type=int, default='308', help='Cam bucket number (must be bucket with highest charge!)')
 parser.add_argument('-p', '--prefix', default='SR1:BCM:', help='PV name prefix')
 parser.add_argument('-u', '--update', action='store_true', help='Update with derived value')
+parser.add_argument('-v', '--verbose', action='store_true', help='Show actions')
 args = parser.parse_args()
 if ((args.cam < FIRST_BUCKET_NUMBER) or \
     (args.cam >= FIRST_BUCKET_NUMBER + BUCKETS_PER_TURN)):
@@ -29,6 +30,7 @@ ADC_LEN = SAMPLES_PER_BUCKET * BUCKETS_PER_TURN
 def getPV(suffix):
     pvName = args.prefix + suffix
     pv = PV(pvName)
+    if (args.verbose): print "Read %s" % (pvName)
     if (not pv):
         print >>sys.stderr, 'Can\'t connect to "%s".\n' % (pvName)
         sys.exit(1)
@@ -38,7 +40,7 @@ def getPV(suffix):
         sys.exit(1)
     return pv
     
-pvWF = getPV('data:filtered')
+pvWF = getPV('data:filtered_WF')
 adc = pvWF.value
 if (len(adc) != ADC_LEN):
     print >>sys.stderr, 'Waveform length is %d samples -- expected %d.' % (len(adc), ADC_LEN)
