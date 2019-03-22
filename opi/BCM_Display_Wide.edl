@@ -74,6 +74,7 @@ plotStyle {
 }
 lineThickness {
   0 2
+  1 2
 }
 plotUpdateMode {
   0 "xOrY"
