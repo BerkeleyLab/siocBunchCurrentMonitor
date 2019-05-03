@@ -1,6 +1,6 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html><head>
-<meta content="text/html; charset=windows-1252" http-equiv="content-type">
+<meta content="text/html; charset=UTF-8" http-equiv="content-type">
 <title>Bunch Current Monitor Timing Adjustment</title></head><body>
 <h1>Bunch Current Monitor Timing Adjustment<br>
 </h1>
@@ -47,9 +47,9 @@ bucket and then run the script described below.<br>
 </ol>
 <p>The script accepts a number of optional arguments.&nbsp; With no 
 arguments the script simply prints the optimum trigger delay 
-value.&nbsp; The ‘-u’ argument causes the script to actually write the 
+value.&nbsp; The â€˜-uâ€™ argument causes the script to actually write the 
 value into the trigger delay record.&nbsp; A full list of the arguments 
-is shown when the script is run with a ‘-h’ argument:</p>
+is shown when the script is run with a â€˜-hâ€™ argument:</p>
 <p style="margin-left: 40px;"><span style="font-family: monospace;">./setTriggerDelay.py -h</span><span style="font-family: monospace;"></span><br>
   <span style="font-family: monospace;"></span><span style="font-family: monospace;">usage: setTriggerDelay.py [-h] [-c CAM] [-p PREFIX] [-u] [-v]</span><span style="font-family: monospace;"></span><br>
   <span style="font-family: monospace;"></span><span style="font-family: monospace;"></span><br>
@@ -74,7 +74,7 @@ is shown when the script is run with a ‘-h’ argument:</p>
 <p>If for some reason the script can not be used or does not work the following manual procedure can be performed.<br>
 </p>
 <ol>
-  <li>Open the bunch current monitor  ‘Raw Data’ screen (from the&nbsp; ‘More...’ button of the main screen).<br>
+  <li>Open the bunch current monitor  â€˜Raw Dataâ€™ screen (from the&nbsp; â€˜More...â€™ button of the main screen).<br>
     <br>
   </li>
   <li>Zoom in on the signal from the bucket selected during the preparation stage.<br>
@@ -84,17 +84,17 @@ is shown when the script is run with a ‘-h’ argument:</p>
   <li>Check if the signal peak is showing up in the correct sample.<br>
     <br>
 The relationship between peak location and bucket number is<br>
-&nbsp;&nbsp;&nbsp; Peak Location (samples) = (Bucket Number × 80) &#8722; 20<br>
-so for bucket 308 the peak should be at sample (308 × 80) &#8722; 20 = 24620<br>
+&nbsp;&nbsp;&nbsp; Peak Location (samples) = (Bucket Number Ã— 80) âˆ’ 20<br>
+so for bucket 308 the peak should be at sample (308 Ã— 80) âˆ’ 20 = 24620<br>
     <br>
 However the above display shows that the peak is actually at sample 
-number 24607.&nbsp; This indicates the the  ‘Trigger Delay’ parameter on 
-the engineering screen is 13 counts (24620&#8722;24607) too small.<br>
+number 24607.&nbsp; This indicates the the  â€˜Trigger Delayâ€™ parameter on 
+the engineering screen is 13 counts (24620âˆ’24607) too small.<br>
     <br>
   </li>
   <li>If the peak of the signal from the bucket in question is in the 
-wrong location bring up the  ‘Engineering’ screen and apply the required
- change to the ‘Trigger Delay’ parameter.</li>
+wrong location bring up the  â€˜Engineeringâ€™ screen and apply the required
+ change to the â€˜Trigger Delayâ€™ parameter.</li>
 </ol>
 <br>
 <br>
