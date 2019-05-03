@@ -111,6 +111,6 @@ try:
     print "           Fvco = %sFreference * %.9g" % (Fvco, x)
     x /= pll_chdiv
     Frf = "" if args.referenceFrequency == 0 else "%.9g -- "%(args.referenceFrequency * x)
-    print  "            Frf = %sFreference * %.9gs" % (Frf, x)
+    print  "            Frf = %sFreference * %.9g" % (Frf, x)
 except:
     print "Unable to get PLL register values: ", sys.exc_info()[0]
