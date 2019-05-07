@@ -144,10 +144,6 @@ record(mbbo, "$(P)$(R)acq:data:ADC") {
     field(ZRVL, "0")
     field(ONST, "1")
     field(ONVL, "1")
-    field(TWST, "2")
-    field(TWVL, "2")
-    field(THST, "3")
-    field(THVL, "3")
     field(VAL,  "0")
     info(autosaveFields_pass0, "VAL")
 }
@@ -159,10 +155,6 @@ record(mbbo, "$(P)$(R)acq:trig:ADC") {
     field(ZRVL, "0")
     field(ONST, "1")
     field(ONVL, "1")
-    field(TWST, "2")
-    field(TWVL, "2")
-    field(THST, "3")
-    field(THVL, "3")
     field(VAL,  "1")
     info(autosaveFields_pass0, "VAL")
 }

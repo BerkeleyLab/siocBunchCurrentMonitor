@@ -14,7 +14,7 @@
 #define CFG_BUNCHES_PER_TURN            328
 #define CFG_EVR_CLOCKS_PER_TURN         (328 / 4)
 #define CFG_SAMPLES_PER_PASS            (328 * 80)
-#define CFG_INTERLEAVE_STRIDE           21
+#define CFG_INTERLEAVE_STRIDE           11
 
 /*
  * Trigger events
