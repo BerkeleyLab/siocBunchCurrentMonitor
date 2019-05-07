@@ -111,17 +111,19 @@ the most recent injection, respectively.<br>
 
     
 <blockquote>F<sub>RF</sub> = 499.64 MHz<br> <br>
-      F<sub>ref</sub> = F<sub>RF</sub> ÷ 8 = 62.455 MHz<br>
+      F<sub>ref_LMK04208</sub> = F<sub>RF</sub> ÷ 4 = 124.91 MHz<br>
+<br>
+F<sub>ref_LMX2594</sub> = F<sub>ref_LMK04208</sub> ÷ 11 = 11.3554545454545 MHz<br>
       <br>
-      F<sub>VCO</sub> = F<sub>ref</sub> × (182+6/7) = 11420.342857 MHz<br>
+      F<sub>VCO</sub> = F<sub>ref_LMX2594</sub> × (116+4/11) = 14534.9818181818 MHz<br>
       <br>
-      F<sub>samp</sub> = F<sub>VCO</sub> ÷ 6 = 1903.390476 MHz<br>
+      F<sub>samp</sub> = F<sub>VCO</sub> ÷ 4 = 3633.74545454545 MHz<br>
 <br>
-F<sub>samp </sub>= F<sub>RF</sub> × 80 ÷ 21<br>
+F<sub>samp </sub>= F<sub>RF</sub> × 80 ÷ 11<br>
 <br>
-F<sub>ADC_AXI</sub> = F<sub>samp</sub> ÷ 8 (~237.9238 MHz)<br>
+F<sub>ADC_AXI</sub> = F<sub>samp</sub> ÷ 8 (454.218181818 MHz)<br>
 <br>
-F<sub>SYSREF</sub> = F<sub>ADC_AXI</sub>  ÷ 80 (~2.974048 MHz)</blockquote>
+F<sub>SYSREF</sub> = F<sub>ADC_AXI</sub>  ÷ 80 (5.6777272727 MHz)</blockquote>
 
     Signals from multiple turns are interleaved resulting in an
     effective sampling frequency 80 times that of the RF reference:<br>
@@ -132,12 +134,12 @@ F<sub>SYSREF</sub> = F<sub>ADC_AXI</sub>  ÷ 80 (~2.974048 MHz)</blockquote>
       80 points per bucket, 26240 points per turn)<br>
     </blockquote>
 
-    A complete acquisition takes about 56.5 ms to complete:<br>
+    A complete acquisition with maximum points per sample takes about 29.6 ms to complete:<br>
 
     
 <blockquote>26240 points × 4096 samples per point per
-      acquisition ÷  1903.39×10<sup>6</sup> samples per
-      second ≈ 56.5 ms per acquisition<br>
+      acquisition ÷ 3633.75×10<sup>6</sup> samples per
+      second ≈ 29.6 ms per acquisition<br>
 </blockquote>
 
 <h3>LMK04208 Jitter Cleaner<br>
