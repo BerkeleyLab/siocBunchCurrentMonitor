@@ -1,9 +1,9 @@
 #!/bin/sh
 
 case "$#" in
-    0)  P="siocbcm" ; R=":asyn" ;;
-    1)  P="$1"      ; R=":asyn" ;;
-    2)  P="$1"      ; R="$2"    ;;
+    0)  P="siocbcm2" ; R=":asyn" ;;
+    1)  P="$1"       ; R=":asyn" ;;
+    2)  P="$1"       ; R="$2"    ;;
     *)  echo "Usage: $0 [P [R]]" >&2 ; exit 1 ;;
 esac
 
