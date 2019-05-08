@@ -390,9 +390,16 @@ record(ao, "$(P)$(R)beamCurrent") {
 # FPGA system monitoring
 #
 record(longin, "$(P)$(R)evrStatus_") {
-    field(DESC, "EVR status bits")
+    field(DESC, "EVR status")
     field(DTYP, "asynInt32")
-    field(INP,  "@asyn($(PORT), 0x2112, 0)")
+    field(INP,  "@asyn($(PORT), 0x2012, 0)")
+    field(SCAN, "I/O Intr")
+    field(TSE,  "-2")
+}
+record(longin, "$(P)$(R)sysrefSync_") {
+    field(DESC, "SYSREF synchronization status")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT), 0x2015, 0)")
     field(SCAN, "I/O Intr")
     field(TSE,  "-2")
 }
