@@ -1,0 +1,91 @@
+#
+# Cam current 
+#   A      float array    ADC values
+#   B      double         Cam 1 scale factor (ESLO)
+#   C      double         Cam 2 scale factor (ESLO)
+#   D      long           Cam 1 bucket number
+#   E      long           Cam 2 bucket number
+#   VALA   double         Cam 1 current
+#   VALB   double         Cam 2 current
+#
+record(waveform, "$(P)$(R):BunchQ_WF") {
+  field(FLNK, "$(P)$(R):CurrentsSub")
+}
+
+#
+# Placeholder calibration PVs
+#
+record(ai, "$(CAM)1_scale_factor") {
+    field(EGU,  "mA/count")
+    field(INP,  "0.0")
+    field(PINI, "YES")
+    field(PREC, "4")
+}
+record(ai, "$(CAM)2_scale_factor") {
+    field(EGU,  "mA/count")
+    field(INP,  "1.0")
+    field(PINI, "YES")
+    field(PREC, "4")
+}
+
+#
+# Bucket selection
+#
+record(longout, "$(CAM)1_bucket_number") {
+    field(EGU,  "Bucket")
+    field(LOPR, "1")
+    field(HOPR, "328")
+    field(DRVL, "1")
+    field(DRVH, "328")
+    field(PINI, "YES")
+	field(VAL, "154")
+}
+record(longout, "$(CAM)2_bucket_number") {
+    field(EGU,  "Bucket")
+    field(LOPR, "1")
+    field(HOPR, "328")
+    field(DRVL, "1")
+    field(DRVH, "328")
+    field(PINI, "YES")
+	field(VAL, "308")
+}
+
+#
+# Unit conversion and bucket selection
+#
+record(aSub, "$(P)$(R):CurrentsSub") {
+  field(DESC, "Cam current calculation")
+  field(INAM, "bcmCamCurrentInitialize")
+  field(SNAM, "bcmCamCurrent")
+  field(SCAN, "Passive")
+  field(FTA,  "FLOAT")
+  field(NOA,  "328")
+  field(INPA, "$(P)$(R):BunchQ_WF NPP MSS")
+  field(FTB,  "DOUBLE")
+  field(INPB, "$(CAM)1_scale_factor NPP")
+  field(FTC,  "DOUBLE")
+  field(INPC, "$(CAM)2_scale_factor NPP")
+  field(FTD,  "LONG")
+  field(INPD, "$(CAM)1_bucket_number NPP")
+  field(FTE,  "LONG")
+  field(INPE, "$(CAM)2_bucket_number NPP")
+  field(FTVA,  "DOUBLE")
+  field(OUTA, "$(CAM)1_current PP MSS")
+  field(FTVB,  "DOUBLE")
+  field(OUTB, "$(CAM)2_current PP MSS")
+}
+
+#
+# Scaled Cam Currents
+#
+record(ai, "$(CAM)1_current") {
+  field(TSEL, "$(P)$(R):BunchQ_WF.TIME")
+  field(EGU,  "mA")
+  field(PREC, "4")
+}
+record(ai, "$(CAM)2_current") {
+  field(TSEL, "$(P)$(R):BunchQ_WF.TIME")
+  field(EGU,  "mA")
+  field(PREC, "4")
+}
+
