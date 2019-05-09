@@ -16,7 +16,7 @@ FIRST_BUCKET_NUMBER = 1 # 0 or 1
 
 parser = argparse.ArgumentParser(description='Set bunch current monitor trigger delay.', formatter_class=argparse.ArgumentDefaultsHelpFormatter)
 parser.add_argument('-c', '--cam', type=int, default='308', help='Cam bucket number (must be bucket with highest charge!)')
-parser.add_argument('-p', '--prefix', default='SR1:BCM:', help='PV name prefix')
+parser.add_argument('-p', '--prefix', default='SR:BCM:', help='PV name prefix')
 parser.add_argument('-u', '--update', action='store_true', help='Update with derived value')
 parser.add_argument('-v', '--verbose', action='store_true', help='Show actions')
 args = parser.parse_args()
