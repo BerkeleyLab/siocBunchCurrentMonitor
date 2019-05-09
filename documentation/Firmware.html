@@ -105,27 +105,37 @@ the most recent injection, respectively.<br>
 
 
     The ADC sampling clock is synchronized to the storage ring RF
-    reference provided by the facility timing system.&nbsp; The RF reference signal scaled by a factor of eight
-    is passed to the ZCU111 RF synthesizer chip.&nbsp; The RF synthesizer produces the sampling clock as shown
+    reference provided by the facility timing system.&nbsp; The ZCU111 
+RF generator subsystem produces the sampling clock as described
     below:<br>
 
     
-<blockquote>F<sub>RF</sub> = 499.64 MHz<br> <br>
-      F<sub>ref_LMK04208</sub> = F<sub>RF</sub> ÷ 4 = 124.91 MHz<br>
+<blockquote>F<sub>RF</sub> = 499.64 MHz<br>
 <br>
-F<sub>ref_LMX2594</sub> = F<sub>ref_LMK04208</sub> ÷ 11 = 11.3554545454545 MHz&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (LMK04208 output 2)<br>
+F<sub>EVR</sub> = F<sub>RF</sub> ÷ 4 = 124.91 MHz<br> <br>
+      F<sub>ref_LMK04208</sub> = F<sub>EVR</sub> = 124.91 MHz<br>
+<br>
+F<sub>ref_LMX2594</sub> = F<sub>ref_LMK04208</sub> ÷ 2 = 62.455 MHz&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (LMK04208 output 4)<br>
       <br>
-      F<sub>VCO</sub> = F<sub>ref_LMX2594</sub> × (116+4/11) = 14534.9818181818 MHz<br>
+      F<sub>VCO</sub> = F<sub>ref_LMX2594</sub> × (232+8/11) = 14534.9818181818 MHz<br>
       <br>
-      F<sub>samp</sub> = F<sub>VCO</sub> ÷ 4 = 3633.74545454545 MHz<br>
+      F<sub>samp</sub> = F<sub>VCO</sub> ÷ 4 = F<sub>RF</sub> × 80 ÷ 11 = 3633.74545454545 MHz<br>
 <br>
-F<sub>samp </sub>= F<sub>RF</sub> × 80 ÷ 11<br>
+F<sub>FPGA_REFLK_OUT_C</sub> = F<sub>ref_LMK04208</sub> ÷ 11 = 11.3554545 MHz&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (LMK04208 output 2)<br>
 <br>
-F<sub>ADC_AXI</sub> = F<sub>samp</sub> ÷ 8 (454.218181818 MHz)<br>
+F<sub>ADC_AXI</sub> = F<sub>FPGA_REFLK_OUT_C</sub> × 40 =&nbsp;454.2181818 MHz = F<sub>samp</sub> ÷ 8 <br>
 <br>
-F<sub>SYSREF</sub> = F<sub>ADC_AXI</sub>  ÷ 80 (5.6777272727 MHz)</blockquote>
+F<sub>SYSREF</sub> = F<sub>ref_LMK04208</sub> ÷ 22 = 5.67772727 MHz&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (LMK04208 outputs 0 and 1)</blockquote>
 
-    Signals from multiple turns are interleaved resulting in an
+    The above values meet a number of constraints imposed by the hardware:<br>
+<ul>
+  <li>F<sub>samp</sub> ≤ 4 GHz</li>
+  <li>F<sub>FPGA_REFLK_OUT_C</sub> &gt; 10 MHz (minimum reference to MMCM)</li>
+  <li>F<sub>SYSREF</sub> &lt; 10 MHz</li>
+  <li>F<sub>ADC_AXI</sub> synthesizable from F<sub>FPGA_REFLK_OUT_C</sub>  with the integer N PLL in MMCM</li>
+  <li>F<sub>ADC_AXI</sub> integer multiple of F<sub>SYSREF</sub></li>
+</ul>
+Signals from multiple turns are interleaved resulting in an
     effective sampling frequency 80 times that of the RF reference:<br>
 
     
