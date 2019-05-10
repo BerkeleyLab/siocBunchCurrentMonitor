@@ -207,7 +207,7 @@ x 149
 y 14
 w 20
 h 16
-controlPv "$(P)$(R)acq:trig:chane:rbk"
+controlPv "$(P)$(R)acq:trig:chan:rbk"
 font "helvetica-medium-r-14.0"
 fontAlign "center"
 fgColor index 14
@@ -235,7 +235,7 @@ release 0
 x 5
 y 14
 w 74
-h 16
+h 14
 
 beginGroup
 
@@ -248,7 +248,7 @@ release 1
 x 5
 y 14
 w 50
-h 16
+h 14
 font "helvetica-medium-r-14.0"
 fontAlign "right"
 fgColor index 14
@@ -269,7 +269,7 @@ x 59
 y 14
 w 20
 h 16
-controlPv "$(P)$(R)acq:data:chane:rbk"
+controlPv "$(P)$(R)acq:data:chan:rbk"
 font "helvetica-medium-r-14.0"
 fontAlign "center"
 fgColor index 14
