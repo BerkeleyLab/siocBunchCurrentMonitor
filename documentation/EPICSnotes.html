@@ -49,7 +49,7 @@ Injection Continuous".<br>
           </th>
         </tr>
         <tr>
-          <td style="text-align: center;"><a name="data:raw"></a>data:raw_WF<br>
+          <td style="text-align: center;"><a name="data:raw"></a>ADC<br>
           </td>
           <td style="text-align: center;">F200<br>
           </td>
@@ -62,7 +62,7 @@ per turn<br>
 values from channel selected as the data source.&nbsp; Values are averaged and scaled to a range of [-32768,32767].<br>
 </td>
         </tr><tr>
-  <td style="text-align: center;"><a name="trig:raw"></a>trig:raw_WF<br>
+  <td style="text-align: center;"><a name="trig:raw"></a>Trigger<br>
   </td>
   <td style="text-align: center;">F201<br>
   </td>
@@ -76,7 +76,7 @@ per turn
 </td>
 </tr>
 <tr>
-  <td style="text-align: center;">data:filtered_WF<br>
+  <td style="text-align: center;">ADC:Filtered<br>
   </td>
   <td style="text-align: center;">F202<br>
   </td>
@@ -85,11 +85,11 @@ per turn
   <td style="text-align: center;">Samples<br>
 per turn<br>
   </td>
-  <td style="text-align: left;">Filtered version of data:raw.&nbsp; Filter coefficients are in the&nbsp;<a href="#filterCoefficients">acq:filter</a> record.<br>
+  <td style="text-align: left;">Filtered version of ADC.&nbsp; Filter coefficients are in the&nbsp;<a href="#filterCoefficients">acq:filter</a> record.<br>
   </td>
 </tr>
 <tr>
-  <td style="text-align: center;">trig:filtered_WF<br>
+  <td style="text-align: center;">Trigger:Filtered<br>
   </td>
   <td style="text-align: center;">F203<br>
   </td>
@@ -98,10 +98,10 @@ per turn<br>
   <td style="text-align: center;">Samples<br>
 per&nbsp; turn<br>
   </td>
-  <td style="text-align: left;">Filtered version of trig:raw.&nbsp; Filter coefficients are in the&nbsp;<a href="file:///Users/wenorum/xildev/src/siocbcm2/documentation/EPICSnotes.html#filterCoefficients">acq:filter</a> record.</td>
+  <td style="text-align: left;">Filtered version of Trigger.&nbsp; Filter coefficients are in the&nbsp;<a href="file:///Users/wenorum/xildev/src/siocbcm2/documentation/EPICSnotes.html#filterCoefficients">acq:filter</a> record.</td>
 </tr>
 <tr>
-  <td style="text-align: center;">Peaks_WF<br>
+  <td style="text-align: center;">Peaks<br>
   </td>
   <td style="text-align: center;">F204<br>
   </td>
@@ -121,7 +121,7 @@ corresponding :data:raw value is unused in the charge computation.<br>
   </td>
 </tr>
 <tr>
-  <td style="text-align: center;"><a name="BunchQ_WF"></a>BunchQ_WF<br>
+  <td style="text-align: center;"><a name="BunchQ_WF"></a>BunchQ<br>
   </td>
   <td style="text-align: center;">F205<br>
   </td>
@@ -140,7 +140,7 @@ charge, not current.&nbsp; This is a leftover from a previous version of
 corresponding <a href="#BunchQ_SI">string input time stamp record</a> with an ‘I’ in place of the ‘Q’.<br>
 </td>
 </tr><tr>
-  <td style="text-align: center;">BunchQdelta_WF</td>
+  <td style="text-align: center;">BunchQdelta</td>
   <td style="text-align: center;">F206<br>
   </td>
   <td style="text-align: center;">FLOAT<br>
@@ -149,11 +149,11 @@ corresponding <a href="#BunchQ_SI">string input time stamp record</a> with an �
 
 
 per turn</td>
-  <td style="text-align: left;">Difference between previous and current BunchQ_WF values.<br>
+  <td style="text-align: left;">Difference between previous and current BunchQ values.<br>
   </td>
 </tr>
 <tr>
-  <td style="text-align: center;">BunchQinj_WF</td>
+  <td style="text-align: center;">BunchQinj</td>
   <td style="text-align: center;">F207<br>
   </td>
   <td style="text-align: center;">FLOAT<br>
@@ -257,9 +257,9 @@ current value is not available in which case the units are simply scaled
             ASYN<br>
             Subaddress<br>
           </th>
-          <td align="center" valign="middle"><b>FTVL</b><br>
+          <td valign="middle" align="center"><b>FTVL</b><br>
 </td>
-<td align="center" valign="middle"><b>NELM</b><br>
+<td valign="middle" align="center"><b>NELM</b><br>
 </td>
 <th style="vertical-align: middle; text-align: center;">Description<br>
           </th>
@@ -267,7 +267,7 @@ current value is not available in which case the units are simply scaled
         
 
 <tr>
-  <td style="text-align: center;">bunchNumbers<br>
+  <td style="text-align: center;">BunchNumbers<br>
   </td>
   <td style="text-align: center;">0xF000<br>
   </td>
@@ -310,9 +310,9 @@ Set PINI="YES", DTYP=asynFloat64ArrayOut, INP="@asyn($(PORT) <span style="font-s
             ASYN<br>
             Subaddress<br>
           </th>
-          <td align="center" valign="middle"><b>FTVL</b><br>
+          <td valign="middle" align="center"><b>FTVL</b><br>
 </td>
-<td align="center" valign="middle"><b>NELM</b><br>
+<td valign="middle" align="center"><b>NELM</b><br>
 </td>
 <th style="vertical-align: middle; text-align: center;">Description<br>
           </th>
@@ -458,7 +458,7 @@ startups.<br>
   </td>
   <td style="text-align: center;">0xF600<br>
   </td>
-  <td style="text-align: left;">Set when acquisition data processing finds a valid trigger signal (rising edge through <a href="#triggerLevel">triggerLevel</a>).</td>
+  <td style="text-align: left;">Set when acquisition data processing finds a valid trigger signal (rising edge through <a href="#triggerLevel">TriggerLevel</a>).</td>
 </tr>
 <tr>
   <td style="text-align: center;">softTrigger<br>
@@ -505,9 +505,9 @@ above.&nbsp; If no new data are ready no transfer takes place and the
  input waveform records are left unmodified.&nbsp; Typically configured with SCAN=".2 second".</td>
 </tr>
 <tr>
-          <td align="center" valign="middle">Cmd<i>x</i>RetryCount<br>
+          <td valign="middle" align="center">Cmd<i>x</i>RetryCount<br>
           </td>
-          <td align="center" valign="middle">0xF00<i>x</i><br>
+          <td valign="middle" align="center">0xF00<i>x</i><br>
           </td>
           <td valign="middle">Number of commands sent to the bunch current monitor that were acknowledged after <i>x</i> retries, where <i>x</i> ranges from 0 to 4, inclusive.&nbsp; Typically configured with SCAN="10 second".
 </td>
@@ -666,7 +666,7 @@ FPGA whenever the record is processed.</td>
   </td>
 </tr>
 <tr>
-          <td style="text-align: center;"><a name="triggerLevel"></a>triggerLevel<br>
+          <td style="text-align: center;"><a name="triggerLevel"></a>TriggerLevel<br>
           </td>
           <td style="text-align: center;">0xcF100<br>
           </td>
@@ -677,7 +677,7 @@ FPGA whenever the record is processed.</td>
         </tr>
         <tr>
           <td style="text-align: center;"><span style="font-style:
-              italic;"><span style="font-style: italic;"></span></span>triggerDelay<br>
+              italic;"><span style="font-style: italic;"></span></span>TriggerDelay<br>
           </td>
           <td style="text-align: center;">0xF101<br>
           </td>
@@ -686,7 +686,7 @@ FPGA whenever the record is processed.</td>
 number of samples corresponding to&nbsp; ±1 full turn.<br>
 </td>
         </tr><tr>
-    <td style="text-align: center;">squelchPPM<br>
+    <td style="text-align: center;">SquelchPPM<br>
     </td>
     <td style="text-align: center;">0xF102<br>
     </td>
@@ -694,23 +694,23 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
 <td style="text-align: left;">Sample values less than this fraction (in parts per million) of the peak ADC reading will be ignored.<br>
     </td>
   </tr><tr>
-  <td style="text-align: center;">acq:data:ADC<br>
+  <td style="text-align: center;">acq:data:chabn<br>
   </td>
   <td style="text-align: center;">0x1100<br>
   </td>
   <td style="text-align: center;">mbbo<br>
   </td>
-  <td style="text-align: left;">Choose the ADC from which the <a href="#data:raw">data:raw</a> waveform values will be obtained.<br>
+  <td style="text-align: left;">Choose the ADC from which the <a href="#data:raw">ADC</a> waveform values will be obtained.<br>
   </td>
 </tr>
 <tr>
-  <td style="text-align: center;">acq:trig:ADC<br>
+  <td style="text-align: center;">acq:trig:chan<br>
   </td>
   <td style="text-align: center;">0x1101<br>
   </td>
   <td style="text-align: center;">mbbo<br>
   </td>
-  <td style="text-align: left;">Choose the ADC from which the <a href="#trig:raw">trig:raw</a> waveform values will be obtained.</td>
+  <td style="text-align: left;">Choose the ADC from which the <a href="#trig:raw">Trigger</a> waveform values will be obtained.</td>
 </tr>
 
 
@@ -995,17 +995,17 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   </td>
 </tr>
 <tr>
-  <td style="text-align: center;">acq:data:ADC:rbk<br>
+  <td style="text-align: center;">acq:data:chan:rbk<br>
   </td>
   <td style="text-align: center;">0x2113<br>
   </td>
-  <td style="text-align: left;">ADC channel from which <a href="file:///Users/wenorum/xildev/src/siocbcm/documentation/EPICSnotes.html#data:raw">data:raw</a> waveform values are being acquired.<br>
+  <td style="text-align: left;">ADC channel from which <a href="file:///Users/wenorum/xildev/src/siocbcm/documentation/EPICSnotes.html#data:raw">ADC</a> waveform values are being acquired.<br>
   </td>
 </tr>
 <tr>
-  <td style="text-align: center;">acq:trig:ADC:rbk</td>
+  <td style="text-align: center;">acq:trig:chan:rbk</td>
   <td style="text-align: center;">0x2213</td>
-  <td style="text-align: left;">ADC channel from which <a href="file:///Users/wenorum/xildev/src/siocbcm/documentation/EPICSnotes.html#trig:raw">trig:raw</a>  waveform values are being acquired.</td>
+  <td style="text-align: left;">ADC channel from which<span style="color: rgb(0, 0, 238);"><span style="text-decoration: underline;">T</span></span><a href="file:///Users/wenorum/xildev/src/siocbcm/documentation/EPICSnotes.html#trig:raw">rigger</a>  waveform values are being acquired.</td>
 </tr>
 <tr>
   <td style="text-align: center;">SFP:temp<br>
@@ -1024,7 +1024,14 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   <td style="text-align: center;">SFP:RxPower</td>
   <td style="text-align: center;">0x2215</td>
   <td style="text-align: left;">EVR SFP received power.</td>
+</tr><tr>
+  <td style="text-align: center;">sysrefSync_<br>
+  </td>
+  <td style="text-align: center;">0x2215</td>
+  <td style="vertical-align: middle; text-align: left;">The SYSREF synchronization status.<br>
+  </td>
 </tr>
+
 
 </tbody>
     </table>
