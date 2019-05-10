@@ -8,8 +8,8 @@
 #   VALA   double         Cam 1 current
 #   VALB   double         Cam 2 current
 #
-record(waveform, "$(P)$(R):BunchQ_WF") {
-  field(FLNK, "$(P)$(R):CurrentsSub")
+record(stringin, "$(P)$(R)BunchQ_SI") {
+  field(FLNK, "$(P)$(R)CurrentsSub")
 }
 
 #

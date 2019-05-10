@@ -21,6 +21,7 @@ bunchCurrentMonitor_DBD += drvAsynIPPort.dbd
 bunchCurrentMonitor_DBD += asyn.dbd
 bunchCurrentMonitor_DBD += asSupport.dbd
 bunchCurrentMonitor_DBD += iocExit.dbd
+bunchCurrentMonitor_DBD += bcmCamCurrent.dbd
 
 # Add all the support libraries needed by this IOC
 bunchCurrentMonitor_LIBS += bunchCurrentMonitorSup

@@ -3,8 +3,8 @@ beginScreenProperties
 major 4
 minor 0
 release 1
-x 725
-y 448
+x 1682
+y 708
 w 640
 h 432
 font "helvetica-medium-r-18.0"
@@ -2156,7 +2156,7 @@ x 479
 y 399
 w 50
 h 16
-controlPv "$(P)$(R)squelchPPM"
+controlPv "$(P)$(R)SquelchPPM"
 font "helvetica-medium-r-14.0"
 fontAlign "right"
 fgColor index 14
@@ -2316,7 +2316,7 @@ x 479
 y 348
 w 50
 h 16
-controlPv "$(P)$(R)triggerLevel"
+controlPv "$(P)$(R)Trigger:Level"
 font "helvetica-medium-r-14.0"
 fontAlign "right"
 fgColor index 14
@@ -2396,7 +2396,7 @@ x 478
 y 323
 w 50
 h 16
-controlPv "$(P)$(R)triggerDelay"
+controlPv "$(P)$(R)Trigger:Delay"
 font "helvetica-medium-r-14.0"
 fontAlign "right"
 fgColor index 14
@@ -2537,8 +2537,8 @@ bgColor index 31
 inconsistentColor index 21
 topShadowColor index 30
 botShadowColor index 32
-controlPv "$(P)$(R)acq:trig:ADC"
-indicatorPv "$(P)$(R)acq:trig:ADC:rbk"
+controlPv "$(P)$(R)acq:trig:chan"
+indicatorPv "$(P)$(R)acq:trig:chan:rbk"
 font "helvetica-medium-r-14.0"
 endObjectProperties
 
@@ -2613,8 +2613,8 @@ bgColor index 31
 inconsistentColor index 21
 topShadowColor index 30
 botShadowColor index 32
-controlPv "$(P)$(R)acq:data:ADC"
-indicatorPv "$(P)$(R)acq:data:ADC:rbk"
+controlPv "$(P)$(R)acq:data:chan"
+indicatorPv "$(P)$(R)acq:data:chan:rbk"
 font "helvetica-medium-r-14.0"
 endObjectProperties
 

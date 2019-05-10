@@ -40,12 +40,12 @@ def getPV(suffix):
         sys.exit(1)
     return pv
     
-pvWF = getPV('data:filtered_WF')
+pvWF = getPV('ADC:Filtered')
 adc = pvWF.value
 if (len(adc) != ADC_LEN):
     print >>sys.stderr, 'Waveform length is %d samples -- expected %d.' % (len(adc), ADC_LEN)
     sys.exit(1)
-pvTriggerDelay = getPV('triggerDelay')
+pvTriggerDelay = getPV('Trigger:Delay')
 dly = pvTriggerDelay.value
 
 # Find peak

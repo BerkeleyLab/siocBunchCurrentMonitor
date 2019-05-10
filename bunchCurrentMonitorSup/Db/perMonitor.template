@@ -257,7 +257,7 @@ record(waveform, "$(P)$(R)ADC:Filtered") {
     field(FTVL, "SHORT")
     field(SCAN, "I/O Intr")
 }
-record(waveform, "$(P)$(R)trig:filtered_WF") {
+record(waveform, "$(P)$(R)Trigger:Filtered") {
     field(DESC, "Filtered trigger (SROC) waveform")
     field(DTYP, "asynInt16ArrayIn")
     field(TSE,  "-2")
@@ -367,7 +367,7 @@ record(stringin, "$(P)$(R)BunchQ_SI") {
     field(DESC, "Time of most recent acquisition")
     field(DTYP, "Soft Timestamp")
     field(INP,  "@%Y-%m-%d %H:%M:%S.%03f")
-    field(TSEL, "$(P)$(R)ADC.TIME")
+    field(TSEL, "$(P)$(R)BunchQ.TIME")
 }
 
 #
@@ -426,14 +426,14 @@ record(bi, "$(P)$(R)softTrigger") {
     field(ONAM, "Software")
     field(OSV,  "MINOR")
 }
-record(longin, "$(P)$(R)acq:data:ADC:rbk") {
+record(longin, "$(P)$(R)acq:data:chan:rbk") {
     field(DESC, "Data channel multiplexer selection")
     field(DTYP, "asynInt32")
     field(INP,  "@asyn($(PORT), 0x2113, 0)")
     field(SCAN, "I/O Intr")
     field(TSE,  "-2")
 }
-record(longin, "$(P)$(R)acq:trig:ADC:rbk") {
+record(longin, "$(P)$(R)acq:trig:chan:rbk") {
     field(DESC, "Trigger channel multiplexer selection")
     field(DTYP, "asynInt32")
     field(INP,  "@asyn($(PORT), 0x2213, 0)")
