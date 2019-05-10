@@ -202,7 +202,7 @@ x 457
 y 159
 w 70
 h 16
-controlPv "$(P)$(R)beamCurrent"
+controlPv "$(P)$(R)BeamCurrent"
 format "gfloat"
 font "helvetica-medium-r-14.0"
 fontAlign "right"

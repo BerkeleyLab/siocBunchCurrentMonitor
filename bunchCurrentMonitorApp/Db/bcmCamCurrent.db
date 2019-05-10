@@ -15,13 +15,13 @@ record(waveform, "$(P)$(R):BunchQ_WF") {
 #
 # Placeholder calibration PVs
 #
-record(ai, "$(CAM)1_scale_factor") {
+record(ai, "$(P)$(R)Cam1:ScaleFactor") {
     field(EGU,  "mA/count")
     field(INP,  "0.0")
     field(PINI, "YES")
     field(PREC, "4")
 }
-record(ai, "$(CAM)2_scale_factor") {
+record(ai, "$(P)$(R)Cam2:ScaleFactor") {
     field(EGU,  "mA/count")
     field(INP,  "1.0")
     field(PINI, "YES")
@@ -31,7 +31,7 @@ record(ai, "$(CAM)2_scale_factor") {
 #
 # Bucket selection
 #
-record(longout, "$(CAM)1_bucket_number") {
+record(longout, "$(P)$(R)Cam1:BucketNumber") {
     field(EGU,  "Bucket")
     field(LOPR, "1")
     field(HOPR, "328")
@@ -40,7 +40,7 @@ record(longout, "$(CAM)1_bucket_number") {
     field(PINI, "YES")
 	field(VAL, "154")
 }
-record(longout, "$(CAM)2_bucket_number") {
+record(longout, "$(P)$(R)Cam2:BucketNumber") {
     field(EGU,  "Bucket")
     field(LOPR, "1")
     field(HOPR, "328")
@@ -62,28 +62,28 @@ record(aSub, "$(P)$(R):CurrentsSub") {
   field(NOA,  "328")
   field(INPA, "$(P)$(R):BunchQ_WF NPP MSS")
   field(FTB,  "DOUBLE")
-  field(INPB, "$(CAM)1_scale_factor NPP")
+  field(INPB, "$(P)$(R)Cam1:ScaleFactor NPP")
   field(FTC,  "DOUBLE")
-  field(INPC, "$(CAM)2_scale_factor NPP")
+  field(INPC, "$(P)$(R)Cam2:ScaleFactor NPP")
   field(FTD,  "LONG")
-  field(INPD, "$(CAM)1_bucket_number NPP")
+  field(INPD, "$(P)$(R)Cam1:BucketNumber NPP")
   field(FTE,  "LONG")
-  field(INPE, "$(CAM)2_bucket_number NPP")
+  field(INPE, "$(P)$(R)Cam2:BucketNumber NPP")
   field(FTVA,  "DOUBLE")
-  field(OUTA, "$(CAM)1_current PP MSS")
+  field(OUTA, "$(P)$(R)Cam1:Current PP MSS")
   field(FTVB,  "DOUBLE")
-  field(OUTB, "$(CAM)2_current PP MSS")
+  field(OUTB, "$(P)$(R)Cam2:Current PP MSS")
 }
 
 #
 # Scaled Cam Currents
 #
-record(ai, "$(CAM)1_current") {
+record(ai, "$(P)$(R)Cam1:Current") {
   field(TSEL, "$(P)$(R):BunchQ_WF.TIME")
   field(EGU,  "mA")
   field(PREC, "4")
 }
-record(ai, "$(CAM)2_current") {
+record(ai, "$(P)$(R)Cam2:Current") {
   field(TSEL, "$(P)$(R):BunchQ_WF.TIME")
   field(EGU,  "mA")
   field(PREC, "4")

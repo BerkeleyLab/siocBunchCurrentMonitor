@@ -80,11 +80,11 @@ y2Max 1
 # Trace Properties
 numTraces 5
 yPv {
-  0 "$(P)$(R)data:raw_WF"
-  1 "$(P)$(R)Peaks_WF"
-  2 "$(P)$(R)trig:raw_WF"
-  3 "$(P)$(R)data:filtered_WF"
-  4 "$(P)$(R)trig:filtered_WF"
+  0 "$(P)$(R)ADC"
+  1 "$(P)$(R)Peaks"
+  2 "$(P)$(R)Trigger"
+  3 "$(P)$(R)ADC:Filtered"
+  4 "$(P)$(R)Trigger:Filtered"
 }
 plotStyle {
   1 "needle"
@@ -207,7 +207,7 @@ x 149
 y 14
 w 20
 h 16
-controlPv "$(P)$(R)acq:trig:ADC:rbk"
+controlPv "$(P)$(R)acq:trig:chane:rbk"
 font "helvetica-medium-r-14.0"
 fontAlign "center"
 fgColor index 14
@@ -269,7 +269,7 @@ x 59
 y 14
 w 20
 h 16
-controlPv "$(P)$(R)acq:data:ADC:rbk"
+controlPv "$(P)$(R)acq:data:chane:rbk"
 font "helvetica-medium-r-14.0"
 fontAlign "center"
 fgColor index 14

@@ -83,10 +83,10 @@ y2Max 1
 # Trace Properties
 numTraces 1
 xPv {
-  0 "$(P)$(R)bunchNumbers_WF"
+  0 "$(P)$(R)BunchNumbers"
 }
 yPv {
-  0 "$(P)$(R)BunchQ$(W)_WF"
+  0 "$(P)$(R)BunchQ$(W)"
 }
 plotStyle {
   0 "needle"

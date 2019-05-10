@@ -30,6 +30,7 @@ bunchCurrentMonitor_LIBS += iocExit
 
 # bunchCurrentMonitor_registerRecordDeviceDriver.cpp derives from bunchCurrentMonitor.dbd
 bunchCurrentMonitor_SRCS += bunchCurrentMonitor_registerRecordDeviceDriver.cpp
+bunchCurrentMonitor_SRCS += bcmCamCurrent.c
 
 # Build the main IOC entry point on workstation OSs.
 bunchCurrentMonitor_SRCS_DEFAULT += bunchCurrentMonitorMain.cpp

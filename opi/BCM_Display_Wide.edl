@@ -61,12 +61,12 @@ y2Max 1
 # Trace Properties
 numTraces 2
 xPv {
-  0 "$(P)$(R)bunchNumbers_WF"
-  1 "$(P)$(R)bunchNumbers_WF"
+  0 "$(P)$(R)BunchNumbers"
+  1 "$(P)$(R)BunchNumbers"
 }
 yPv {
-  0 "$(P)$(R)BunchQ_WF"
-  1 "$(P)$(R)BunchQinj_WF"
+  0 "$(P)$(R)BunchQ"
+  1 "$(P)$(R)BunchQinj"
 }
 plotStyle {
   0 "needle"
@@ -307,52 +307,6 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 425
-y 30
-w 81
-h 16
-font "helvetica-bold-r-14.0"
-fgColor index 35
-bgColor index 19
-useDisplayBg
-visPv "$(P)$(R)ADC_2:clipping"
-visMin "1"
-visMax "2"
-value {
-  "ADC 2 CLIP"
-}
-autoSize
-endObjectProperties
-
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 425
-y 47
-w 81
-h 16
-font "helvetica-bold-r-14.0"
-fgColor index 35
-bgColor index 19
-useDisplayBg
-visPv "$(P)$(R)ADC_3:clipping"
-visMin "1"
-visMax "2"
-value {
-  "ADC 3 CLIP"
-}
-autoSize
-endObjectProperties
-
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
 x 520
 y 30
 w 162
@@ -389,52 +343,6 @@ visMin "1"
 visMax "2"
 value {
   "ADC 1 OVER VOLTAGE"
-}
-autoSize
-endObjectProperties
-
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 690
-y 30
-w 162
-h 16
-font "helvetica-bold-r-14.0"
-fgColor index 20
-bgColor index 19
-useDisplayBg
-visPv "$(P)$(R)ADC_2:overVoltage"
-visMin "1"
-visMax "2"
-value {
-  "ADC 2 OVER VOLTAGE"
-}
-autoSize
-endObjectProperties
-
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 690
-y 47
-w 162
-h 16
-font "helvetica-bold-r-14.0"
-fgColor index 20
-bgColor index 19
-useDisplayBg
-visPv "$(P)$(R)ADC_3:overVoltage"
-visMin "1"
-visMax "2"
-value {
-  "ADC 3 OVER VOLTAGE"
 }
 autoSize
 endObjectProperties

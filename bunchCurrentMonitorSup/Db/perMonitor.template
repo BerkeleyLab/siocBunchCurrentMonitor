@@ -45,11 +45,11 @@ record(fanout, "$(P)$(R)reconnB_") {
     field(FLNK, "$(P)$(R)reconnC_")
 }
 record(fanout, "$(P)$(R)reconnC_") {
-    field(LNK1, "$(P)$(R)triggerLevel")
-    field(LNK2, "$(P)$(R)triggerDelay")
-    field(LNK3, "$(P)$(R)squelchPPM")
-    field(LNK4, "$(P)$(R)acq:data:ADC")
-    field(LNK5, "$(P)$(R)acq:trig:ADC")
+    field(LNK1, "$(P)$(R)Trigger:Level")
+    field(LNK2, "$(P)$(R)Trigger:Delay")
+    field(LNK3, "$(P)$(R)SquelchPPM")
+    field(LNK4, "$(P)$(R)acq:data:chan")
+    field(LNK5, "$(P)$(R)acq:trig:chan")
     field(LNK6, "$(P)$(R)acq:data:negate")
     field(FLNK, "$(P)$(R)reconnD_")
 }
@@ -136,8 +136,8 @@ record(bo, "$(P)$(R)acq:NoInterleave") {
     field(ONAM, "Direct")
     info(autosaveFields_pass0, "VAL")
 }
-record(mbbo, "$(P)$(R)acq:data:ADC") {
-    field(DESC, "Set data channel ADC mux")
+record(mbbo, "$(P)$(R)acq:data:chan") {
+    field(DESC, "Set data channel mux")
     field(DTYP, "asynUInt32Digital")
     field(OUT,  "@asynMask($(PORT) 0x1100 0xF 0)")
     field(ZRST, "0")
@@ -147,8 +147,8 @@ record(mbbo, "$(P)$(R)acq:data:ADC") {
     field(VAL,  "0")
     info(autosaveFields_pass0, "VAL")
 }
-record(mbbo, "$(P)$(R)acq:trig:ADC") {
-    field(DESC, "Set trigger channel ADC mux")
+record(mbbo, "$(P)$(R)acq:trig:chan") {
+    field(DESC, "Set trigger channel mux")
     field(DTYP, "asynUInt32Digital")
     field(OUT,  "@asynMask($(PORT) 0x1101 0xF 0)")
     field(ZRST, "0")
@@ -178,7 +178,7 @@ record(bo, "$(P)$(R)acq:trig:negate") {
 #
 # Waveform processing
 #
-record(longout, "$(P)$(R)triggerLevel") {
+record(longout, "$(P)$(R)Trigger:Level") {
     field(DESC, "EVR SROC trigger level")
     field(DTYP, "asynInt32")
     field(OUT,  "@asyn($(PORT), 0xF100, 1)")
@@ -189,7 +189,7 @@ record(longout, "$(P)$(R)triggerLevel") {
     field(DRVH, "32767")
     info(autosaveFields_pass0, "VAL")
 }
-record(longout, "$(P)$(R)triggerDelay") {
+record(longout, "$(P)$(R)Trigger:Delay") {
     field(DESC, "Trigger delay")
     field(DTYP, "asynInt32")
     field(OUT,  "@asyn($(PORT), 0xF101, 1)")
@@ -200,7 +200,7 @@ record(longout, "$(P)$(R)triggerDelay") {
     field(DRVH, "$(BCM_SAMPLES_PER_TURN)")
     info(autosaveFields_pass0, "VAL")
 }
-record(longout, "$(P)$(R)squelchPPM") {
+record(longout, "$(P)$(R)SquelchPPM") {
     field(DESC, "Ignore samples < this PPM of peak")
     field(DTYP, "asynInt32")
     field(OUT,  "@asyn($(PORT), 0xF102, 1)")
@@ -215,7 +215,7 @@ record(longout, "$(P)$(R)squelchPPM") {
 #
 # Waveforms
 #
-record(waveform, "$(P)$(R)bunchNumbers_WF") {
+record(waveform, "$(P)$(R)BunchNumbers") {
     field(DESC, "X-axis waveform")
     field(DTYP, "asynInt16ArrayIn")
     field(INP,  "@asyn($(PORT), 0xF000, 1)")
@@ -230,7 +230,7 @@ record(longin, "$(P)$(R)waveformPoll_") {
     field(INP,  "@asyn($(PORT) 0xF200 0)")
     field(SCAN, ".5 second")
 }
-record(waveform, "$(P)$(R)data:raw_WF") {
+record(waveform, "$(P)$(R)ADC") {
     field(DESC, "Raw ADC waveform")
     field(DTYP, "asynInt16ArrayIn")
     field(TSE,  "-2")
@@ -239,7 +239,7 @@ record(waveform, "$(P)$(R)data:raw_WF") {
     field(FTVL, "SHORT")
     field(SCAN, "I/O Intr")
 }
-record(waveform, "$(P)$(R)trig:raw_WF") {
+record(waveform, "$(P)$(R)Trigger") {
     field(DESC, "Raw trigger (SROC) waveform")
     field(DTYP, "asynInt16ArrayIn")
     field(TSE,  "-2")
@@ -248,7 +248,7 @@ record(waveform, "$(P)$(R)trig:raw_WF") {
     field(FTVL, "SHORT")
     field(SCAN, "I/O Intr")
 }
-record(waveform, "$(P)$(R)data:filtered_WF") {
+record(waveform, "$(P)$(R)ADC:Filtered") {
     field(DESC, "Filtered ADC waveform")
     field(DTYP, "asynInt16ArrayIn")
     field(TSE,  "-2")
@@ -266,7 +266,7 @@ record(waveform, "$(P)$(R)trig:filtered_WF") {
     field(FTVL, "SHORT")
     field(SCAN, "I/O Intr")
 }
-record(waveform, "$(P)$(R)Peaks_WF") {
+record(waveform, "$(P)$(R)Peaks") {
     field(DESC, "Peak finding results")
     field(DTYP, "asynInt16ArrayIn")
     field(TSE,  "-2")
@@ -275,7 +275,7 @@ record(waveform, "$(P)$(R)Peaks_WF") {
     field(FTVL, "SHORT")
     field(SCAN, "I/O Intr")
 }
-record(waveform, "$(P)$(R)BunchQ_WF") {
+record(waveform, "$(P)$(R)BunchQ") {
     field(DESC, "Per-bunch charge")
     field(DTYP, "asynFloat32ArrayIn")
     field(TSE,  "-2")
@@ -286,7 +286,7 @@ record(waveform, "$(P)$(R)BunchQ_WF") {
     field(SCAN, "I/O Intr")
     field(FLNK, "$(P)$(R)BunchQ_SI")
 }
-record(waveform, "$(P)$(R)BunchQdelta_WF") {
+record(waveform, "$(P)$(R)BunchQdelta") {
     field(DESC, "Change in per-bunch charge")
     field(DTYP, "asynFloat32ArrayIn")
     field(TSE,  "-2")
@@ -296,7 +296,7 @@ record(waveform, "$(P)$(R)BunchQdelta_WF") {
     field(EGU,  "mA")
     field(SCAN, "I/O Intr")
 }
-record(waveform, "$(P)$(R)BunchQinj_WF") {
+record(waveform, "$(P)$(R)BunchQinj") {
     field(DESC, "Change in charge from previous injection")
     field(DTYP, "asynFloat32ArrayIn")
     field(TSE,  "-2")
@@ -361,20 +361,20 @@ record(stringin, "$(P)$(R)BunchQinj_SI") {
     field(DESC, "Time of most recent injection acq")
     field(DTYP, "Soft Timestamp")
     field(INP,  "@%Y-%m-%d %H:%M:%S.%03f")
-    field(TSEL, "$(P)$(R)BunchQinj_WF.TIME")
+    field(TSEL, "$(P)$(R)BunchQinj.TIME")
 }
 record(stringin, "$(P)$(R)BunchQ_SI") {
     field(DESC, "Time of most recent acquisition")
     field(DTYP, "Soft Timestamp")
     field(INP,  "@%Y-%m-%d %H:%M:%S.%03f")
-    field(TSEL, "$(P)$(R)data:raw_WF.TIME")
+    field(TSEL, "$(P)$(R)ADC.TIME")
 }
 
 #
 # Scale factor
 #
-record(ao, "$(P)$(R)beamCurrent") {
-    field(DESC, "Scaling for $(P)$(R)BunchQ_WF")
+record(ao, "$(P)$(R)BeamCurrent") {
+    field(DESC, "Scaling for $(P)$(R)BunchQ")
     field(SCAN, "1 second")
     field(DTYP, "asynInt32")
     field(OUT,  "@asyn($(PORT), 0xF103, 1)")
