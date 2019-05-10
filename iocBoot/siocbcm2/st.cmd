@@ -30,7 +30,7 @@ asynSetTraceMask("BCM_CMD",-1,0x1)
 ###############################################################################
 # Load record instances
 dbLoadRecords("db/bunchCurrentMonitorSup.db","P=$(P),R=$(R),BCM_BUNCHES_PER_TURN=$(BCM_BUNCHES_PER_TURN),BCM_SAMPLES_PER_TURN=$(BCM_SAMPLES_PER_TURN),PORT=BCM")
-dbLoadRecords("db/bcmCamCurrent.db","P=$(P),R=$(R),CAM=Cam")
+#dbLoadRecords("db/bcmCamCurrent.db","P=$(P),R=$(R),CAM=Cam")
 dbLoadRecords("db/iocExit.db","IOC=$(IOC)")
 dbLoadRecords("db/asynRecord.db","P=$(IOC),R=:asyn,PORT=BCM,ADDR=0,OMAX=0,IMAX=0")
 
