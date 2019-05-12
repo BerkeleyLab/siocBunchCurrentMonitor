@@ -399,7 +399,7 @@ record(longin, "$(P)$(R)evrStatus_") {
 record(longin, "$(P)$(R)sysrefSync_") {
     field(DESC, "SYSREF synchronization status")
     field(DTYP, "asynInt32")
-    field(INP,  "@asyn($(PORT), 0x2016, 0)")
+    field(INP,  "@asyn($(PORT), 0x2015, 0)")
     field(SCAN, "I/O Intr")
     field(TSE,  "-2")
 }
@@ -429,14 +429,14 @@ record(bi, "$(P)$(R)softTrigger") {
 record(longin, "$(P)$(R)acq:data:chan:rbk") {
     field(DESC, "Data channel multiplexer selection")
     field(DTYP, "asynInt32")
-    field(INP,  "@asyn($(PORT), 0x2113, 0)")
+    field(INP,  "@asyn($(PORT), 0x2116, 0)")
     field(SCAN, "I/O Intr")
     field(TSE,  "-2")
 }
 record(longin, "$(P)$(R)acq:trig:chan:rbk") {
     field(DESC, "Trigger channel multiplexer selection")
     field(DTYP, "asynInt32")
-    field(INP,  "@asyn($(PORT), 0x2213, 0)")
+    field(INP,  "@asyn($(PORT), 0x2216, 0)")
     field(SCAN, "I/O Intr")
     field(TSE,  "-2")
 }
