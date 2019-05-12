@@ -51,8 +51,8 @@ file "perSysmonChan.template"
  { \$(P),\$(R),\$(PORT) "ADC_AVccAUX:I", 0x240E,      "I",         500e-6,       0,    4,    0,     5,   0.05,   0.15,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "ADC auxiliary Vcc supply current" }
  { \$(P),\$(R),\$(PORT)    "DAC_AVcc:V", 0x210F,      "V",        1.25e-3,       0,    4,    0,     5,   0.70,   0.80,   1.05,   1.15, MAJOR, MINOR, MINOR, MAJOR, "DAC Vcc supply voltage" }
  { \$(P),\$(R),\$(PORT)    "DAC_AVcc:I", 0x240F,      "I",         500e-6,       0,    4,    0,     5,   0.00,  0.001,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "DAC Vcc supply current" }
- { \$(P),\$(R),\$(PORT)       "PL:temp", 0x2110,"degrees C",           10,       0,    3,    0,   100,      5,     10,     65,     75, MAJOR, MINOR, MINOR, MAJOR, "Programmable logic temperature" }
- { \$(P),\$(R),\$(PORT)       "PS:temp", 0x2210,"degrees C",           10,       0,    3,    0,   100,      5,     10,     65,     75, MAJOR, MINOR, MINOR, MAJOR, "Processing system temperature" }
+ { \$(P),\$(R),\$(PORT)       "PL:temp", 0x2110,"degrees C",          0.1,       0,    3,    0,   100,      5,     10,     65,     75, MAJOR, MINOR, MINOR, MAJOR, "Programmable logic temperature" }
+ { \$(P),\$(R),\$(PORT)       "PS:temp", 0x2210,"degrees C",          0.1,       0,    3,    0,   100,      5,     10,     65,     75, MAJOR, MINOR, MINOR, MAJOR, "Processing system temperature" }
  { \$(P),\$(R),\$(PORT)   "ADC_AXI_CLK", 0x2011,    "MHz",           1e-6,       0,    9,    0,   500,    453,    454,    455,    456, MAJOR, MINOR, MINOR, MAJOR, "ADC AXI clock frequency" }
 
  { \$(P),\$(R),\$(PORT)      "SFP:temp", 0x2314,"degrees C",   3.90625e-3,       0,    3,    0,   100,      5,     10,     65,     75, MAJOR, MINOR, MINOR, MAJOR, "EVR SFP temperature" }
