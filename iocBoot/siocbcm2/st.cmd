@@ -2,16 +2,21 @@
 
 ###############################################################################
 # Set up environment
-# BCM_CONFIG
-epicsEnvSet "P" "$(P=SR:)"
-epicsEnvSet "R" "$(R=BCM:)"
-epicsEnvSet "BCM_ADDRESS" "$(BCM_ADDRESS=131.243.196.245)"
-epicsEnvSet "BCM_BUNCHES_PER_TURN" "$(BCM_BUNCHES_PER_TURN=328)"
-epicsEnvSet "BCM_SAMPLES_PER_TURN" "$(BCM_SAMPLES_PER_TURN=26240)"
+epicsEnvSet "P"                     "$(BCM_P=SR:)"
+epicsEnvSet "R"                     "$(BCM_R=BCM:)"
+epicsEnvSet "ADDRESS"               "$(BCM_ADDRESS=131.243.196.245)"
+epicsEnvSet "FIRST_BUNCH_NUMBER"    "$(BCM_FIRST_BUNCH_NUMBER=1)"
+epicsEnvSet "BUNCHES_PER_TURN"      "$(BCM_BUNCHES_PER_TURN=328)"
+epicsEnvSet "EVR_CLOCKS_PER_TURN"   "$(BCM_EVR_CLOCKS_PER_TURN=82)"
+epicsEnvSet "SAMPLES_PER_TURN"      "$(BCM_SAMPLES_PER_TURN=26240)"
+epicsEnvSet "INTERLEAVE_STRIDE"     "$(BCM_INTERLEAVE_STRIDE=11)"
+epicsEnvSet "EVENT_TRIGGER"         "$(BCM_EVENT_TRIGGER=70)"
+epicsEnvSet "EVENT_INJECTION"       "$(BCM_EVENT_INJECTION=68)"
+epicsEnvSet "NOMINAL_EVR_TICK_RATE" "$(BCM_NOMINAL_EVR_TICK_RATE=124.91e6)"
 < envPaths
 epicsEnvSet "EPICS_CA_MAX_ARRAY_BYTES" "260000"
 epicsEnvSet "IOCSH_PS1" "$(IOC)> "
-epicsEnvSet "AUTOSAVE_PATH" "$(BCM_AUTOSAVE_PATH=/home/crconfs1/prod/ioc_data/$(IOC)/autosave)"
+epicsEnvSet "AUTOSAVE_PATH" "$(BCM_AUTOSAVE_PATH=/vxboot/ioc_data/$(IOC)/autosave)"
 
 ###############################################################################
 # Register all support components
@@ -22,14 +27,14 @@ bunchCurrentMonitor_registerRecordDeviceDriver pdbbase
 
 ###############################################################################
 # Set up ASYN ports
-# Port name, IP address, priority
-bunchCurrentMonitorConfigure("BCM", "$(BCM_ADDRESS)", 0)
+# Port name, IP address, priority, configuration...
+bunchCurrentMonitorConfigure("BCM"), "$(ADDRESS)", 0, "$(FIRST_BUNCH_NUMBER)", "$(BUNCHES_PER_TURN)", "$(SAMPLES_PER_TURN)",  "$(EVR_CLOCKS_PER_TURN)", "$(INTERLEAVE_STRIDE)", "$(EVENT_TRIGGER)", "$(EVENT_INJECTION)", "$(NOMINAL_EVR_TICK_RATE)")
 asynSetTraceIOMask("BCM_CMD",-1,0x4)
 asynSetTraceMask("BCM_CMD",-1,0x1)
 
 ###############################################################################
 # Load record instances
-dbLoadRecords("db/bunchCurrentMonitorSup.db","P=$(P),R=$(R),BCM_BUNCHES_PER_TURN=$(BCM_BUNCHES_PER_TURN),BCM_SAMPLES_PER_TURN=$(BCM_SAMPLES_PER_TURN),PORT=BCM")
+dbLoadRecords("db/bunchCurrentMonitorSup.db","P=$(P),R=$(R),BUNCHES_PER_TURN=$(BUNCHES_PER_TURN),SAMPLES_PER_TURN=$(SAMPLES_PER_TURN),PORT=BCM")
 dbLoadRecords("db/bcmCamCurrent.db","P=$(P),R=$(R)")
 dbLoadRecords("db/iocExit.db","IOC=$(IOC)")
 dbLoadRecords("db/asynRecord.db","P=$(IOC),R=:asyn,PORT=BCM,ADDR=0,OMAX=0,IMAX=0")
