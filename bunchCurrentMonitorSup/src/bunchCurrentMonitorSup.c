@@ -1414,7 +1414,7 @@ static const iocshArg bcmConfigArg6 = { "evrTicksPerTurn",iocshArgInt};
 static const iocshArg bcmConfigArg7 = { "interleaveStride",iocshArgInt};
 static const iocshArg bcmConfigArg8 = { "triggerEventCode",iocshArgInt};
 static const iocshArg bcmConfigArg9 = { "injectionEventCode",iocshArgInt};
-static const iocshArg bcmConfigArg10= { "evrTicksPerSeconds",iocshArgDouble};
+static const iocshArg bcmConfigArg10= { "evrTicksPerSecond",iocshArgDouble};
 static const iocshArg *bcmConfigArgs[] = {
                     &bcmConfigArg0, &bcmConfigArg1, &bcmConfigArg2,
                     &bcmConfigArg3, &bcmConfigArg4, &bcmConfigArg5,
