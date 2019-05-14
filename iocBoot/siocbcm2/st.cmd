@@ -27,7 +27,10 @@ bunchCurrentMonitor_registerRecordDeviceDriver pdbbase
 
 ###############################################################################
 # Set up ASYN ports
-# Port name, IP address, priority, configuration...
+# Port name, IP address, priority,
+# firstBunch, bunchesPerTurn, samplesPerTurn,
+# evrTicksPerTurn, interleaveStride, triggerEventCode,
+# injectionEventCode, evrTicksPerSecond
 bunchCurrentMonitorConfigure("BCM"), "$(ADDRESS)", 0, "$(FIRST_BUNCH_NUMBER)", "$(BUNCHES_PER_TURN)", "$(SAMPLES_PER_TURN)",  "$(EVR_CLOCKS_PER_TURN)", "$(INTERLEAVE_STRIDE)", "$(EVENT_TRIGGER)", "$(EVENT_INJECTION)", "$(NOMINAL_EVR_TICK_RATE)")
 asynSetTraceIOMask("BCM_CMD",-1,0x4)
 asynSetTraceMask("BCM_CMD",-1,0x1)
