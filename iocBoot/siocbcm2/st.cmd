@@ -14,7 +14,7 @@ epicsEnvSet "EVENT_TRIGGER"         "$(BCM_EVENT_TRIGGER=70)"
 epicsEnvSet "EVENT_INJECTION"       "$(BCM_EVENT_INJECTION=68)"
 epicsEnvSet "NOMINAL_EVR_TICK_RATE" "$(BCM_NOMINAL_EVR_TICK_RATE=124.91e6)"
 < envPaths
-epicsEnvSet "EPICS_CA_MAX_ARRAY_BYTES" "260000"
+epicsEnvSet "EPICS_CA_MAX_ARRAY_BYTES" "270000"
 epicsEnvSet "IOCSH_PS1" "$(IOC)> "
 epicsEnvSet "AUTOSAVE_PATH" "$(BCM_AUTOSAVE_PATH=/vxboot/ioc_data/$(IOC)/autosave)"
 
