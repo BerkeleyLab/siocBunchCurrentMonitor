@@ -1126,11 +1126,20 @@ SCAN=Passive, forward linked from $(P)$(R)BunchQinj_WF.
         <em>xxx</em><tt>_LIBS += bunchCurrentMonitor</tt><br>
         <em>xxx</em><tt>_LIBS += asyn</tt><br>
         before the <br>
-        <em>xxx</em><tt>_LIBS += $(EPICS_BASE_IOC_LIBS)</tt></li><li>Add a <tt>bunchCurrentMonitorConfigure</tt> command to the application startup script.&nbsp; The arguments, if present, must appear in the order
+        <em>xxx</em><tt>_LIBS += $(EPICS_BASE_IOC_LIBS)</tt></li><li>Add a <tt>bunchCurrentMonitorConfigure</tt> command to the application startup script.&nbsp; The arguments must appear in the order
         shown below.<br>
         <ol><li>The ASYN port name.&nbsp; Typically this is "BCM".<br>
-</li><li>The IPv4 address of the bunch current monitor module.</li><li>The priority at which the port threads will run.&nbsp; A
-            value of 0 or a missing value results in the default medium priority.</li></ol></li><li>
+</li><li>The IPv4 address of the bunch current monitor FPGA.</li><li>The priority at which the port threads will run.&nbsp; A
+            value of 0 results in the default medium priority.</li>
+<li>The number assigned to the first bunch.&nbsp; Some sites start numbering from 0 others from 1.</li>
+<li>The number of bunches per turn.</li>
+<li>The number of samples per turn.</li>
+<li>The number of event receiver ticks per turn.</li>
+<li>The number of samples between adjacent reads to 'deinterleave' the acquired data.</li>
+<li>The event receiver code used to trigger an acquisition cycle.</li>
+<li>The event receiver code marking a true injection cycle.</li>
+<li>The number of event receiver clocks per second.</li>
+</ol></li><li>
         
         Load a database file or files describing the records associated
         with the bunch current monitor. <br>
