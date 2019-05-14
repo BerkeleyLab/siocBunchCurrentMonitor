@@ -53,7 +53,7 @@ record(longout, "$(P)$(R)Cam2:BucketNumber") {
 #
 # Unit conversion and bucket selection
 #
-record(aSub, "$(P)$(R):CurrentsSub") {
+record(aSub, "$(P)$(R)CurrentsSub") {
   field(DESC, "Cam current calculation")
   field(INAM, "bcmCamCurrentInitialize")
   field(SNAM, "bcmCamCurrent")
