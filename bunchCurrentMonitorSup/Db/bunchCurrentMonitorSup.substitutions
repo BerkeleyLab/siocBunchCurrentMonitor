@@ -53,9 +53,9 @@ file "perSysmonChan.template"
  { \$(P),\$(R),\$(PORT)    "DAC_AVcc:I", 0x240F,      "I",         500e-6,       0,    4,    0,     5,   0.00,  0.001,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "DAC Vcc supply current" }
  { \$(P),\$(R),\$(PORT)    "DAC_AVcc:I", 0x240F,      "A",         500e-6,       0,    4,    0,     5,   0.00,  0.001,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "DAC Vcc supply current" }
 
- { \$(P),\$(R),\$(PORT)   "Board:12V:V", 0x2110,      "V",      3.9062e-3,       0,    4,    0,    l5,  11.00,  11.50,  12.50,  13.00, MAJOR, MINOR, MINOR, MAJOR, "Board 12V supply voltage" }
- { \$(P),\$(R),\$(PORT)     "Util3V3:V", 0x2111,      "V",      3.9062e-3,       0,    4,    0,    l5,   3.20,   3.10,   3.40,   3.50, MAJOR, MINOR, MINOR, MAJOR, "Utility 3.3V supply voltage" }
- { \$(P),\$(R),\$(PORT)     "Util3V3:I", 0x2211,      "A",      3.9062e-3,       0,    4,    0,    l5,   0.00,   0.10,   7.00,   8.00, MAJOR, MINOR, MINOR, MAJOR, "Utility 3.3V supply current" }
+ { \$(P),\$(R),\$(PORT)   "Board:12V:V", 0x2110,      "V",      3.9062e-3,       0,    4,    0,    15,  11.00,  11.50,  12.50,  13.00, MAJOR, MINOR, MINOR, MAJOR, "Board 12V supply voltage" }
+ { \$(P),\$(R),\$(PORT)     "Util3V3:V", 0x2111,      "V",      3.9062e-3,       0,    4,    0,     5,   3.20,   3.10,   3.40,   3.50, MAJOR, MINOR, MINOR, MAJOR, "Utility 3.3V supply voltage" }
+ { \$(P),\$(R),\$(PORT)     "Util3V3:I", 0x2211,      "A",      3.9062e-3,       0,    4,    0,    10,   0.00,   0.10,   7.00,   8.00, MAJOR, MINOR, MINOR, MAJOR, "Utility 3.3V supply current" }
 
  { \$(P),\$(R),\$(PORT)       "PL:temp", 0x2112,"degrees C",          0.1,        0,   3,    0,   100,      5,     10,     65,     75, MAJOR, MINOR, MINOR, MAJOR, "Programmable logic temperature" }
  { \$(P),\$(R),\$(PORT)       "PS:temp", 0x2212,"degrees C",          0.1,        0,   3,    0,   100,      5,     10,     65,     75, MAJOR, MINOR, MINOR, MAJOR, "Processing system temperature" }
