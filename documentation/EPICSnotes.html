@@ -965,16 +965,37 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   <td style="text-align: left;">DAC analog Vcc supply current.</td>
 </tr>
 <tr>
-  <td style="text-align: center;">PL:temp<br>
+  <td style="text-align: center;">Board12V:V<br>
   </td>
   <td style="text-align: center;">0x2110<br>
+  </td>
+  <td style="text-align: left;">Board raw 12V supply voltage.<br>
+  </td>
+</tr>
+<tr>
+  <td style="text-align: center;">Util3V3:V<br>
+  </td>
+  <td style="text-align: center;">0x2111<br>
+  </td>
+  <td style="text-align: left;">Utility 3.3V supply voltage.<br>
+  </td>
+</tr>
+<tr>
+  <td style="text-align: center;">Util3V3:I</td>
+  <td style="text-align: center;">0x2211</td>
+  <td style="text-align: left;">Utility 3.3V supply current.</td>
+</tr>
+<tr>
+  <td style="text-align: center;">PL:temp<br>
+  </td>
+  <td style="text-align: center;">0x2112<br>
   </td>
   <td style="text-align: left;">FPGA programmable logic temperature.<br>
   </td>
 </tr>
 <tr>
   <td style="text-align: center;">PL:temp</td>
-  <td style="text-align: center;">0x2210
+  <td style="text-align: center;">0x2212
   
   </td>
   <td style="text-align: left;">FPGA processing system temperature.</td>
@@ -982,14 +1003,14 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
 <tr>
   <td style="text-align: center;">ADC_AXI_CLK<br>
   </td>
-  <td style="text-align: center;">0x2011</td>
+  <td style="text-align: center;">0x2013</td>
   <td style="text-align: left;">ADC AXI clock frequency (ADC sampling clock frequency / 8).<br>
   </td>
 </tr>
 <tr>
   <td style="text-align: center;">evrStatus<br>
   </td>
-  <td style="text-align: center;">0x2112<br>
+  <td style="text-align: center;">0x2114<br>
   </td>
   <td style="vertical-align: top;">EVR status bits (Bit 0=SROC synced to heartbeat, Bit 1=heartbeat event present, Bit 2=PPS event present).<br>
   </td>
@@ -999,24 +1020,24 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
 <tr>
   <td style="text-align: center;">SFP:temp<br>
   </td>
-  <td style="text-align: center;">0x2313<br>
+  <td style="text-align: center;">0x2315<br>
   </td>
   <td style="text-align: left;">EVR SFP temperature.<br>
   </td>
 </tr>
 <tr>
   <td style="text-align: center;">SFP:Vcc</td>
-  <td style="text-align: center;">0x2213</td>
+  <td style="text-align: center;">0x2215</td>
   <td style="text-align: left;">EVR SFP supply voltage.</td>
 </tr>
 <tr>
   <td style="text-align: center;">SFP:RxPower</td>
-  <td style="text-align: center;">0x2214</td>
+  <td style="text-align: center;">0x2216</td>
   <td style="text-align: left;">EVR SFP received power.</td>
 </tr><tr>
   <td style="text-align: center;">sysrefSync_<br>
   </td>
-  <td style="text-align: center;">0x2214</td>
+  <td style="text-align: center;">0x2017</td>
   <td style="vertical-align: middle; text-align: left;">The SYSREF synchronization status.<br>
   </td>
 </tr>
