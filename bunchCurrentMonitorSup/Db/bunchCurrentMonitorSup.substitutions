@@ -51,11 +51,17 @@ file "perSysmonChan.template"
  { \$(P),\$(R),\$(PORT) "ADC_AVccAUX:I", 0x240E,      "I",         500e-6,       0,    4,    0,     5,   0.05,   0.15,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "ADC auxiliary Vcc supply current" }
  { \$(P),\$(R),\$(PORT)    "DAC_AVcc:V", 0x210F,      "V",        1.25e-3,       0,    4,    0,     5,   0.70,   0.80,   1.05,   1.15, MAJOR, MINOR, MINOR, MAJOR, "DAC Vcc supply voltage" }
  { \$(P),\$(R),\$(PORT)    "DAC_AVcc:I", 0x240F,      "I",         500e-6,       0,    4,    0,     5,   0.00,  0.001,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "DAC Vcc supply current" }
- { \$(P),\$(R),\$(PORT)       "PL:temp", 0x2110,"degrees C",          0.1,       0,    3,    0,   100,      5,     10,     65,     75, MAJOR, MINOR, MINOR, MAJOR, "Programmable logic temperature" }
- { \$(P),\$(R),\$(PORT)       "PS:temp", 0x2210,"degrees C",          0.1,       0,    3,    0,   100,      5,     10,     65,     75, MAJOR, MINOR, MINOR, MAJOR, "Processing system temperature" }
- { \$(P),\$(R),\$(PORT)   "ADC_AXI_CLK", 0x2011,    "MHz",           1e-6,       0,    9,    0,   500,    453,    454,    455,    456, MAJOR, MINOR, MINOR, MAJOR, "ADC AXI clock frequency" }
+ { \$(P),\$(R),\$(PORT)    "DAC_AVcc:I", 0x240F,      "A",         500e-6,       0,    4,    0,     5,   0.00,  0.001,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "DAC Vcc supply current" }
 
- { \$(P),\$(R),\$(PORT)      "SFP:temp", 0x2313,"degrees C",   3.90625e-3,       0,    3,    0,   100,      5,     10,     65,     75, MAJOR, MINOR, MINOR, MAJOR, "EVR SFP temperature" }
- { \$(P),\$(R),\$(PORT)       "SFP:Vcc", 0x2213,      "V",           1e-4,       0,    4,    0,     5,    3.0,    3.2,    3.5,    3.9, MAJOR, MINOR, MINOR, MAJOR, "EVR SFP supply voltage" }
- { \$(P),\$(R),\$(PORT)   "SFP:RxPower", 0x2214,     "uW",            0.1,       0,    4,    0,  2000,     25,     40,   2000,   2100, MAJOR, MINOR, MINOR, MAJOR, "EVR SFP receiver power" }
+ { \$(P),\$(R),\$(PORT)   "Board:12V:V", 0x2110,      "V",      3.9062e-3,       0,    4,    0,    l5,  11.00,  11.50,  12.50,  13.00, MAJOR, MINOR, MINOR, MAJOR, "Board 12V supply voltage" }
+ { \$(P),\$(R),\$(PORT)     "Util3V3:V", 0x2111,      "V",      3.9062e-3,       0,    4,    0,    l5,   3.20,   3.10,   3.40,   3.50, MAJOR, MINOR, MINOR, MAJOR, "Utility 3.3V supply voltage" }
+ { \$(P),\$(R),\$(PORT)     "Util3V3:I", 0x2211,      "A",      3.9062e-3,       0,    4,    0,    l5,   0.00,   0.10,   7.00,   8.00, MAJOR, MINOR, MINOR, MAJOR, "Utility 3.3V supply current" }
+
+ { \$(P),\$(R),\$(PORT)       "PL:temp", 0x2112,"degrees C",          0.1,        0,   3,    0,   100,      5,     10,     65,     75, MAJOR, MINOR, MINOR, MAJOR, "Programmable logic temperature" }
+ { \$(P),\$(R),\$(PORT)       "PS:temp", 0x2212,"degrees C",          0.1,        0,   3,    0,   100,      5,     10,     65,     75, MAJOR, MINOR, MINOR, MAJOR, "Processing system temperature" }
+ { \$(P),\$(R),\$(PORT)   "ADC_AXI_CLK", 0x2013,    "MHz",           1e-6,        0,   9,    0,   250,    453,    454,    455,    456, MAJOR, MINOR, MINOR, MAJOR, "ADC AXI clock frequency" }
+
+ { \$(P),\$(R),\$(PORT)      "SFP:temp", 0x2315,"degrees C",   3.90625e-3,        0,   3,    0,   100,      5,     10,     65,     75, MAJOR, MINOR, MINOR, MAJOR, "EVR SFP temperature" }
+ { \$(P),\$(R),\$(PORT)       "SFP:Vcc", 0x2215,      "V",           1e-4,        0,   4,    0,     5,    3.0,    3.2,    3.5,    3.9, MAJOR, MINOR, MINOR, MAJOR, "EVR SFP supply voltage" }
+ { \$(P),\$(R),\$(PORT)   "SFP:RxPower", 0x2216,     "uW",            0.1,        0,   4,    0,  2000,     25,     40,   2000,   2100, MAJOR, MINOR, MINOR, MAJOR, "EVR SFP receiver power" }
 }
