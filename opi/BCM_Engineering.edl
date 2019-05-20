@@ -2538,7 +2538,6 @@ inconsistentColor index 21
 topShadowColor index 30
 botShadowColor index 32
 controlPv "$(P)$(R)acq:trig:chan"
-indicatorPv "$(P)$(R)acq:trig:chan:rbk"
 font "helvetica-medium-r-14.0"
 endObjectProperties
 
@@ -2614,7 +2613,6 @@ inconsistentColor index 21
 topShadowColor index 30
 botShadowColor index 32
 controlPv "$(P)$(R)acq:data:chan"
-indicatorPv "$(P)$(R)acq:data:chan:rbk"
 font "helvetica-medium-r-14.0"
 endObjectProperties
 

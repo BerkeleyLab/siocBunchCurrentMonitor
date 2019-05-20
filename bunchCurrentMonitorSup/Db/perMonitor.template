@@ -426,20 +426,6 @@ record(bi, "$(P)$(R)softTrigger") {
     field(ONAM, "Software")
     field(OSV,  "MINOR")
 }
-record(longin, "$(P)$(R)acq:data:chan:rbk") {
-    field(DESC, "Data channel multiplexer selection")
-    field(DTYP, "asynInt32")
-    field(INP,  "@asyn($(PORT), 0x2116, 0)")
-    field(SCAN, "I/O Intr")
-    field(TSE,  "-2")
-}
-record(longin, "$(P)$(R)acq:trig:chan:rbk") {
-    field(DESC, "Trigger channel multiplexer selection")
-    field(DTYP, "asynInt32")
-    field(INP,  "@asyn($(PORT), 0x2216, 0)")
-    field(SCAN, "I/O Intr")
-    field(TSE,  "-2")
-}
 
 #
 # I/O statistics
