@@ -146,8 +146,6 @@ record(mbbo, "$(P)$(R)acq:data:chan") {
     field(ONVL, "1")
     field(TWST, "2")
     field(TWVL, "2")
-    field(THST, "3")
-    field(ONVL, "3")
     field(VAL,  "0")
     info(autosaveFields_pass0, "VAL")
 }
@@ -161,8 +159,6 @@ record(mbbo, "$(P)$(R)acq:trig:chan") {
     field(ONVL, "1")
     field(TWST, "2")
     field(TWVL, "2")
-    field(THST, "3")
-    field(ONVL, "3")
     field(VAL,  "1")
     info(autosaveFields_pass0, "VAL")
 }
