@@ -79,12 +79,12 @@ record(aSub, "$(P)$(R)CurrentsSub") {
 # Scaled Cam Currents
 #
 record(ai, "$(P)$(R)Cam1:Current") {
-  field(TSEL, "$(P)$(R):BunchQ_WF.TIME")
+  field(TSEL, "$(P)$(R):BunchQF.TIME")
   field(EGU,  "mA")
   field(PREC, "4")
 }
 record(ai, "$(P)$(R)Cam2:Current") {
-  field(TSEL, "$(P)$(R):BunchQ_WF.TIME")
+  field(TSEL, "$(P)$(R):BunchQF.TIME")
   field(EGU,  "mA")
   field(PREC, "4")
 }
