@@ -166,7 +166,9 @@ Signals from multiple turns are interleaved resulting in an
       second ≈ 29.6 ms per acquisition<br>
 </blockquote>Changes to the above values require reconfiguring the 
 LMK04208 jitter cleaner and the LMX2594 RF synthesizer chips as well as 
-the RF data converter (usp_rf_data_converter) and MMCM (adcClk_MMCM) block design components.<br>
+the RF data converter (usp_rf_data_converter) and MMCM (adcClk_MMCM) 
+block design components.&nbsp; The clock constraints in 
+BunchCurrentMonitorTop.xdc are good for sampling frequencies up to 3.8 GHz.<br>
 <blockquote>
 </blockquote>
 
