@@ -400,7 +400,7 @@ record(longin, "$(P)$(R)evrStatus_") {
     field(SCAN, "I/O Intr")
     field(TSE,  "-2")
 }
-record(longin, "$(P)$(R)sysrefSync_") {
+record(longin, "$(P)$(R)sysrefSync") {
     field(DESC, "SYSREF synchronization status")
     field(DTYP, "asynInt32")
     field(INP,  "@asyn($(PORT), 0x2017, 0)")

@@ -11,15 +11,6 @@ file "perBuildDate.template"
   { "\$(P)", "\$(R)", "\$(PORT)",  "softwareBuildDate", 1 }
 }
 
-file "perADC.template"
-{ pattern
-{ P  R,    PORT,         C }
- { \$(P),\$(R),\$(PORT), 0 }
- { \$(P),\$(R),\$(PORT), 1 }
-# { \$(P),\$(R),\$(PORT), 2 }
-# { \$(P),\$(R),\$(PORT), 3 }
-}
-
 file "perSysmonChan.template"
 { pattern
 { P  R,    PORT,                   NAME,    A,        EGU,           ESLO,    EOFF, PREC, LOPR,  HOPR,   LOLO,    LOW,   HIGH,   HIHI,  LLSV,   LSV,   HSV,  HHSV,       DESC }

@@ -158,8 +158,8 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 1750
-y 7
+x 867
+y 34
 w 117
 h 21
 font "helvetica-bold-r-18.0"
@@ -181,8 +181,8 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 1550
-y 7
+x 689
+y 34
 w 150
 h 21
 font "helvetica-bold-r-18.0"
@@ -255,98 +255,6 @@ endGroup
 
 endObjectProperties
 
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 333
-y 30
-w 81
-h 16
-font "helvetica-bold-r-14.0"
-fgColor index 35
-bgColor index 19
-useDisplayBg
-visPv "$(P)$(R)ADC_0:clipping"
-visMin "1"
-visMax "2"
-value {
-  "ADC 0 CLIP"
-}
-autoSize
-endObjectProperties
-
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 333
-y 47
-w 81
-h 16
-font "helvetica-bold-r-14.0"
-fgColor index 35
-bgColor index 19
-useDisplayBg
-visPv "$(P)$(R)ADC_1:clipping"
-visMin "1"
-visMax "2"
-value {
-  "ADC 1 CLIP"
-}
-autoSize
-endObjectProperties
-
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 520
-y 30
-w 162
-h 16
-font "helvetica-bold-r-14.0"
-fgColor index 20
-bgColor index 19
-useDisplayBg
-visPv "$(P)$(R)ADC_0:overVoltage"
-visMin "1"
-visMax "2"
-value {
-  "ADC 0 OVER VOLTAGE"
-}
-autoSize
-endObjectProperties
-
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 520
-y 47
-w 162
-h 16
-font "helvetica-bold-r-14.0"
-fgColor index 20
-bgColor index 19
-useDisplayBg
-visPv "$(P)$(R)ADC_1:overVoltage"
-visMin "1"
-visMax "2"
-value {
-  "ADC 1 OVER VOLTAGE"
-}
-autoSize
-endObjectProperties
-
 # (Group)
 object activeGroupClass
 beginObjectProperties
@@ -412,5 +320,191 @@ endObjectProperties
 
 endGroup
 
+endObjectProperties
+
+# (Group)
+object activeGroupClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 1400
+y 0
+w 244
+h 63
+
+beginGroup
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 1451
+y 0
+w 28
+h 16
+font "helvetica-medium-r-14.0"
+fontAlign "center"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "2"
+}
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 1479
+y 0
+w 28
+h 16
+font "helvetica-medium-r-14.0"
+fontAlign "center"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "1"
+}
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 1507
+y 0
+w 28
+h 16
+font "helvetica-medium-r-14.0"
+fontAlign "center"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "0"
+}
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 1554
+y 47
+w 90
+h 16
+font "helvetica-bold-r-14.0"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "Overrange"
+}
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 1400
+y 47
+w 90
+h 16
+font "helvetica-bold-r-14.0"
+fontAlign "right"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "Overvoltage!"
+}
+endObjectProperties
+
+# (Lines)
+object activeLineClass
+beginObjectProperties
+major 4
+minor 0
+release 1
+x 1495
+y 43
+w 20
+h 15
+lineColor index 14
+fillColor index 19
+numPoints 3
+xPoints {
+  0 1495
+  1 1515
+  2 1515
+}
+yPoints {
+  0 58
+  1 58
+  2 43
+}
+endObjectProperties
+
+# (Byte)
+object ByteClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 1451
+y 18
+w 85
+h 22
+controlPv "$(P)$(R)rfADCstatus"
+lineColor index 14
+onColor index 20
+offColor index 3
+numBits 6
+endObjectProperties
+
+# (Lines)
+object activeLineClass
+beginObjectProperties
+major 4
+minor 0
+release 1
+x 1527
+y 43
+w 21
+h 15
+lineColor index 14
+fillColor index 19
+numPoints 3
+xPoints {
+  0 1548
+  1 1527
+  2 1527
+}
+yPoints {
+  0 58
+  1 58
+  2 43
+}
+endObjectProperties
+
+endGroup
+
+visPv "$(P)$(R)rfADCstatus"
+visMin "1"
+visMax "100000000"
 endObjectProperties
 
