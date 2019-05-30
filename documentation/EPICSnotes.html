@@ -718,7 +718,7 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
 </table>
 
     <br>
-<h2>System Monitor Analog Input Records<br>
+<h2>System Monitor Input Records<br>
     </h2>
     Set SCAN="I/O Intr", DTYP=asynInt32 and INP="@asyn($(PORT) <i>xxx</i>)", where <span style="font-style: italic;"></span> $(PORT) expands to the port
     name in the bunchCurrentMonitorConfigure command and <span style="font-style:
@@ -734,7 +734,10 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
           <th style="text-align: center;">ASYN<br>
             Subaddress<br>
           </th>
-          <th style="vertical-align: middle; text-align: center;">Description<br>
+          <td style="vertical-align: middle; text-align: center;"><span style="font-weight: bold;">Record</span><span style="font-weight: bold;"><br>
+  </span><span style="font-weight: bold;">Type</span><br>
+</td>
+<th style="vertical-align: middle; text-align: center;">Description<br>
           </th>
         </tr>
         <tr>
@@ -742,7 +745,9 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   </td>
   <td style="text-align: center;">0x2102<br>
   </td>
-  <td style="text-align: left;">FPGA Vcc INT supply voltage.<br>
+  <td style="text-align: center;">ai<br>
+</td>
+<td style="text-align: left;">FPGA Vcc INT supply voltage.<br>
 </td>
 </tr>
 <tr>
@@ -751,14 +756,16 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
           </td>
           <td style="text-align: center;">0x2402<br>
           </td>
-          <td style="text-align: left;">FPGA Vcc INT supply current.
+          <td style="text-align: center;">ai</td>
+<td style="text-align: left;">FPGA Vcc INT supply current.
           </td>
         </tr>
         <tr>
           <td style="text-align: center;">VccINT_IO:V<br>
           </td>
           <td style="text-align: center;">0x2103</td>
-          <td style="text-align: left;">FPGA Vcc INT I/O BRAM supply voltage.<br>
+          <td style="text-align: center;">ai</td>
+<td style="text-align: left;">FPGA Vcc INT I/O BRAM supply voltage.<br>
           </td>
         </tr>
         <tr>
@@ -766,34 +773,39 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
           </td>
           <td style="text-align: center;">0x2403
           </td>
-          <td style="text-align: left;">FPGA Vcc INT I/O BRAM supply current.
+          <td style="text-align: center;">ai</td>
+<td style="text-align: left;">FPGA Vcc INT I/O BRAM supply current.
           </td>
         </tr>
         <tr>
           <td style="text-align: center;">Vcc1V8:V<br>
 </td>
           <td style="text-align: center;">0x2104 </td>
-          <td style="text-align: left;">FPGA 1.8V supply voltage<span style="font-style: italic;"></span>.
+          <td style="text-align: center;">ai</td>
+<td style="text-align: left;">FPGA 1.8V supply voltage<span style="font-style: italic;"></span>.
           </td>
         </tr>
         <tr>
           <td style="text-align: center;">Vcc1V8:I</td>
           <td style="text-align: center;">0x2404</td>
-          <td style="text-align: left;">FPGA 1.8V supply current.
+          <td style="text-align: center;">ai</td>
+<td style="text-align: left;">FPGA 1.8V supply current.
           
 </td>
         </tr>
         <tr>
           <td style="text-align: center;">Vcc1V2:V</td>
           <td style="text-align: center;">0x2105</td>
-          <td style="text-align: left;">FPGA 1.2V supply voltage<span style="font-style: italic;"></span>.
+          <td style="text-align: center;">ai</td>
+<td style="text-align: left;">FPGA 1.2V supply voltage<span style="font-style: italic;"></span>.
           
           </td>
         </tr>
         <tr>
           <td style="text-align: center;">Vcc1V2:I</td>
           <td style="text-align: center;">0x2405</td>
-          <td style="text-align: left;">FPGA 1.2V supply current.
+          <td style="text-align: center;">ai</td>
+<td style="text-align: left;">FPGA 1.2V supply current.
           
 </td>
         </tr><tr>
@@ -801,7 +813,8 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   </td>
   <td style="text-align: center;">0x2106
   </td>
-  <td style="text-align: left;">FMC Vadj supply voltage<span style="font-style: italic;"></span>.
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">FMC Vadj supply voltage<span style="font-style: italic;"></span>.
           
           
   </td>
@@ -810,7 +823,8 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   <td style="text-align: center;">FMCVadj:I</td>
   <td style="text-align: center;">0x2406
   </td>
-  <td style="text-align: left;">FMC Vadj supply current.
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">FMC Vadj supply current.
           
           
   </td>
@@ -821,7 +835,8 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   </td>
   <td style="text-align: center;">0x2107
   </td>
-  <td style="text-align: left;">MGT analog Vcc voltage<span style="font-style: italic;"></span>.
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">MGT analog Vcc voltage<span style="font-style: italic;"></span>.
           
           
   
@@ -832,7 +847,8 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   
   </td>
   <td style="text-align: center;">0x2407</td>
-  <td style="text-align: left;">MGT analog Vcc current.
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">MGT analog Vcc current.
           
           
   
@@ -843,7 +859,8 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   <td style="text-align: center;">MGT1V2:V</td>
   <td style="text-align: center;">0x2108
   </td>
-  <td style="text-align: left;">MGT 1.2V supply voltage<span style="font-style: italic;"></span>.
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">MGT 1.2V supply voltage<span style="font-style: italic;"></span>.
           
           
   </td>
@@ -853,7 +870,8 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   </td>
   <td style="text-align: center;">0x2408
   </td>
-  <td style="text-align: left;">MGT 1.2V supply current.
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">MGT 1.2V supply current.
           
           
   </td>
@@ -863,7 +881,8 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   </td>
   <td style="text-align: center;">0x2109
   </td>
-  <td style="text-align: left;">MGT 1.8V supply voltage<span style="font-style: italic;"></span>.
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">MGT 1.8V supply voltage<span style="font-style: italic;"></span>.
           
           
   
@@ -875,7 +894,8 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   </td>
   <td style="text-align: center;">0x2409
   </td>
-  <td style="text-align: left;">MGT 1.8V supply current<span style="font-style: italic;"></span>.
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">MGT 1.8V supply current<span style="font-style: italic;"></span>.
           
           
   
@@ -886,7 +906,8 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   </td>
   <td style="text-align: center;">0x210A
   </td>
-  <td style="text-align: left;">RF section Vcc INT supply voltage.<br>
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">RF section Vcc INT supply voltage.<br>
 </td>
 </tr>
 <tr>
@@ -894,35 +915,40 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   </td>
   <td style="text-align: center;">0x240A
   </td>
-  <td style="text-align: left;">RF section Vcc INT supply current.</td>
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">RF section Vcc INT supply current.</td>
 </tr>
 <tr>
   <td style="text-align: center;">DAC_AVtt:V<br>
   </td>
   <td style="text-align: center;">0x210B
   </td>
-  <td style="text-align: left;">DAC analog Vtt supply voltage.<br>
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">DAC analog Vtt supply voltage.<br>
   </td>
 </tr>
 <tr>
   <td style="text-align: center;">DAC_AVtt:I</td>
   <td style="text-align: center;">0x240B
   </td>
-  <td style="text-align: left;">DAC analog Vtt supply current.</td>
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">DAC analog Vtt supply current.</td>
 </tr>
 <tr>
   <td style="text-align: center;">DAC_AVccAUX:V</td>
   <td style="text-align: center;">0x210C
   
   </td>
-  <td style="text-align: left;">DAC analog auxiliary Vcc supply voltage.<br>
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">DAC analog auxiliary Vcc supply voltage.<br>
 </td>
 </tr>
 <tr>
   <td style="text-align: center;">DAC_AVccAUX:I</td>
   <td style="text-align: center;">0x240C
   </td>
-  <td style="text-align: left;">DAC analog auxiliary Vcc supply current.</td>
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">DAC analog auxiliary Vcc supply current.</td>
 </tr>
 <tr>
   <td style="text-align: center;">ADC_AVcc:V<br>
@@ -930,7 +956,8 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   <td style="text-align: center;">0x210D
   
   </td>
-  <td style="text-align: left;">ADC analog Vcc supply voltage.<br>
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">ADC analog Vcc supply voltage.<br>
   </td>
 </tr>
 <tr>
@@ -938,18 +965,21 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   </td>
   <td style="text-align: center;">0x240D
   </td>
-  <td style="text-align: left;">ADC analog Vcc supply current.
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">ADC analog Vcc supply current.
   </td>
 </tr><tr>
 <td style=" text-align: center; vertical-align: middle;">ADC_AVccAUX:V<br>
   </td><td style="text-align: center;">0x210E
   
-  </td><td style="text-align: left;">ADC auxiliary analog Vcc supply voltage.
+  </td><td style="text-align: center;">ai</td>
+<td style="text-align: left;">ADC auxiliary analog Vcc supply voltage.
   </td></tr>
 <tr>
   <td style="text-align: center;">ADC_AVccAUX:I</td>
   <td style="text-align: center;">0x240E</td>
-  <td style="text-align: left;">ADC auxiliary analog Vcc supply current.
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">ADC auxiliary analog Vcc supply current.
   
   </td>
 </tr><tr>
@@ -957,19 +987,22 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   <td style="text-align: center;">0x210F
   
   </td>
-  <td style="text-align: left;">DAC analog Vcc supply voltage.</td>
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">DAC analog Vcc supply voltage.</td>
 </tr>
 <tr>
   <td style="text-align: center;">DAC_AVcc:I</td>
   <td style="text-align: center;">0x240F</td>
-  <td style="text-align: left;">DAC analog Vcc supply current.</td>
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">DAC analog Vcc supply current.</td>
 </tr>
 <tr>
   <td style="text-align: center;">Board12V:V<br>
   </td>
   <td style="text-align: center;">0x2110<br>
   </td>
-  <td style="text-align: left;">Board raw 12V supply voltage.<br>
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">Board raw 12V supply voltage.<br>
   </td>
 </tr>
 <tr>
@@ -977,20 +1010,23 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   </td>
   <td style="text-align: center;">0x2111<br>
   </td>
-  <td style="text-align: left;">Utility 3.3V supply voltage.<br>
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">Utility 3.3V supply voltage.<br>
   </td>
 </tr>
 <tr>
   <td style="text-align: center;">Util3V3:I</td>
   <td style="text-align: center;">0x2211</td>
-  <td style="text-align: left;">Utility 3.3V supply current.</td>
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">Utility 3.3V supply current.</td>
 </tr>
 <tr>
   <td style="text-align: center;">PL:temp<br>
   </td>
   <td style="text-align: center;">0x2112<br>
   </td>
-  <td style="text-align: left;">FPGA programmable logic temperature.<br>
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">FPGA programmable logic temperature.<br>
   </td>
 </tr>
 <tr>
@@ -998,13 +1034,15 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   <td style="text-align: center;">0x2212
   
   </td>
-  <td style="text-align: left;">FPGA processing system temperature.</td>
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">FPGA processing system temperature.</td>
 </tr>
 <tr>
   <td style="text-align: center;">ADC_AXI_CLK<br>
   </td>
   <td style="text-align: center;">0x2013</td>
-  <td style="text-align: left;">ADC AXI clock frequency (ADC sampling clock frequency / 8).<br>
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">ADC AXI clock frequency (ADC sampling clock frequency / 8).<br>
   </td>
 </tr>
 <tr>
@@ -1012,7 +1050,8 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   </td>
   <td style="text-align: center;">0x2114<br>
   </td>
-  <td style="vertical-align: top;">EVR status bits (Bit 0=SROC synced to heartbeat, Bit 1=heartbeat event present, Bit 2=PPS event present).<br>
+  <td style="text-align: center;">ai</td>
+<td style="vertical-align: top;">EVR status bits (Bit 0=SROC synced to heartbeat, Bit 1=heartbeat event present, Bit 2=PPS event present).<br>
   </td>
 </tr>
 
@@ -1022,25 +1061,40 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   </td>
   <td style="text-align: center;">0x2315<br>
   </td>
-  <td style="text-align: left;">EVR SFP temperature.<br>
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">EVR SFP temperature.<br>
   </td>
 </tr>
 <tr>
   <td style="text-align: center;">SFP:Vcc</td>
   <td style="text-align: center;">0x2215</td>
-  <td style="text-align: left;">EVR SFP supply voltage.</td>
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">EVR SFP supply voltage.</td>
 </tr>
 <tr>
   <td style="text-align: center;">SFP:RxPower</td>
   <td style="text-align: center;">0x2216</td>
-  <td style="text-align: left;">EVR SFP received power.</td>
+  <td style="text-align: center;">ai</td>
+<td style="text-align: left;">EVR SFP received power.</td>
 </tr><tr>
-  <td style="text-align: center;">sysrefSync_<br>
+  <td style="text-align: center;">sysrefSync<br>
   </td>
   <td style="text-align: center;">0x2017</td>
-  <td style="vertical-align: middle; text-align: left;">The SYSREF synchronization status.<br>
+  <td style=" vertical-align: top; text-align: center;">longin<br>
+</td>
+<td style="vertical-align: middle; text-align: left;">The SYSREF synchronization status.<br>
+  </td>
+</tr><tr>
+  <td style="text-align: center;">rfADCstatus<br>
+  </td>
+  <td style="text-align: center;">0x2018<br>
+  </td>
+  <td style="text-align: center;">longin<br>
+  </td>
+  <td style="vertical-align: top;">Bitmap with two bits per ADC channel.&nbsp; The lower bit in each pair is set when the corresponding ADC channel is in an over range (clipping) state.&nbsp; The upper bit in each pair is set when the corresponding ADC channel is in an over voltage state.&nbsp; The two least significant bits correspond to the first ADC channel.&nbsp; Over voltage conditions should be avoided since they they are an indication that the signal at the ADC input is nearing, or at, a level which could damage the chip.<br>
   </td>
 </tr>
+
 
 
 </tbody>
