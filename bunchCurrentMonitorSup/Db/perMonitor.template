@@ -407,6 +407,13 @@ record(longin, "$(P)$(R)sysrefSync_") {
     field(SCAN, "I/O Intr")
     field(TSE,  "-2")
 }
+record(longin, "$(P)$(R)rfADCstatus") {
+    field(DESC, "RF ADC status (Per chan overvolt:clip)")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT), 0x2018, 0)")
+    field(SCAN, "I/O Intr")
+    field(TSE,  "-2")
+}
 
 #
 # Acquisition status
