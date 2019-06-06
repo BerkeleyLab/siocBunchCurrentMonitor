@@ -60,7 +60,7 @@ record(aSub, "$(P)$(R)CurrentsSub") {
   field(SCAN, "Passive")
   field(FTA,  "FLOAT")
   field(NOA,  "328")
-  field(INPA, "$(P)$(R):BunchQ NPP MSS")
+  field(INPA, "$(P)$(R)BunchQ NPP MSS")
   field(FTB,  "DOUBLE")
   field(INPB, "$(P)$(R)Cam1:ScaleFactor NPP")
   field(FTC,  "DOUBLE")
