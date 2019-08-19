@@ -34,10 +34,10 @@ acquisition as a "post injection" acquisition.<br>
 <br>
 An acquisition operation is started as follows:<br>
 <ul>
-  <li>The FPGA processor write the the acquisition control register to 
+  <li>The FPGA processor writes the the acquisition control register to 
 indicate that data from the previous acquisition cycle has been read and
  a new cycle can begin.</li>
-  <li>The FPGA firmware waits until the arrival of the triggering condition noted above.</li>
+  <li>The FPGA firmware waits until the arrival of the trigger condition noted above.</li>
   <li>The FPGA firmware waits until the interleaved acquisition cycle 
 counter reaches the end of a cycle.&nbsp; This ensures that acquisition 
 always begins as the same point in the interleaved acquisition cycle.<br>
