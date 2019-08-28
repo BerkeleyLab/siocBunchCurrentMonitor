@@ -197,13 +197,13 @@ have adequate range to track the ALS storage ring RF.&nbsp; The <a href="#create
 <p><img src="LMX2594.png" alt="" style=" width: 1101px; height: 843px;"><br>
   <br>
 </p>
-<h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">Setting Network Parameters</h2>
+<h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;"><a name="SettjngNetworkParameters"></a>Setting Network Parameters</h2>
 <ol style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">
 <li>Depress the "Recovery" push button on the front panel while the 
 system is powering up or rebooting.&nbsp; This sets the IPv4 network 
 address to 192.168.1.128 and the Ethernet MAC address to AA:4C:42:4E:4C:01.<span class="Apple-converted-space">&nbsp;</span><br></li><li>Connect the user timing chassis to a 192.168.1.0/24 network and run the <a href="#scriptCONSOLE">console.py</a> script from a host on that same network.<br>
 </li>
-  <li>Use the <a href="#cmdMAC">mac</a> and/or <a href="#cmdNET">net</a> commands to set the ethernet and/or IPv4 addresses.</li>
+  <li>Use the <a href="#cmdMAC">mac</a> and/or <a href="#cmdNET">net</a> commands to set the Ethernet and/or IPv4 addresses.</li>
   <li>Reboot or power cycle the system.</li>
 </ol>
 <p><span style="font-family: -webkit-standard;">Alternatively, a 
@@ -216,24 +216,7 @@ the system through its USB console serial port (115200-8N1) to issue the
 <ul>
   <li>GPIO_LED_6 (DS12) — Event system 'Pulse Per Second' (Event 125)</li>
   <li>GPIO_LED_7 (DS11) — Event system 'Heartbeat' (Event 122)</li>
-</ul>
-<h2>PMOD 0 Connector (J48)</h2>
-<p>This connector is used for front-panel control and status:<br>
-</p>
-
-
-
-<ul>
-<li>Bit 0, Pin 1 — Input with pull-up resistor.&nbsp; Pull to ground (e.g. J48-9) at startup
- to force IP and ethernet MAC addresses to their 'recovery mode' values 
-(192.168.1.128/24 and AA:4C:42:4E:4C:01, respectively).</li>
-  <li>Bit 1, Pin 3 — Event system 'Heartbeat' marker output.<br>
-  </li>
-  
-</ul>
-
-
-<h2 style=" caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">Console Commands</h2>
+</ul><h2 style=" caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">Console Commands</h2>
 <p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: -webkit-standard; font-style: normal; font-variant-caps: normal; font-weight: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">The FPGA sends startup and diagnostic messages to its USB console serial port and to a UDP port accessible through the <a href="file:///Users/wenorum/xildev/src/siocbcm/documentation/Firmware.html#scriptCONSOLE">console.py</a> script.&nbsp; The serial port is run at 115200-8N1.&nbsp;<span class="Apple-converted-space"></span> Commands are entered using a simple
  command line interpreter.&nbsp; There is no command history and the 
 only editing available is the backspace or delete key which erases the 
@@ -357,6 +340,167 @@ resulting BOOT.bin file can be loaded into the ZCU111 flash memory using
 </p>
 <p><br>
 </p>
+<h2>Front Panel<br>
+</h2>
+<p>The ZCU111 PMOD1 connector connects to the front panel Display and Reset/Recovery push buttons and can be used to drive a 240×320 display equipped with a Sitronix ST7789V controller configured for 4-line serial operation.&nbsp; The connector pin assignments are shown in the following table.<br>
+</p>
+<table style="text-align: left; width: 500px; margin-left: 40px;" cellspacing="2" cellpadding="2" border="1">
+  <tbody>
+    <tr>
+      <td style="text-align: center;"><span style="font-weight: bold;">PMOD1</span><span style="font-weight: bold;"><br>
+        </span><span style="font-weight: bold;">Line</span><br>
+      </td>
+      <td style="vertical-align: middle; text-align: center;"><span style="font-weight: bold;">ST7789V</span><span style="font-weight: bold;"><br>
+        </span><span style="font-weight: bold;">Line</span><br>
+      </td>
+      <td style="vertical-align: middle; text-align: center;"><span style="font-weight: bold;">De</span><span style="font-weight: bold;">scrip</span><span style="font-weight: bold;">tion</span><br>
+      </td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">0<br>
+      </td>
+      <td style="text-align: center;"><span style="text-decoration:overline"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mtext>CS</mtext><mo>¯</mo></mover><annotation encoding="TeX">\overline{\text{CS}}</annotation></semantics></math></span> </td>
+      <td style="vertical-align: top;"><br>
+      </td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">1<br>
+      </td>
+      <td style="text-align: center;">SDA<br>
+      </td>
+      <td style="vertical-align: top;">Bidirectional.<br>
+      </td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">2<br>
+      </td>
+      <td style="text-align: center;">–<br>
+      </td>
+      <td style=" vertical-align: top;">Enable display backlight driver<br>
+      </td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">3<br>
+      </td>
+      <td style="text-align: center;">SCLK<br>
+      </td>
+      <td style="vertical-align: top;"><br>
+      </td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">4<br>
+      </td>
+      <td style="text-align: center;"><span style="text-decoration:overline"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mtext>RESET</mtext><mo>¯</mo></mover><annotation encoding="TeX">\overline{\text{RESET}}</annotation></semantics></math></span></td>
+      <td style="vertical-align: top;"><br>
+      </td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">5<br>
+      </td>
+      <td style="text-align: center;"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>D/</mtext><mover><mtext>C</mtext><mo>¯</mo></mover></mrow><annotation encoding="TeX">\text{D/}\overline{\text{C}}</annotation></semantics></math><br>
+      </td>
+      <td style="vertical-align: top;"><br>
+      </td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">6<br>
+      </td>
+      <td style="text-align: center;">–<br>
+      </td>
+      <td style="vertical-align: top;"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mtext>Reset/Recovery</mtext><mo>¯</mo></mover><annotation encoding="TeX">\overline{\text{Reset/Recovery}}</annotation></semantics></math> button (internal pull-up)<br>
+      </td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">7<br>
+      </td>
+      <td style="text-align: center;">–<br>
+      </td>
+      <td style="vertical-align: top;"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mtext>Display</mtext><mo>¯</mo></mover><annotation encoding="TeX">\overline{\text{Reset/Recovery}}</annotation></semantics></math> button (internal pull-up)</td>
+    </tr>
+  </tbody>
+</table>
+<p>The buttons should be momentary closure to ground.&nbsp; If the 
+Reset/Recovery button is held down at FPGA boot time the Ethernet MAC 
+and IP addresses are set to default values, as <a href="#SettjngNetworkParameters">described above.</a>&nbsp;&nbsp;&nbsp;
+ The FPGA 'GPIO_SW_W' push button has the same effect as the front 
+panel&nbsp; Reset/Recovery button.&nbsp; The Display button cycles 
+through the assorted display pages.&nbsp; If the display is showing a 
+warning message (black text on a yellow background) pressing and holding
+ the Display button for more than a second will clear the message and 
+restore normal display operation.&nbsp; The FPGA 'GPIO_SW_E' push button
+ has the same effect as the front panel Display button.<br>
+</p>
+<p>A typical display is shown below:<br>
+</p>
+<div style="margin-left: 40px;"><img src="screenGrab.png" alt="" style=" width: 322px; height: 243px;">
+  <br>
+
+  <br>
+</div>
+The time and date obtained from the timing system is shown at the left 
+side of&nbsp; the bottom line.&nbsp; The green heartbeat indicator at 
+the lower right corner flashes when a heartbeat event (event number 122)
+ is received from the timing system.&nbsp; If an interlock relay is 
+present its status is shown to the left of the heartbeat 
+indicator.&nbsp; The IP address of the monitor is shown at the left of 
+the second line from the bottom.&nbsp; If this text appears as black 
+text on a white background it indicates that the recovery mode address 
+is in use.&nbsp; The serial numbers of the FPGA board and the analog 
+front end board are shown at the right of the second line from the 
+bottom.&nbsp;&nbsp; The remainder of the display shows assorted system 
+status information.&nbsp; Each press of the Display button cycles to the
+ next screen of information.<br>
+<br>
+<h3>Interlock Indicator</h3>
+<p>As mentioned above, the status of the interlock relay, if present, is shown on the bottom line of the display.&nbsp; The indicator can take on the following values:<br>
+</p>
+<div style="margin-left: 40px;">
+  <table style=" text-align: left; width: 493px; height: 271px;" cellspacing="2" cellpadding="2" border="1">
+    <tbody>
+      <tr>
+        <th style=" vertical-align: middle; text-align: center;">Indicator<br>
+        </th>
+        <th style="vertical-align: middle; text-align: center;">Description<br>
+        </th>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Red open contact<br>
+        </td>
+        <td style="text-align: left;">Interlock relay is open.<br>
+        </td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Green closed contact<br>
+        </td>
+        <td style="text-align: left;">Interlock relay is closed.<br>
+        </td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Black rectangle<br>
+        </td>
+        <td style="text-align: left;">Interlock relay is not installed.<br>
+        </td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Red rectangle<br>
+        </td>
+        <td style="text-align: left;">Interlock relay has been requested to close, but has not done so.<br>
+        </td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Green rectangle</td>
+        <td style="text-align: left;">Interlock relay has been requested to open, but has not done so.</td>
+      </tr>
+      <tr>
+        <td style="text-align: left;">Orange rectangle<br>
+        </td>
+        <td style="text-align: left;">Interlock relay state is unknown (both open and closed readback are active)<br>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <br>
+</div>
 <dl>
 
 </dl>
