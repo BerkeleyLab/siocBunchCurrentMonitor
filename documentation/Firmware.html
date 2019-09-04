@@ -241,7 +241,9 @@ acquisition is triggered as the result of more than 1.6 seconds elapsing
  from the time the acquisition was armed.</li><li>Bit 4 &nbsp; — Enable messages related to I<sup>2</sup>C I/O transactions.<br>
 </li><li>Bit 5 &nbsp; — Enable messages related to flash memory I/O transactions.</li>
 <li>Bit 6 &nbsp; — Enable messages related to dynamic reconfiguration port (eye scan) transactions.</li>
-<li>Bit 12 — Produce a NETBPM portable pixmap image of the display screen.&nbsp; Takes a long time to send all the output to the console serial line!<br>
+<li>Bit 12 — Produce a NETBPM portable pixmap image of the display 
+screen.&nbsp; Takes a long time to send all the output to the console 
+serial line!<br>
 </li>
 <li>Bit 13 — Show all the RF synthesizer register contents.<br>
 </li>
@@ -347,7 +349,11 @@ resulting BOOT.bin file can be loaded into the ZCU111 flash memory using
 </p>
 <h2>Front Panel<br>
 </h2>
-<p>The ZCU111 PMOD1 connector connects to the front panel Display and Reset/Recovery push buttons and can be used to drive a 240×320 display equipped with a Sitronix ST7789V controller configured for 4-line serial operation.&nbsp; The connector pin assignments are shown in the following table.<br>
+<p>The ZCU111 PMOD1 connector connects to the front panel Display and 
+Reset/Recovery push buttons and can be used to drive a 240×320 display 
+equipped with a Sitronix ST7789V controller configured for 4-line serial
+ operation.&nbsp; The connector pin assignments are shown in the 
+following table.<br>
 </p>
 <table style="text-align: left; width: 500px; margin-left: 40px;" cellspacing="2" cellpadding="2" border="1">
   <tbody>
@@ -412,7 +418,7 @@ resulting BOOT.bin file can be loaded into the ZCU111 flash memory using
       </td>
       <td style="text-align: center;">–<br>
       </td>
-      <td style="vertical-align: top;"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mtext>Reset/Recovery</mtext><mo>¯</mo></mover><annotation encoding="TeX">\overline{\text{Reset/Recovery}}</annotation></semantics></math> button (internal pull-up)<br>
+      <td style="vertical-align: top;">Reset/Recovery button (on-board pull-up)<br>
       </td>
     </tr>
     <tr>
@@ -420,19 +426,19 @@ resulting BOOT.bin file can be loaded into the ZCU111 flash memory using
       </td>
       <td style="text-align: center;">–<br>
       </td>
-      <td style="vertical-align: top;"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mtext>Display</mtext><mo>¯</mo></mover><annotation encoding="TeX">\overline{\text{Reset/Recovery}}</annotation></semantics></math> button (internal pull-up)</td>
+      <td style="vertical-align: top;">Display button (on-board pull-up)</td>
     </tr>
   </tbody>
 </table>
-<p>The buttons should be momentary closure to ground.&nbsp; If the 
+<p>The buttons provide momentary closure to ground.&nbsp; If the 
 Reset/Recovery button is held down at FPGA boot time the Ethernet MAC 
 and IP addresses are set to default values, as <a href="#SettjngNetworkParameters">described above.</a>&nbsp;&nbsp;&nbsp;
- The FPGA 'GPIO_SW_W' push button has the same effect as the front 
-panel&nbsp; Reset/Recovery button.&nbsp; The Display button cycles 
+ The Display button cycles 
 through the assorted display pages.&nbsp; If the display is showing a 
 warning message (black text on a yellow background) pressing and holding
  the Display button for more than a second will clear the message and 
-restore normal display operation.&nbsp; The FPGA 'GPIO_SW_E' push button
+restore normal display operation.&nbsp; The FPGA 'GPIO_SW_W' push button has the same effect as the front 
+panel Reset/Recovery button and the FPGA 'GPIO_SW_E' push button
  has the same effect as the front panel Display button.<br>
 </p>
 <p>A typical display is shown below:<br>
@@ -456,7 +462,9 @@ status information.&nbsp; Each press of the Display button cycles to the
  next screen of information.<br>
 <br>
 <h3>Interlock Indicator</h3>
-<p>As mentioned above, the status of the interlock relay, if present, is shown on the bottom line of the display.&nbsp; The indicator can take on the following values:<br>
+<p>As mentioned above, the status of the interlock relay, if present, is
+ shown on the bottom line of the display.&nbsp; The indicator can take 
+on the following values:<br>
 </p>
 <div style="margin-left: 40px;">
   <table style=" text-align: left; width: 493px; height: 271px;" cellspacing="2" cellpadding="2" border="1">
