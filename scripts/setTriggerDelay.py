@@ -3,7 +3,7 @@
 #
 # Set trigger delay based on cam bucket signal
 #
-
+from __future__ import print_function
 from epics import PV
 import argparse
 import operator
@@ -22,28 +22,29 @@ parser.add_argument('-v', '--verbose', action='store_true', help='Show actions')
 args = parser.parse_args()
 if ((args.cam < FIRST_BUCKET_NUMBER) or \
     (args.cam >= FIRST_BUCKET_NUMBER + BUCKETS_PER_TURN)):
-    print >>sys.stderr, 'Cam bucket argument %s out of range [%d..%d].' % \
-     (args.cam, FIRST_BUCKET_NUMBER, FIRST_BUCKET_NUMBER + BUCKETS_PER_TURN - 1)
+    print('Cam bucket argument %s out of range [%d..%d].' % \
+     (args.cam,FIRST_BUCKET_NUMBER, FIRST_BUCKET_NUMBER + BUCKETS_PER_TURN - 1),
+     file=sys.stderr)
     sys.exit(1)
 ADC_LEN = SAMPLES_PER_BUCKET * BUCKETS_PER_TURN
 
 def getPV(suffix):
     pvName = args.prefix + suffix
     pv = PV(pvName)
-    if (args.verbose): print "Read %s" % (pvName)
+    if (args.verbose): print("Read %s" % (pvName))
     if (not pv):
-        print >>sys.stderr, 'Can\'t connect to "%s".\n' % (pvName)
+        print('Can\'t connect to "%s".\n' % (pvName), file=sys.stderr)
         sys.exit(1)
     pv.get_ctrlvars()
     if (pv.severity != 0):
-        print >>sys.stderr, 'Value of "%s" is questionable -- severity=%d.\n' % (pvName, pv.severity)
+        print('Value of "%s" is questionable -- severity=%d.\n' % (pvName, pv.severity), file=sys.stderr)
         sys.exit(1)
     return pv
     
 pvWF = getPV('ADC:Filtered')
 adc = pvWF.value
 if (len(adc) != ADC_LEN):
-    print >>sys.stderr, 'Waveform length is %d samples -- expected %d.' % (len(adc), ADC_LEN)
+    print('Waveform length is %d samples -- expected %d.' % (len(adc), ADC_LEN), file=sys.stderr)
     sys.exit(1)
 pvTriggerDelay = getPV('Trigger:Delay')
 dly = pvTriggerDelay.value
@@ -59,7 +60,7 @@ for i in range(1, SAMPLES_PER_BUCKET):
         final_index = check_index
         break
 if (final_index < 0):
-     print >>sys.stderr, "Can't find zero crossing after sample %d!" % max_index
+     print("Can't find zero crossing after sample %d!" % max_index, file=sys.stderr)
      sys.exit(1)
 
 # Determine sample index, which if placed first, would make the
@@ -70,17 +71,17 @@ first_index = (max_index - (SAMPLES_PER_BUCKET/4) + ADC_LEN) % ADC_LEN
 delayChange = (first_index + ADC_LEN - \
               ((args.cam - FIRST_BUCKET_NUMBER) * SAMPLES_PER_BUCKET)) % ADC_LEN
 newDelay = (dly + ADC_LEN - delayChange) % ADC_LEN
-print 'Trigger delay value %d' % (dly),
+print('Trigger delay value %d' % (dly),)
 if (delayChange == 0):
     if (args.update):
-        print 'already correct -- will not be updated.'
+        print('already correct -- will not be updated.')
     else:
-        print 'already correct.'
+        print('already correct.')
 elif (abs(delayChange) <= 2):
-    print 'should be %d -- close enough, no need to update.' % (newDelay)
+    print('should be %d -- close enough, no need to update.' % (newDelay))
 else:
-    print '%s be %d.' % ('will' if args.update else 'should', newDelay)
+    print('%s be %d.' % ('will' if args.update else 'should', newDelay))
     if (args.update):
         if (pvTriggerDelay.put(newDelay, wait=True) != 1):
-            print >>sys.stderr, 'Unable to write value to "%s".' % (pvTriggerDelay.pvname)
+            print('Unable to write value to "%s".' % (pvTriggerDelay.pvname), file=sys.stderr)
             sys.exit(2)
