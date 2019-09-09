@@ -257,9 +257,9 @@ current value is not available in which case the units are simply scaled
             ASYN<br>
             Subaddress<br>
           </th>
-          <td valign="middle" align="center"><b>FTVL</b><br>
+          <td align="center" valign="middle"><b>FTVL</b><br>
 </td>
-<td valign="middle" align="center"><b>NELM</b><br>
+<td align="center" valign="middle"><b>NELM</b><br>
 </td>
 <th style="vertical-align: middle; text-align: center;">Description<br>
           </th>
@@ -310,9 +310,9 @@ Set PINI="YES", DTYP=asynFloat64ArrayOut, INP="@asyn($(PORT) <span style="font-s
             ASYN<br>
             Subaddress<br>
           </th>
-          <td valign="middle" align="center"><b>FTVL</b><br>
+          <td align="center" valign="middle"><b>FTVL</b><br>
 </td>
-<td valign="middle" align="center"><b>NELM</b><br>
+<td align="center" valign="middle"><b>NELM</b><br>
 </td>
 <th style="vertical-align: middle; text-align: center;">Description<br>
           </th>
@@ -505,9 +505,9 @@ above.&nbsp; If no new data are ready no transfer takes place and the
  input waveform records are left unmodified.&nbsp; Typically configured with SCAN=".2 second".</td>
 </tr>
 <tr>
-          <td valign="middle" align="center">Cmd<i>x</i>RetryCount<br>
+          <td align="center" valign="middle">Cmd<i>x</i>RetryCount<br>
           </td>
-          <td valign="middle" align="center">0xF00<i>x</i><br>
+          <td align="center" valign="middle">0xF00<i>x</i><br>
           </td>
           <td valign="middle">Number of commands sent to the bunch current monitor that were acknowledged after <i>x</i> retries, where <i>x</i> ranges from 0 to 4, inclusive.&nbsp; Typically configured with SCAN="10 second".
 </td>
@@ -1091,7 +1091,14 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   </td>
   <td style="text-align: center;">longin<br>
   </td>
-  <td style="vertical-align: top;">Bitmap with two bits per ADC channel.&nbsp; The lower bit in each pair is set when the corresponding ADC channel is in an over range (clipping) state.&nbsp; The upper bit in each pair is set when the corresponding ADC channel is in an over voltage state.&nbsp; The two least significant bits correspond to the first ADC channel.&nbsp; Over voltage conditions should be avoided since they they are an indication that the signal at the ADC input is nearing, or at, a level which could damage the chip.<br>
+  <td style="vertical-align: top;">Bitmap with two bits per ADC 
+channel.&nbsp; The lower bit in each pair is set when the corresponding 
+ADC channel is in an over range (clipping) state.&nbsp; The upper bit in
+ each pair is set when the corresponding ADC channel is in an over 
+voltage state.&nbsp; The two least significant bits correspond to the 
+first ADC channel.&nbsp; Over voltage conditions should be avoided since
+ they they are an indication that the signal at the ADC input is 
+nearing, or at, a level which could damage the chip.<br>
   </td>
 </tr>
 
