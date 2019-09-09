@@ -60,6 +60,5 @@ while (True):
         if (c == '\003'):
             termios.tcsetattr(fd, termios.TCSADRAIN, ttySettings)
             sys.exit(0)
-    c = c.encode('utf-8')
-    consoleSock.sendto(c, (address, consolePort))
+    consoleSock.sendto(c.encode('utf-8'), (address, consolePort))
     forceFlush = True
