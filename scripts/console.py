@@ -21,14 +21,14 @@ consolePort = 50004
 
 consoleSock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 consoleSock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-consoleSock.sendto(chr(1), (address, consolePort))
+consoleSock.sendto(bytes([1]), (address, consolePort))
 
 forceFlush = True
 def fetchFromFPGA():
     global forceFlush
     while (True): 
         flush = False
-        msg = consoleSock.recv(2048)
+        msg = consoleSock.recv(2048).decode('utf-8')
         sys.stdout.write(msg)
         if (forceFlush):
             forceFlush = False
@@ -60,5 +60,6 @@ while (True):
         if (c == '\003'):
             termios.tcsetattr(fd, termios.TCSADRAIN, ttySettings)
             sys.exit(0)
+    c = c.encode('utf-8')
     consoleSock.sendto(c, (address, consolePort))
     forceFlush = True
