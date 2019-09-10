@@ -164,8 +164,25 @@ Signals from multiple turns are interleaved resulting in an
 </blockquote>Changes to the above values require reconfiguring the 
 LMK04208 jitter cleaner and the LMX2594 RF synthesizer chips as well as 
 the RF data converter (usp_rf_data_converter) and MMCM (adcClk_MMCM) 
-block design components.&nbsp; The clock constraints in 
-BunchCurrentMonitorTop.xdc are good for sampling frequencies up to 3.8 GHz.<br>
+block design components and the GTY receiver settings as described in the following steps.&nbsp; The clock constraints in 
+BunchCurrentMonitorTop.xdc are good for sampling frequencies up to 3.8 GHz. <br>
+<ol>
+  <li>Choose the event system bit rate.</li>
+  <li>Run the 
+BunchCurrentMonitor/BunchCurrentMonitor.sdk/BunchCurrentMonitor/scripts/checkInterleave.py
+ script and pick an appropriate ADC sampling frequency.&nbsp; Running 
+the output of the script through ’sort -n’ puts things into a nice 
+order.&nbsp; The maximum number of ADC samples per turn is 2^17.</li>
+  <li>Use the Vivado block diagram editor to configure RF ADC and MMCM to match the chosen event link and ADC sampling rates.</li>
+  <li>Use the Vivado transceiver wizard to configure the GTY to match the chosen event link rate.<br>
+  </li>
+  <li>Run TICSPRO to set lmx2594.tcs&nbsp; to match the timing and acquisition settings.</li>
+  <li>Run the createRFCLKheader.sh&nbsp; script to convert lmx2594.tcs to lmx2594.h.</li>
+  <li>If using EDM, edit BCM_RawData.edl and set the X axis label to match the time per interleaved sample.</li>
+  <li>Build the project firmware and software<br>
+  </li>
+</ol>
+
 <blockquote>
 </blockquote>
 
