@@ -172,13 +172,13 @@ BunchCurrentMonitorTop.xdc are good for sampling frequencies up to 3.8 GHz. <br>
 BunchCurrentMonitor/BunchCurrentMonitor.sdk/BunchCurrentMonitor/scripts/checkInterleave.py
  script and pick an appropriate ADC sampling frequency.&nbsp; Running 
 the output of the script through ’sort -n’ puts things into a nice 
-order.&nbsp; The maximum number of ADC samples per turn is 2<sup>17</sup>.</li>
+order.&nbsp; The maximum number of ADC samples per turn is 131072.</li>
   <li>Use the Vivado block diagram editor to configure RF ADC and MMCM to match the chosen event link and ADC sampling rates.</li>
   <li>Use the Vivado transceiver wizard to configure the GTY to match the chosen event link rate.<br>
   </li>
   <li>Run TICSPRO to set lmx2594.tcs&nbsp; to match the timing and acquisition settings.</li>
   <li>Run the createRFCLKheader.sh&nbsp; script to convert lmx2594.tcs to lmx2594.h.</li>
-  <li>If using EDM, edit BCM_RawData.edl and set the X axis label to match the time per interleaved sample.</li>
+  <li>If using EDM, edit BCM_RawData.edl and set the X axis label to the time per interleaved sample (T<sub>eff</sub>).</li>
   <li>Build the project firmware and software<br>
   </li>
 </ol>
