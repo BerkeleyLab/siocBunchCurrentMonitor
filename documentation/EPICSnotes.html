@@ -30,7 +30,7 @@ bunch current monitor hardware and are the time at which the acquisition
  operation began, as triggered by the arrival of event 70, "Post SR 
 Injection Continuous".<br>
     <br>
-    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" cellspacing="2" cellpadding="2" border="1">
+    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" border="1" cellspacing="2" cellpadding="2">
       <tbody>
         <tr>
           <td style="text-align: center;"><span style="font-weight:
@@ -175,7 +175,7 @@ SR Injection", before the event 70 that triggered the acquisition.<br>
 As part of waveform processing some scalar ai records (DTYP=asynFloat64) are also updated:<br>
 
     
-<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" cellspacing="2" cellpadding="2" border="1">
+<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" border="1" cellspacing="2" cellpadding="2">
 
       <tbody>
         <tr>
@@ -245,7 +245,7 @@ current value is not available in which case the units are simply scaled
     <br>
 
     
-<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" cellspacing="2" cellpadding="2" border="1">
+<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" border="1" cellspacing="2" cellpadding="2">
 
       <tbody>
         <tr>
@@ -257,9 +257,9 @@ current value is not available in which case the units are simply scaled
             ASYN<br>
             Subaddress<br>
           </th>
-          <td align="center" valign="middle"><b>FTVL</b><br>
+          <td valign="middle" align="center"><b>FTVL</b><br>
 </td>
-<td align="center" valign="middle"><b>NELM</b><br>
+<td valign="middle" align="center"><b>NELM</b><br>
 </td>
 <th style="vertical-align: middle; text-align: center;">Description<br>
           </th>
@@ -297,7 +297,7 @@ Set PINI="YES", DTYP=asynFloat64ArrayOut, INP="@asyn($(PORT) <span style="font-s
 
 
     
-<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" cellspacing="2" cellpadding="2" border="1">
+<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" border="1" cellspacing="2" cellpadding="2">
 
 
       <tbody>
@@ -310,9 +310,9 @@ Set PINI="YES", DTYP=asynFloat64ArrayOut, INP="@asyn($(PORT) <span style="font-s
             ASYN<br>
             Subaddress<br>
           </th>
-          <td align="center" valign="middle"><b>FTVL</b><br>
+          <td valign="middle" align="center"><b>FTVL</b><br>
 </td>
-<td align="center" valign="middle"><b>NELM</b><br>
+<td valign="middle" align="center"><b>NELM</b><br>
 </td>
 <th style="vertical-align: middle; text-align: center;">Description<br>
           </th>
@@ -362,7 +362,7 @@ startups.<br>
 
 
     
-<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" cellspacing="2" cellpadding="2" border="1">
+<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" border="1" cellspacing="2" cellpadding="2">
 
 
 
@@ -428,7 +428,7 @@ startups.<br>
       italic;">xxx</span> is a numeric value as described in the
     following table.<span style="font-style: italic;"></span><br>
     <br>
-    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" cellspacing="2" cellpadding="2" border="1">
+    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" border="1" cellspacing="2" cellpadding="2">
       <tbody>
         <tr>
           <td style="text-align: center;"><span style="font-weight:
@@ -481,7 +481,7 @@ startups.<br>
       italic;">xxx</span> is a numeric value as described in the
     following table.<br>
     &nbsp; <br>
-    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" cellspacing="2" cellpadding="2" border="1">
+    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" border="1" cellspacing="2" cellpadding="2">
       <tbody>
         <tr>
           <td style="text-align: center;"><span style="font-weight:
@@ -505,9 +505,9 @@ above.&nbsp; If no new data are ready no transfer takes place and the
  input waveform records are left unmodified.&nbsp; Typically configured with SCAN=".2 second".</td>
 </tr>
 <tr>
-          <td align="center" valign="middle">Cmd<i>x</i>RetryCount<br>
+          <td valign="middle" align="center">Cmd<i>x</i>RetryCount<br>
           </td>
-          <td align="center" valign="middle">0xF00<i>x</i><br>
+          <td valign="middle" align="center">0xF00<i>x</i><br>
           </td>
           <td valign="middle">Number of commands sent to the bunch current monitor that were acknowledged after <i>x</i> retries, where <i>x</i> ranges from 0 to 4, inclusive.&nbsp; Typically configured with SCAN="10 second".
 </td>
@@ -545,7 +545,7 @@ Set DTYP=asynInt32 and OUT="@asyn($(PORT) <span style="font-style: italic;">xxx<
 <br>
 
     
-<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" cellspacing="2" cellpadding="2" border="1">
+<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" border="1" cellspacing="2" cellpadding="2">
 
       <tbody>
         <tr>
@@ -601,8 +601,8 @@ FPGA whenever the record is processed.<br>
   </td>
   <td style="text-align: center;">longout<br>
   </td>
-  <td style="text-align: left;">Set number of event receive clocks per turn.&nbsp; The value written to the record is unimportant.&nbsp;
- The configuration value, as specified in config.h, is sent to the 
+  <td style="text-align: left;">Set number of event receive clocks per turn.&nbsp;
+ The configuration value, as specified in the IOC startup script, is sent to the 
 FPGA whenever the record is processed.</td>
 </tr>
 <tr>
@@ -613,7 +613,7 @@ FPGA whenever the record is processed.</td>
   <td style="text-align: center;">longout<br>
   </td>
   <td style="text-align: left;">Set the timing system event to trigger an acquisition.&nbsp; The value written to the record is unimportant.&nbsp;
- The configuration value, as specified in config.h, is sent to the 
+ The configuration value, as specified in the IOC startup script is sent to the 
 FPGA whenever the record is processed.</td>
 </tr>
 <tr>
@@ -626,7 +626,7 @@ FPGA whenever the record is processed.</td>
   <td style="text-align: left;">Set the timing system event that 
 indiates that the subsequent acquisition trigger event follows an 
 injection.&nbsp; The value written to the record is unimportant.&nbsp;
- The configuration value, as specified in config.h, is sent to the 
+ The configuration value, as specified in the IOC startup script, is sent to the 
 FPGA whenever the record is processed.</td>
 </tr>
 <tr>
@@ -725,7 +725,7 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
       italic;">xxx</span> is a numeric value&nbsp; as described in the
     following table.<span style="font-style: italic;"></span>&nbsp; Records are processed by $(P)$(R)sysmonTrig_ processing.&nbsp; All temperatures are in degrees Celsius.<br>
     <span style="font-weight: bold;"></span><br>
-    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" cellspacing="2" cellpadding="2" border="1">
+    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" border="1" cellspacing="2" cellpadding="2">
       <tbody>
         <tr>
           <td style="text-align: center;"><span style="font-weight:
@@ -1116,7 +1116,7 @@ per-bunch charges.&nbsp; OMSL="closed_loop", DOL="SR:DCCT NPP MS".&nbsp;
  The engineering units are mA and the value is scaled by a factor of 10<sup>6</sup> to provide an RVAL with sufficient resolution.<br>
 <br>
     <h2>String Input Records</h2>
-<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" cellspacing="2" cellpadding="2" border="1">
+<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" border="1" cellspacing="2" cellpadding="2">
 <tbody><tr><td style="text-align: center;"><span style="font-weight:
               bold;">Name</span><br>
           </td><th style="text-align: center;">DTYP<br>
