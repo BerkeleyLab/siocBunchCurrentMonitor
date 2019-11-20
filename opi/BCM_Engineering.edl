@@ -1395,7 +1395,7 @@ x 457
 y 199
 w 92
 h 16
-controlPv "$(P)$(R)sysrefSync_"
+controlPv "$(P)$(R)sysrefSync"
 format "hex"
 font "helvetica-medium-r-14.0"
 fontAlign "right"
