@@ -469,9 +469,8 @@
       word-spacing: 0px; -webkit-text-size-adjust: auto;
       -webkit-text-stroke-width: 0px; text-decoration: none;">The FPGA
       firmware, bootstrap loader and executable image are stored in a
-      single file in flash memory.&nbsp; This file, with name
-      'BOOT.bin', can be uploaded to, or downloaded from, the flash
-      memory using the TFTP server in the FPGA application. <br>
+      single file on the micro SD card.&nbsp; This file, with name
+      'BOOT.bin', can be uploaded to, or downloaded from, the card using the TFTP server in the FPGA application. <br>
     </p>
     <p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0);
       font-family: -webkit-standard; font-style: normal;
@@ -481,7 +480,7 @@
       word-spacing: 0px; -webkit-text-size-adjust: auto;
       -webkit-text-stroke-width: 0px; text-decoration: none;"><span class="Apple-converted-space"></span><span class="Apple-converted-space"></span>A snapshot of the front
       panel screen can be obtained by downloading the file 'SCREEN.ppm'
-      from the FPGA.<br>
+      from the FPGA.&nbsp; Fetching the image from the display takes over a second during which time other operations, such as communication with the IOC are suspended.<br>
     </p>
     <p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0);
       font-family: -webkit-standard; font-style: normal;
@@ -493,11 +492,7 @@
       transfers must be performed in 'octet' (binary) mode.&nbsp; The
       TFTP server is limited to a single active transfer at a
       time.&nbsp; Don't attempt simultaneous transfers from multiple
-      clients.&nbsp; File name comparison in the FPGA ignores case and
-      any characters after the initial part of the name. For example,
-      the bootstrap file can be uploaded or downloaded as<span class="Apple-converted-space"> </span>'BOOT‑2018‑09‑21.bin'
-      just as well as 'BOOT.bin'.
-    </p>
+      clients.</p>
     <h2>Creating and Updating Flash Memory Bootable Image</h2>
     <p>In XSDK click on "Xilinx" -&gt; "Create Boot Image".&nbsp; In the
       screen that pops up select "Import from existing BIF file" then
