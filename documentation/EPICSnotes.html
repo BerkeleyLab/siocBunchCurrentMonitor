@@ -7,8 +7,13 @@
   </head>
   <body>
     <h1>Introduction</h1>
-    This support module provides ASYN drivers to control and acquire data from the ALS bunch current monitor.<span style="font-weight: bold;"></span>&nbsp; The module consists of C
-    source, a database and engineering screens.&nbsp; <br>
+    This support module provides ASYN drivers to control and acquire data from the ALS bunch current monitor.<span style="font-weight: bold;"></span>&nbsp;
+ The module consists of C
+    source, a database and engineering screens.&nbsp; The monitor is 
+based on the high speed digitizer platform and shares much of its 
+firmware and software with the high speed digitizer application.&nbsp; 
+The following documentation describes only the records unique the the 
+bunch current monitor.&nbsp; Other records are as described in the high speed digitizer documentation<br>
     <p></p><h1>Database Development</h1>
     <p>The example application distributed with this support module
       comes with a database containing all the following records and EDM
@@ -339,78 +344,6 @@ Set PINI="YES", DTYP=asynFloat64ArrayOut, INP="@asyn($(PORT) <span style="font-s
 
 
     <br>
-The LMX2594 frequency synthesizers which provide the RF ADC clock are 
-set to values appropriate for the Advanced Light Source storage 
-ring.&nbsp; Other sites can use the two records described in the 
-following table to set synthesizer register contents to values 
-appropriate for their installation.&nbsp; Set FTVL="LONG", NELM="113", 
-INP="@asyn($(PORT) <span style="font-style: italic;">xxx</span>)", where <span style="font-style: italic;"></span> $(PORT) expands to the port
-    name in the bunchCurrentMonitorConfigure command and <span style="font-style:
-      italic;">xxx</span> is the numeric value&nbsp; shown in the
-    following table.&nbsp; A <a href="Firmware.html#lmx2594">script</a> 
-is provided which can write the registers based on the values read from a
- TICS Pro file.&nbsp; The same script can also print the current 
-register values.&nbsp; Typically the script would be run once to set the
- registers to the values provided by TICS Pro and then use the EPICS 
-autosave/restore facility to load the registers on subsequent FPGA 
-startups.<br>
-
-
-
-    <br>
-
-
-
-    
-<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" border="1" cellspacing="2" cellpadding="2">
-
-
-
-      <tbody>
-        <tr>
-          <td style="text-align: center;"><span style="font-weight:
-              bold;">Name</span><br>
-          </td>
-          <th style="text-align: center;">
-            
-            ASYN<br>
-            Subaddress<br>
-          </th>
-          <td style="text-align: center;"><b>DTYP</b></td>
-
-
-<th style="text-align: center;">Description<br>
-          </th>
-        </tr>
-        
-
-<tr>
-  <td style="text-align: center;">RF_ADC_CLK<br>
-  </td>
-  <td style="text-align: center;">0x4000<br>
-  </td>
-  <td style="text-align: center;">asynInt32ArrayOut</td>
-
-  
-  <td style="text-align: left;">The value to write to the LMX2594 registers in the order set by the Texas Instruments TICS Pro application.<br>
-  </td>
-</tr><tr>
-    <td style="text-align: center;">RF_ADC_CLK_rbk</td>
-    <td style="text-align: center;">0x4100</td>
-    <td style="text-align: center;">asynInt32ArrayIn</td>
-    <td style="text-align: left;">The contents of the LMX2594 registers.<br>
-    </td>
-  </tr>
-
-
-
-      </tbody>
-    
-</table>
-
-
-
-    <br>
 
 
     
@@ -442,18 +375,6 @@ startups.<br>
         </tr>
         
         <tr>
-          <td style="text-align: center;">ADC_<span style="font-style: italic;">x</span>:clipping<br>
-          </td>
-          <td style="text-align: center;">0xF30<span style="font-style: italic;">x</span><br>
-</td>
-          <td style="text-align: left;">Set when ADC <span style="font-style: italic;">x</span> reports a clipping condition.<br>
-          </td>
-        </tr><tr>
-  <td style="text-align: center;">ADC_<span style="font-style: italic;">x</span>:overVoltage</td>
-  <td style="text-align: center;">0xF40<span style="font-style: italic;">x</span></td>
-  <td style="text-align: left;">Set when ADC <span style="font-style: italic;">x</span> reports an over voltage condition.&nbsp; This is an indication that input levels are at or near values that may damage the ADC.<br>
-  </td>
-</tr><tr>
   <td style="text-align: center;">triggered<br>
   </td>
   <td style="text-align: center;">0xF600<br>
@@ -504,34 +425,8 @@ startups.<br>
 above.&nbsp; If no new data are ready no transfer takes place and the
  input waveform records are left unmodified.&nbsp; Typically configured with SCAN=".2 second".</td>
 </tr>
-<tr>
-          <td valign="middle" align="center">Cmd<i>x</i>RetryCount<br>
-          </td>
-          <td valign="middle" align="center">0xF00<i>x</i><br>
-          </td>
-          <td valign="middle">Number of commands sent to the bunch current monitor that were acknowledged after <i>x</i> retries, where <i>x</i> ranges from 0 to 4, inclusive.&nbsp; Typically configured with SCAN="10 second".
-</td>
-        </tr>
-        <tr>
-          <td style="text-align: center;"><span style="font-style:
-              italic;"><span style="font-style: italic;"></span></span>CmdFailedCount<span style="font-style: italic;"></span><br>
-          </td>
-          <td style="text-align: center;">0xF005<span style="font-style:
-              italic;"></span><br>
-          </td>
-          <td style="text-align: left;">Number of commands sent to the 
-bunch current monitor that were never acknowledged.&nbsp; Typically 
-configured with SCAN="10 second".
-          </td>
-        </tr><tr>
-  <td style="text-align: center;">sysmonTrig_</td>
-  <td style="text-align: center;">0x2000</td>
-  <td style="text-align: left; vertical-align: middle;">Processing this record 
-initiates a readback of bunch current monitor hardware status, temperatures, 
-voltages and currents. The values read are pushed to several other 
-SCAN="I/O Intr" records.&nbsp; Typically configured with SCAN="2 second", PINI=YES.<br>
-  </td>
-</tr>
+
+        
 
       </tbody>
     </table>
@@ -574,7 +469,7 @@ Set DTYP=asynInt32 and OUT="@asyn($(PORT) <span style="font-style: italic;">xxx<
 <tr>
   <td style="text-align: center;">acq:SampleCount<br>
   </td>
-  <td style="text-align: center;">0x1001<br>
+  <td style="text-align: center;">0x1010<br>
   </td>
   <td style="text-align: center;">longout<br>
   </td>
@@ -587,28 +482,18 @@ FPGA whenever the record is processed.<br>
 <tr>
   <td style="text-align: center;">acq:PassCount<br>
   </td>
-  <td style="text-align: center;">0x1002<br>
+  <td style="text-align: center;">0x1011<br>
   </td>
   <td style="text-align: center;">longout<br>
   </td>
   <td style="text-align: left;">Set the number of passes over which to acquire and average data.<br>
   </td>
 </tr>
-<tr>
-  <td style="text-align: center;">acq:EVRperTurn<br>
-  </td>
-  <td style="text-align: center;">0x1003<br>
-  </td>
-  <td style="text-align: center;">longout<br>
-  </td>
-  <td style="text-align: left;">Set number of event receive clocks per turn.&nbsp;
- The configuration value, as specified in the IOC startup script, is sent to the 
-FPGA whenever the record is processed.</td>
-</tr>
+
 <tr>
   <td style="text-align: center;">acq:TriggerEvent<br>
   </td>
-  <td style="text-align: center;">0x1004<br>
+  <td style="text-align: center;">0x1012<br>
   </td>
   <td style="text-align: center;">longout<br>
   </td>
@@ -619,7 +504,7 @@ FPGA whenever the record is processed.</td>
 <tr>
   <td style="text-align: center;">acq:InjectionEvent<br>
   </td>
-  <td style="text-align: center;">0x1005<br>
+  <td style="text-align: center;">0x1013<br>
   </td>
   <td style="text-align: center;">longout<br>
   </td>
@@ -693,427 +578,14 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
     <td style="text-align: center;">longout</td>
 <td style="text-align: left;">Sample values less than this fraction (in parts per million) of the peak ADC reading will be ignored.<br>
     </td>
-  </tr><tr>
-  <td style="text-align: center;">acq:data:chabn<br>
-  </td>
-  <td style="text-align: center;">0x1100<br>
-  </td>
-  <td style="text-align: center;">mbbo<br>
-  </td>
-  <td style="text-align: left;">Choose the ADC from which the <a href="#data:raw">ADC</a> waveform values will be obtained.<br>
-  </td>
-</tr>
-<tr>
-  <td style="text-align: center;">acq:trig:chan<br>
-  </td>
-  <td style="text-align: center;">0x1101<br>
-  </td>
-  <td style="text-align: center;">mbbo<br>
-  </td>
-  <td style="text-align: left;">Choose the ADC from which the <a href="#trig:raw">Trigger</a> waveform values will be obtained.</td>
-</tr>
+  </tr>
+
 
 
       </tbody>
 </table>
 
-    <br>
-<h2>System Monitor Input Records<br>
-    </h2>
-    Set SCAN="I/O Intr", DTYP=asynInt32 and INP="@asyn($(PORT) <i>xxx</i>)", where <span style="font-style: italic;"></span> $(PORT) expands to the port
-    name in the bunchCurrentMonitorConfigure command and <span style="font-style:
-      italic;">xxx</span> is a numeric value&nbsp; as described in the
-    following table.<span style="font-style: italic;"></span>&nbsp; Records are processed by $(P)$(R)sysmonTrig_ processing.&nbsp; All temperatures are in degrees Celsius.<br>
-    <span style="font-weight: bold;"></span><br>
-    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" border="1" cellspacing="2" cellpadding="2">
-      <tbody>
-        <tr>
-          <td style="text-align: center;"><span style="font-weight:
-              bold;">Name</span><br>
-          </td>
-          <th style="text-align: center;">ASYN<br>
-            Subaddress<br>
-          </th>
-          <td style="vertical-align: middle; text-align: center;"><span style="font-weight: bold;">Record</span><span style="font-weight: bold;"><br>
-  </span><span style="font-weight: bold;">Type</span><br>
-</td>
-<th style="vertical-align: middle; text-align: center;">Description<br>
-          </th>
-        </tr>
-        <tr>
-  <td style="text-align: center;">VccINT:V
-  </td>
-  <td style="text-align: center;">0x2102<br>
-  </td>
-  <td style="text-align: center;">ai<br>
-</td>
-<td style="text-align: left;">FPGA Vcc INT supply voltage.<br>
-</td>
-</tr>
-<tr>
-          <td style="text-align: center;">VccINT:I
-  
-          </td>
-          <td style="text-align: center;">0x2402<br>
-          </td>
-          <td style="text-align: center;">ai</td>
-<td style="text-align: left;">FPGA Vcc INT supply current.
-          </td>
-        </tr>
-        <tr>
-          <td style="text-align: center;">VccINT_IO:V<br>
-          </td>
-          <td style="text-align: center;">0x2103</td>
-          <td style="text-align: center;">ai</td>
-<td style="text-align: left;">FPGA Vcc INT I/O BRAM supply voltage.<br>
-          </td>
-        </tr>
-        <tr>
-          <td style="text-align: center;">VccINT_IO:I
-          </td>
-          <td style="text-align: center;">0x2403
-          </td>
-          <td style="text-align: center;">ai</td>
-<td style="text-align: left;">FPGA Vcc INT I/O BRAM supply current.
-          </td>
-        </tr>
-        <tr>
-          <td style="text-align: center;">Vcc1V8:V<br>
-</td>
-          <td style="text-align: center;">0x2104 </td>
-          <td style="text-align: center;">ai</td>
-<td style="text-align: left;">FPGA 1.8V supply voltage<span style="font-style: italic;"></span>.
-          </td>
-        </tr>
-        <tr>
-          <td style="text-align: center;">Vcc1V8:I</td>
-          <td style="text-align: center;">0x2404</td>
-          <td style="text-align: center;">ai</td>
-<td style="text-align: left;">FPGA 1.8V supply current.
-          
-</td>
-        </tr>
-        <tr>
-          <td style="text-align: center;">Vcc1V2:V</td>
-          <td style="text-align: center;">0x2105</td>
-          <td style="text-align: center;">ai</td>
-<td style="text-align: left;">FPGA 1.2V supply voltage<span style="font-style: italic;"></span>.
-          
-          </td>
-        </tr>
-        <tr>
-          <td style="text-align: center;">Vcc1V2:I</td>
-          <td style="text-align: center;">0x2405</td>
-          <td style="text-align: center;">ai</td>
-<td style="text-align: left;">FPGA 1.2V supply current.
-          
-</td>
-        </tr><tr>
-  <td style="text-align: center;">FMCVadj:V
-  </td>
-  <td style="text-align: center;">0x2106
-  </td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">FMC Vadj supply voltage<span style="font-style: italic;"></span>.
-          
-          
-  </td>
-</tr>
-<tr>
-  <td style="text-align: center;">FMCVadj:I</td>
-  <td style="text-align: center;">0x2406
-  </td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">FMC Vadj supply current.
-          
-          
-  </td>
-</tr>
-<tr>
-  <td style="text-align: center;">MGTAvcc:V
-  
-  </td>
-  <td style="text-align: center;">0x2107
-  </td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">MGT analog Vcc voltage<span style="font-style: italic;"></span>.
-          
-          
-  
-  </td>
-</tr>
-<tr>
-  <td style="text-align: center;">MGTAVcc:I
-  
-  </td>
-  <td style="text-align: center;">0x2407</td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">MGT analog Vcc current.
-          
-          
-  
-  
-  </td>
-</tr>
-<tr>
-  <td style="text-align: center;">MGT1V2:V</td>
-  <td style="text-align: center;">0x2108
-  </td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">MGT 1.2V supply voltage<span style="font-style: italic;"></span>.
-          
-          
-  </td>
-</tr>
-<tr>
-  <td style="text-align: center;">MGT1V2:I
-  </td>
-  <td style="text-align: center;">0x2408
-  </td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">MGT 1.2V supply current.
-          
-          
-  </td>
-</tr>
-<tr>
-  <td style="text-align: center;">MGT1V8:V
-  </td>
-  <td style="text-align: center;">0x2109
-  </td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">MGT 1.8V supply voltage<span style="font-style: italic;"></span>.
-          
-          
-  
-  </td>
-</tr>
-<tr>
-  <td style="text-align: center;">MGT1V8:I
-  
-  </td>
-  <td style="text-align: center;">0x2409
-  </td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">MGT 1.8V supply current<span style="font-style: italic;"></span>.
-          
-          
-  
-  </td>
-</tr>
-<tr>
-  <td style="text-align: center;">VccINT_RF:V
-  </td>
-  <td style="text-align: center;">0x210A
-  </td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">RF section Vcc INT supply voltage.<br>
-</td>
-</tr>
-<tr>
-  <td style="text-align: center;">VccINT_RF:V
-  </td>
-  <td style="text-align: center;">0x240A
-  </td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">RF section Vcc INT supply current.</td>
-</tr>
-<tr>
-  <td style="text-align: center;">DAC_AVtt:V<br>
-  </td>
-  <td style="text-align: center;">0x210B
-  </td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">DAC analog Vtt supply voltage.<br>
-  </td>
-</tr>
-<tr>
-  <td style="text-align: center;">DAC_AVtt:I</td>
-  <td style="text-align: center;">0x240B
-  </td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">DAC analog Vtt supply current.</td>
-</tr>
-<tr>
-  <td style="text-align: center;">DAC_AVccAUX:V</td>
-  <td style="text-align: center;">0x210C
-  
-  </td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">DAC analog auxiliary Vcc supply voltage.<br>
-</td>
-</tr>
-<tr>
-  <td style="text-align: center;">DAC_AVccAUX:I</td>
-  <td style="text-align: center;">0x240C
-  </td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">DAC analog auxiliary Vcc supply current.</td>
-</tr>
-<tr>
-  <td style="text-align: center;">ADC_AVcc:V<br>
-  </td>
-  <td style="text-align: center;">0x210D
-  
-  </td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">ADC analog Vcc supply voltage.<br>
-  </td>
-</tr>
-<tr>
-  <td style="text-align: center;">ADC_AVcc:I
-  </td>
-  <td style="text-align: center;">0x240D
-  </td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">ADC analog Vcc supply current.
-  </td>
-</tr><tr>
-<td style=" text-align: center; vertical-align: middle;">ADC_AVccAUX:V<br>
-  </td><td style="text-align: center;">0x210E
-  
-  </td><td style="text-align: center;">ai</td>
-<td style="text-align: left;">ADC auxiliary analog Vcc supply voltage.
-  </td></tr>
-<tr>
-  <td style="text-align: center;">ADC_AVccAUX:I</td>
-  <td style="text-align: center;">0x240E</td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">ADC auxiliary analog Vcc supply current.
-  
-  </td>
-</tr><tr>
-  <td style="text-align: center;">DAC_AVcc:V</td>
-  <td style="text-align: center;">0x210F
-  
-  </td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">DAC analog Vcc supply voltage.</td>
-</tr>
-<tr>
-  <td style="text-align: center;">DAC_AVcc:I</td>
-  <td style="text-align: center;">0x240F</td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">DAC analog Vcc supply current.</td>
-</tr>
-<tr>
-  <td style="text-align: center;">Board12V:V<br>
-  </td>
-  <td style="text-align: center;">0x2110<br>
-  </td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">Board raw 12V supply voltage.<br>
-  </td>
-</tr>
-<tr>
-  <td style="text-align: center;">Util3V3:V<br>
-  </td>
-  <td style="text-align: center;">0x2111<br>
-  </td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">Utility 3.3V supply voltage.<br>
-  </td>
-</tr>
-<tr>
-  <td style="text-align: center;">Util3V3:I</td>
-  <td style="text-align: center;">0x2211</td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">Utility 3.3V supply current.</td>
-</tr>
-<tr>
-  <td style="text-align: center;">PL:temp<br>
-  </td>
-  <td style="text-align: center;">0x2112<br>
-  </td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">FPGA programmable logic temperature.<br>
-  </td>
-</tr>
-<tr>
-  <td style="text-align: center;">PL:temp</td>
-  <td style="text-align: center;">0x2212
-  
-  </td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">FPGA processing system temperature.</td>
-</tr>
-<tr>
-  <td style="text-align: center;">ADC_AXI_CLK<br>
-  </td>
-  <td style="text-align: center;">0x2013</td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">ADC AXI clock frequency (ADC sampling clock frequency / 8).<br>
-  </td>
-</tr>
-<tr>
-  <td style="text-align: center;">evrStatus<br>
-  </td>
-  <td style="text-align: center;">0x2114<br>
-  </td>
-  <td style="text-align: center;">ai</td>
-<td style="vertical-align: top;">EVR status bits (Bit 0=SROC synced to heartbeat, Bit 1=heartbeat event present, Bit 2=PPS event present).<br>
-  </td>
-</tr>
-
-
-<tr>
-  <td style="text-align: center;">SFP:temp<br>
-  </td>
-  <td style="text-align: center;">0x2315<br>
-  </td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">EVR SFP temperature.<br>
-  </td>
-</tr>
-<tr>
-  <td style="text-align: center;">SFP:Vcc</td>
-  <td style="text-align: center;">0x2215</td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">EVR SFP supply voltage.</td>
-</tr>
-<tr>
-  <td style="text-align: center;">SFP:RxPower</td>
-  <td style="text-align: center;">0x2216</td>
-  <td style="text-align: center;">ai</td>
-<td style="text-align: left;">EVR SFP received power.</td>
-</tr><tr>
-  <td style="text-align: center;">sysrefSync<br>
-  </td>
-  <td style="text-align: center;">0x2017</td>
-  <td style=" vertical-align: top; text-align: center;">longin<br>
-</td>
-<td style="vertical-align: middle; text-align: left;">The SYSREF synchronization status.<br>
-  </td>
-</tr><tr>
-  <td style="text-align: center;">rfADCstatus<br>
-  </td>
-  <td style="text-align: center;">0x2018<br>
-  </td>
-  <td style="text-align: center;">longin<br>
-  </td>
-  <td style="vertical-align: top;">Bitmap with two bits per ADC 
-channel.&nbsp; The lower bit in each pair is set when the corresponding 
-ADC channel is in an over range (clipping) state.&nbsp; The upper bit in
- each pair is set when the corresponding ADC channel is in an over 
-voltage state.&nbsp; The two least significant bits correspond to the 
-first ADC channel.&nbsp; Over voltage conditions should be avoided since
- they they are an indication that the signal at the ADC input is 
-nearing, or at, a level which could damage the chip.<br>
-  </td>
-</tr>
-
-
-
-</tbody>
-    </table>
-    <span style="font-weight: bold;"><br></span><h2>Analog Output Record<br>
-
-    </h2>
-    The $(P)$(R)beamCurrent record
-(DTYP=asynInt32, OUT="@asyn($(PORT) 0xF103)") sets the value used to 
-calculate the 
-per-bunch charges.&nbsp; OMSL="closed_loop", DOL="SR:DCCT NPP MS".&nbsp;
- The engineering units are mA and the value is scaled by a factor of 10<sup>6</sup> to provide an RVAL with sufficient resolution.<br>
+    <br><br>
 <br>
     <h2>String Input Records</h2>
 <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" border="1" cellspacing="2" cellpadding="2">
@@ -1121,15 +593,7 @@ per-bunch charges.&nbsp; OMSL="closed_loop", DOL="SR:DCCT NPP MS".&nbsp;
               bold;">Name</span><br>
           </td><th style="text-align: center;">DTYP<br>
           </th><th style="vertical-align: middle; text-align: center;">Description<br>
-          </th></tr><tr><td style="text-align: center;">firmwareBuildDate</td><td style="text-align: center;">asynOctetRead
-          </td><td style="text-align: left;">Date on which the bunch current 
-monitor firmware was built.&nbsp; INP="@asyn($(PORT) 0x0000)".<br>
-</td></tr><tr>
-  <td style="vertical-align: top;">softwareBuildDate</td>
-  <td style="text-align: center;">asynOctetRead</td>
-  <td style="text-align: left;">Date on which the bunch current 
-monitor software was built.&nbsp; INP="@asyn($(PORT) 0x0001)".</td>
-</tr>
+          </th></tr>
 <tr><td style="text-align: center;"><span style="font-style:
               italic;"><span style="font-style: italic;"></span></span><a name="BunchQ_SI"></a>BunchQ_SI 
           </td><td style="text-align: center;">Soft Timestamp
@@ -1148,17 +612,6 @@ SCAN=Passive, forward linked from $(P)$(R)BunchQinj_WF.
 </tbody>
 </table>
 <br>
-
-<h2><a name="reconnect"></a>FPGA update on reconnect<br>
-    </h2>
-
-    The IOC attempts to automatically restore FPGA settings following an
-    FPGA restart.&nbsp; This is achieved through a calcout record
-    ($(P)$(R)reconnChk_) that monitors the STAT field of a
-    periodically-scanned readback record ($(P)$(R)sysmonTrig_) and
-    causes a number of fanout records ($(P)$(R)reconn<span style="font-style: italic;">X</span>_)to process when that status
-    returns to 0 or when the FPGA 'power up' condition is detected.&nbsp; The fanout records in turn cause the various
-    input and output records to process and send their values to the FPGA.<br>
 <br>
 <h1>Using bunch current monitor support in an application</h1>
 
