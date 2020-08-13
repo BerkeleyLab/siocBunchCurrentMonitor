@@ -18,6 +18,13 @@ epicsEnvSet "EPICS_CA_MAX_ARRAY_BYTES" "270000"
 epicsEnvSet "IOCSH_PS1" "$(IOC)> "
 epicsEnvSet "AUTOSAVE_PATH" "$(BCM_AUTOSAVE_PATH=/vxboot/ioc_data/$(IOC)/autosave)"
 
+epicsEnvSet("DB_TOP", "$(TOP)/db")
+epicsEnvSet("IOCSH_TOP","$(EPICS_BASE)/../modules/soft/iocsh")
+epicsEnvSet("ENGINEER", "wenorum")
+epicsEnvSet("LOCATION", "")
+epicsEnvSet("WIKI", "")
+epicsEnvSet("IOCNAME", "siocbcm2")
+
 ###############################################################################
 # Register all support components
 cd "$(TOP)"
@@ -39,7 +46,7 @@ asynSetTraceMask("BCM_CMD",-1,0x1)
 # Load record instances
 dbLoadRecords("db/bunchCurrentMonitorSup.db","P=$(P),R=$(R),BUNCHES_PER_TURN=$(BUNCHES_PER_TURN),SAMPLES_PER_TURN=$(SAMPLES_PER_TURN),PORT=BCM")
 dbLoadRecords("db/bcmCamCurrent.db","P=$(P),R=$(R)")
-dbLoadRecords("db/iocExit.db","IOC=$(IOC)")
+iocshLoad("$(IOCSH_TOP)/als_default.iocsh")
 dbLoadRecords("db/asynRecord.db","P=$(IOC),R=:asyn,PORT=BCM,ADDR=0,OMAX=0,IMAX=0")
 
 #############################################################################

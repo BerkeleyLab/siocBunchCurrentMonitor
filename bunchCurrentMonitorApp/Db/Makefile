@@ -13,7 +13,8 @@ include $(TOP)/configure/CONFIG
 DB += bcmCamCurrent.db
 DB_INSTALLS += $(ASYN)/db/asynRecord.db
 DB_INSTALLS += $(AUTOSAVE)/asApp/Db/save_restoreStatus.db
-DB_INSTALLS += $(IOCEXIT)/db/iocExit.db
+DB_INSTALLS += $(RECCASTER)/db/reccaster.db
+DB_INSTALLS += $(devIocStats)/db/ioc_stats.db
 
 #----------------------------------------------------
 # If <anyname>.db template is not named <anyname>*.template add

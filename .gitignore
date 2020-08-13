@@ -1,0 +1,13 @@
+bin/
+lib/
+db/
+dbd/
+include/
+O.*/
+envPaths
+*.pyc
+nbproject
+*.conf
+*.obj
+
+

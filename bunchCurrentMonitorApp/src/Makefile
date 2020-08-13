@@ -20,14 +20,16 @@ bunchCurrentMonitor_DBD += bunchCurrentMonitorSup.dbd
 bunchCurrentMonitor_DBD += drvAsynIPPort.dbd
 bunchCurrentMonitor_DBD += asyn.dbd
 bunchCurrentMonitor_DBD += asSupport.dbd
-bunchCurrentMonitor_DBD += iocExit.dbd
+bunchCurrentMonitor_DBD += reccaster.dbd
+bunchCurrentMonitor_DBD += devIocStats.dbd
 bunchCurrentMonitor_DBD += bcmCamCurrent.dbd
 
 # Add all the support libraries needed by this IOC
 bunchCurrentMonitor_LIBS += bunchCurrentMonitorSup
 bunchCurrentMonitor_LIBS += asyn
 bunchCurrentMonitor_LIBS += autosave
-bunchCurrentMonitor_LIBS += iocExit
+bunchCurrentMonitor_LIBS += reccaster 
+bunchCurrentMonitor_LIBS += devIocStats 
 
 # bunchCurrentMonitor_registerRecordDeviceDriver.cpp derives from bunchCurrentMonitor.dbd
 bunchCurrentMonitor_SRCS += bunchCurrentMonitor_registerRecordDeviceDriver.cpp

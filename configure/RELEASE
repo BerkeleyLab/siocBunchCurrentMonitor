@@ -26,7 +26,8 @@
 
 ASYN       = /usr/local/epics/R3.15.4/modules/soft/synApps_5_8/support/asyn4-30
 AUTOSAVE   = /usr/local/epics/R3.15.4/modules/soft/autosave/R5-8
-IOCEXIT    = /usr/local/epics/R3.15.4/modules/soft/iocExit/iocExit-2-0
+RECCASTER  = /usr/local/epics/R3.15.4/modules/soft/recsync/client
+devIocStats= /usr/local/epics/R3.15.4/modules/soft/iocStatsALS
 EPICS_BASE = /usr/local/epics/R3.15.4/base
 
 # These allow developers to override the RELEASE variable settings
