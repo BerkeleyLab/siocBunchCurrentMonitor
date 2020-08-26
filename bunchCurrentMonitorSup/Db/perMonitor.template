@@ -17,7 +17,6 @@ record (bi, "$(P)$(R)sysmonTrig_") {
 # Push values to FPGA on reconnection.
 # Monitor the status of a periodically-scanned readback to
 # detect reconnection or FPGA power up.
-# Fanout records with more links would certainly have been nice!
 #
 record(calcout, "$(P)$(R)reconnChk_") {
     field(DESC, "Push on reconnect")
@@ -29,40 +28,42 @@ record(calcout, "$(P)$(R)reconnChk_") {
     field(OUT,  "$(P)$(R)reconnA_.PROC")
 }
 record(fanout, "$(P)$(R)reconnA_") {
-    field(LNK1, "$(P)$(R)firmwareBuildDate")
-    field(LNK2, "$(P)$(R)softwareBuildDate")
-    field(LNK3, "$(P)$(R)RF_ADC_CLK_rbk")
     field(PINI, "YES")
-    field(FLNK, "$(P)$(R)reconnB_")
+    field(LNK1, "$(P)$(R)evrClkPerTurn")
+    field(LNK2, "$(P)$(R)reconnX_")
+    field(FLNK, "$(P)$(R)clrPowerup_")
 }
+record(event, "$(P)$(R)reconnX_") {
+    field(DTYP, "Soft Channel")
+    field(VAL,  "RECON")
+    field(PINI, "RUNNING")
+}
+record(longout, "$(P)$(R)clrPowerup_") {
+    field(DESC, "Clear FPGA power-up status")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT) 0x1000 0)")
+}
+
 record(fanout, "$(P)$(R)reconnB_") {
+    field(SCAN, "Event")
+    field(EVNT, "RECON")
     field(LNK1, "$(P)$(R)acq:SampleCount")
     field(LNK2, "$(P)$(R)acq:PassCount")
     field(LNK3, "$(P)$(R)acq:EVRperTurn")
     field(LNK4, "$(P)$(R)acq:TriggerEvent")
     field(LNK5, "$(P)$(R)acq:InjectionEvent")
     field(LNK6, "$(P)$(R)acq:NoInterleave")
-    field(FLNK, "$(P)$(R)reconnC_")
+    field(LNK7, "$(P)$(R)Trigger:Level")
+    field(LNK8, "$(P)$(R)Trigger:Delay")
+    field(LNK9, "$(P)$(R)SquelchPPM")
 }
 record(fanout, "$(P)$(R)reconnC_") {
-    field(LNK1, "$(P)$(R)Trigger:Level")
-    field(LNK2, "$(P)$(R)Trigger:Delay")
-    field(LNK3, "$(P)$(R)SquelchPPM")
-    field(LNK4, "$(P)$(R)acq:data:chan")
-    field(LNK5, "$(P)$(R)acq:trig:chan")
-    field(LNK6, "$(P)$(R)acq:data:negate")
-    field(FLNK, "$(P)$(R)reconnD_")
-}
-record(fanout, "$(P)$(R)reconnD_") {
+    field(SCAN, "Event")
+    field(EVNT, "RECON")
+    field(LNKD, "$(P)$(R)acq:data:negate")
     field(LNK1, "$(P)$(R)acq:trig:negate")
     field(LNK2, "$(P)$(R)acq:filter")
     field(LNK3, "$(P)$(R)acq:filterDelay")
-    field(LNK4, "$(P)$(R)clrPowerup_")
-}
-record(longout, "$(P)$(R)clrPowerup_") {
-    field(DESC, "Clear FPGA power-up status")
-    field(DTYP, "asynInt32")
-    field(OUT,  "@asyn($(PORT) 0x1000 0)")
 }
 
 #
@@ -86,21 +87,35 @@ record(waveform, "$(P)$(R)RF_ADC_CLK_rbk") {
 }
 
 #
+# Records in common with high speed digitizer
+#
+record(longout, "$(P)$(R)acq:EVRperTurn") {
+    field(DESC, "Set EVR clocks per turn")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT) 0x1F01 0)")
+    field(LOPR, "16")
+    field(HOPR, "1023")
+    field(DRVL, "16")
+    field(DRVH, "1023")
+    field(VAL,  "1023")
+}
+
+#
 # Acquisition modifiers
 # The sample count, EVR clocks per turn, trigger event and injection event
 # records are special in that the record value is unimportant.
-# The configuration value, as specified in config.h, is sent to
-# the FPGA whenever the record is processed.
+# The configuration value, as specified in the bcmConfigure command are
+# sent to the FPGA whenever the record is processed.
 #
 record(longout, "$(P)$(R)acq:SampleCount") {
     field(DESC, "Set number of samples per acquisition")
     field(DTYP, "asynInt32")
-    field(OUT,  "@asyn($(PORT) 0x1001 0)")
+    field(OUT,  "@asyn($(PORT) 0x1F10 0)")
 }
 record(longout, "$(P)$(R)acq:PassCount") {
     field(DESC, "Set acquisition averaging count")
     field(DTYP, "asynInt32")
-    field(OUT,  "@asyn($(PORT) 0x1002 0)")
+    field(OUT,  "@asyn($(PORT) 0x1F11 0)")
     field(LOPR, "1")
     field(HOPR, "4096")
     field(DRVL, "1")
@@ -108,25 +123,15 @@ record(longout, "$(P)$(R)acq:PassCount") {
     field(VAL,  "4096")
     info(autosaveFields_pass0, "VAL")
 }
-record(longout, "$(P)$(R)acq:EVRperTurn") {
-    field(DESC, "Set EVR clocks per turn")
-    field(DTYP, "asynInt32")
-    field(OUT,  "@asyn($(PORT) 0x1003 0)")
-    field(LOPR, "16")
-    field(HOPR, "1023")
-    field(DRVL, "16")
-    field(DRVH, "1023")
-    field(VAL,  "1023")
-}
 record(longout, "$(P)$(R)acq:TriggerEvent") {
     field(DESC, "Event number to trigger acquisition")
     field(DTYP, "asynInt32")
-    field(OUT,  "@asyn($(PORT) 0x1004 0)")
+    field(OUT,  "@asyn($(PORT) 0x1F12 0)")
 }
 record(longout, "$(P)$(R)acq:InjectionEvent") {
     field(DESC, "Event number indicating true injection")
     field(DTYP, "asynInt32")
-    field(OUT,  "@asyn($(PORT) 0x1005 0)")
+    field(OUT,  "@asyn($(PORT) 0x1F13 0)")
 }
 record(bo, "$(P)$(R)acq:NoInterleave") {
     field(DESC, "Disable interleaved acquisition")
@@ -396,7 +401,7 @@ record(ao, "$(P)$(R)BeamCurrent") {
 record(longin, "$(P)$(R)evrStatus_") {
     field(DESC, "EVR status")
     field(DTYP, "asynInt32")
-    field(INP,  "@asyn($(PORT), 0x2012, 0)")
+    field(INP,  "@asyn($(PORT), 0x2014, 0)")
     field(SCAN, "I/O Intr")
     field(TSE,  "-2")
 }
@@ -413,6 +418,13 @@ record(longin, "$(P)$(R)rfADCstatus") {
     field(INP,  "@asyn($(PORT), 0x2018, 0)")
     field(SCAN, "I/O Intr")
     field(TSE,  "-2")
+}
+record(longin, "$(P)$(R)lmx2594") {
+    field(DESC, "RF synthesizer lock status nibbles)")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT), 0x0002, 0)")
+    field(SCAN, "Event")
+    field(EVNT, "RECON")
 }
 
 #

@@ -1,3 +1,4 @@
+# Copy of high speed digitizer perSysmonChan.template
 record(ai, "$(P)$(R)$(NAME)") {
     field(DESC, "$(DESC)")
     field(DTYP, "asynInt32")

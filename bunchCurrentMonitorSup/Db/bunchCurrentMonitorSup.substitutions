@@ -11,37 +11,43 @@ file "perBuildDate.template"
   { "\$(P)", "\$(R)", "\$(PORT)",  "softwareBuildDate", 1 }
 }
 
+file "perADC.template"
+{ pattern
+{    P     R,    PORT,        I, C }
+{ \$(P),\$(R),\$(PORT), ":data", 0 }
+{ \$(P),\$(R),\$(PORT), ":trig", 1 }
+}
+
 file "perSysmonChan.template"
 { pattern
 { P  R,    PORT,                   NAME,    A,        EGU,           ESLO,    EOFF, PREC, LOPR,  HOPR,   LOLO,    LOW,   HIGH,   HIHI,  LLSV,   LSV,   HSV,  HHSV,       DESC }
  { \$(P),\$(R),\$(PORT)      "VccINT:V", 0x2102,      "V",        1.25e-3,       0,    4,    0,     5,   0.75,   0.80,   0.95,   1.00, MAJOR, MINOR, MINOR, MAJOR, "VccINT voltage" }
- { \$(P),\$(R),\$(PORT)      "VccINT:I", 0x2402,      "I",        1.25e-3,       0,    4,    0,     5,   0.40,   0.60,    4.5,    4.8, MAJOR, MINOR, MINOR, MAJOR, "VccINT current" }
+ { \$(P),\$(R),\$(PORT)      "VccINT:I", 0x2402,      "A",        1.25e-3,       0,    4,    0,     5,   0.40,   0.60,    4.5,    4.8, MAJOR, MINOR, MINOR, MAJOR, "VccINT current" }
  { \$(P),\$(R),\$(PORT)   "VccINT_IO:V", 0x2103,      "V",        1.25e-3,       0,    4,    0,     5,   0.75,   0.80,   0.95,   1.00, MAJOR, MINOR, MINOR, MAJOR, "VccINT I/O BRAM voltage" }
- { \$(P),\$(R),\$(PORT)   "VccINT_IO:I", 0x2403,      "I",         500e-6,       0,    4,    0,     5,   0.10,   0.20,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "VccINT I/O BRAM current" }
+ { \$(P),\$(R),\$(PORT)   "VccINT_IO:I", 0x2403,      "A",         500e-6,       0,    4,    0,     5,   0.10,   0.20,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "VccINT I/O BRAM current" }
  { \$(P),\$(R),\$(PORT)      "Vcc1V8:V", 0x2104,      "V",        1.25e-3,       0,    4,    0,     5,   1.60,   1.70,   1.90,   2.00, MAJOR, MINOR, MINOR, MAJOR, "1.8V supply voltage" }
- { \$(P),\$(R),\$(PORT)      "Vcc1V8:I", 0x2404,      "I",         500e-6,       0,    4,    0,     5,   0.10,   0.20,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "1.8V supply current" }
+ { \$(P),\$(R),\$(PORT)      "Vcc1V8:I", 0x2404,      "A",         500e-6,       0,    4,    0,     5,   0.10,   0.20,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "1.8V supply current" }
  { \$(P),\$(R),\$(PORT)      "Vcc1V2:V", 0x2105,      "V",        1.25e-3,       0,    4,    0,     5,   1.00,   1.10,   1.30,   1.40, MAJOR, MINOR, MINOR, MAJOR, "1.2V supply voltage" }
- { \$(P),\$(R),\$(PORT)      "Vcc1V2:I", 0x2405,      "I",         500e-6,       0,    4,    0,     5,   0.10,   0.20,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "1.2V supply current" }
+ { \$(P),\$(R),\$(PORT)      "Vcc1V2:I", 0x2405,      "A",         500e-6,       0,    4,    0,     5,   0.10,   0.20,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "1.2V supply current" }
  { \$(P),\$(R),\$(PORT)     "FMCVadj:V", 0x2106,      "V",        1.25e-3,       0,    4,    0,     5,   0.00,   0.00,   2.60,   2.70, MAJOR, MINOR, MINOR, MAJOR, "FMC Vadj supply voltage" }
- { \$(P),\$(R),\$(PORT)     "FMCVadj:I", 0x2406,      "I",         500e-6,       0,    4,    0,     5,  -2.00,  -1.00,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "FMC Vadj supply current" }
+ { \$(P),\$(R),\$(PORT)     "FMCVadj:I", 0x2406,      "A",         500e-6,       0,    4,    0,     5,  -2.00,  -1.00,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "FMC Vadj supply current" }
  { \$(P),\$(R),\$(PORT)     "MGTAVcc:V", 0x2107,      "V",        1.25e-3,       0,    4,    0,     5,   0.70,   0.80,   1.00,   1.10, MAJOR, MINOR, MINOR, MAJOR, "MGT Analog Vcc supply voltage" }
- { \$(P),\$(R),\$(PORT)     "MGTAVcc:I", 0x2407,      "I",        1.25e-3,       0,    4,    0,     5,   0.01,   0.02,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "MGT Analog Vcc supply current" }
+ { \$(P),\$(R),\$(PORT)     "MGTAVcc:I", 0x2407,      "A",        1.25e-3,       0,    4,    0,     5,   0.01,   0.02,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "MGT Analog Vcc supply current" }
  { \$(P),\$(R),\$(PORT)      "MGT1V2:V", 0x2108,      "V",        1.25e-3,       0,    4,    0,     5,   1.00,   1.10,   1.30,   1.40, MAJOR, MINOR, MINOR, MAJOR, "MGT 1.2V supply voltage" }
- { \$(P),\$(R),\$(PORT)      "MGT1V2:I", 0x2408,      "I",         500e-6,       0,    4,    0,     5,   0.00,   0.05,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "MGT 1.2V supply current" }
+ { \$(P),\$(R),\$(PORT)      "MGT1V2:I", 0x2408,      "A",         500e-6,       0,    4,    0,     5,   0.00,   0.05,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "MGT 1.2V supply current" }
  { \$(P),\$(R),\$(PORT)      "MGT1V8:V", 0x2109,      "V",        1.25e-3,       0,    4,    0,     5,   0.00,   0.00,   1.90,   2.00, MAJOR, MINOR, MINOR, MAJOR, "MGT 1.8V supply voltage" }
- { \$(P),\$(R),\$(PORT)      "MGT1V8:I", 0x2409,      "I",         500e-6,       0,    4,    0,     5,   0.00,  0.001,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "MGT 1.8V supply current" }
+ { \$(P),\$(R),\$(PORT)      "MGT1V8:I", 0x2409,      "A",         500e-6,       0,    4,    0,     5,   0.00,  0.001,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "MGT 1.8V supply current" }
  { \$(P),\$(R),\$(PORT)   "VccINT_RF:V", 0x210A,      "V",        1.25e-3,       0,    4,    0,     5,   0.75,   0.80,   0.95,   1.00, MAJOR, MINOR, MINOR, MAJOR, "VccINT RF voltage" }
- { \$(P),\$(R),\$(PORT)   "VccINT_RF:I", 0x240A,      "I",         500e-6,       0,    4,    0,     5,   0.05,   0.10,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "VccINT RF current" }
+ { \$(P),\$(R),\$(PORT)   "VccINT_RF:I", 0x240A,      "A",         500e-6,       0,    4,    0,     5,   0.05,   0.10,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "VccINT RF current" }
  { \$(P),\$(R),\$(PORT)    "DAC_AVtt:V", 0x210B,      "V",        1.25e-3,       0,    4,    0,     5,   1.05,   1.15,   1.35,   1.45, MAJOR, MINOR, MINOR, MAJOR, "DAC Analog Vtt voltage" }
- { \$(P),\$(R),\$(PORT)    "DAC_AVtt:I", 0x240B,      "I",         500e-6,       0,    4,    0,     5,   0.00,  0.001,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "DAC Analog Vtt current" }
+ { \$(P),\$(R),\$(PORT)    "DAC_AVtt:I", 0x240B,      "A",         500e-6,       0,    4,    0,     5,   0.00,  0.001,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "DAC Analog Vtt current" }
  { \$(P),\$(R),\$(PORT) "DAC_AVccAUX:V", 0x210C,      "V",        1.25e-3,       0,    4,    0,     5,   1.60,   1.70,   1.90,   2.00, MAJOR, MINOR, MINOR, MAJOR, "DAC auxiliary Vcc supply voltage" }
- { \$(P),\$(R),\$(PORT) "DAC_AVccAUX:I", 0x240C,      "I",         500e-6,       0,    4,    0,     5,  -1.00,   0.00,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "DAC auxiliary Vcc supply current" }
+ { \$(P),\$(R),\$(PORT) "DAC_AVccAUX:I", 0x240C,      "A",         500e-6,       0,    4,    0,     5,  -1.00,   0.00,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "DAC auxiliary Vcc supply current" }
  { \$(P),\$(R),\$(PORT)    "ADC_AVcc:V", 0x210D,      "V",        1.25e-3,       0,    4,    0,     5,   0.70,   0.80,   1.05,   1.15, MAJOR, MINOR, MINOR, MAJOR, "ADC Vcc supply voltage" }
- { \$(P),\$(R),\$(PORT)    "ADC_AVcc:I", 0x240D,      "I",         500e-6,       0,    4,    0,     5,   0.05,   0.15,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "ADC Vcc supply current" }
+ { \$(P),\$(R),\$(PORT)    "ADC_AVcc:I", 0x240D,      "A",         500e-6,       0,    4,    0,     5,   0.05,   0.15,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "ADC Vcc supply current" }
  { \$(P),\$(R),\$(PORT) "ADC_AVccAUX:V", 0x210E,      "V",        1.25e-3,       0,    4,    0,     5,   1.60,   1.70,   1.90,   2.00, MAJOR, MINOR, MINOR, MAJOR, "ADC auxiliary Vcc supply voltage" }
- { \$(P),\$(R),\$(PORT) "ADC_AVccAUX:I", 0x240E,      "I",         500e-6,       0,    4,    0,     5,   0.05,   0.15,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "ADC auxiliary Vcc supply current" }
+ { \$(P),\$(R),\$(PORT) "ADC_AVccAUX:I", 0x240E,      "A",         500e-6,       0,    4,    0,     5,   0.05,   0.15,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "ADC auxiliary Vcc supply current" }
  { \$(P),\$(R),\$(PORT)    "DAC_AVcc:V", 0x210F,      "V",        1.25e-3,       0,    4,    0,     5,   0.70,   0.80,   1.05,   1.15, MAJOR, MINOR, MINOR, MAJOR, "DAC Vcc supply voltage" }
- { \$(P),\$(R),\$(PORT)    "DAC_AVcc:I", 0x240F,      "I",         500e-6,       0,    4,    0,     5,   0.00,  0.001,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "DAC Vcc supply current" }
  { \$(P),\$(R),\$(PORT)    "DAC_AVcc:I", 0x240F,      "A",         500e-6,       0,    4,    0,     5,   0.00,  0.001,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "DAC Vcc supply current" }
 
  { \$(P),\$(R),\$(PORT)   "Board:12V:V", 0x2110,      "V",      3.9062e-3,       0,    4,    0,    15,  11.00,  11.50,  12.50,  13.00, MAJOR, MINOR, MINOR, MAJOR, "Board 12V supply voltage" }

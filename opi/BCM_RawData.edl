@@ -4,7 +4,7 @@ major 4
 minor 0
 release 1
 x 200
-y 272
+y 294
 w 1600
 h 560
 font "helvetica-medium-r-18.0"
@@ -156,6 +156,103 @@ bgColor index 19
 useDisplayBg
 value {
   "Max:"
+}
+autoSize
+endObjectProperties
+
+endGroup
+
+endObjectProperties
+
+# (Group)
+object activeGroupClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 1120
+y 8
+w 395
+h 16
+
+beginGroup
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 1408
+y 8
+w 107
+h 16
+font "helvetica-bold-r-14.0"
+fgColor index 25
+bgColor index 19
+useDisplayBg
+value {
+  "Filtered Trigger"
+}
+autoSize
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 1310
+y 8
+w 83
+h 16
+font "helvetica-bold-r-14.0"
+fgColor index 30
+bgColor index 19
+useDisplayBg
+value {
+  "Raw Trigger"
+}
+autoSize
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 1200
+y 8
+w 89
+h 16
+font "helvetica-bold-r-14.0"
+fgColor index 20
+bgColor index 19
+useDisplayBg
+value {
+  "Filtered Data"
+}
+autoSize
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 1120
+y 8
+w 65
+h 16
+font "helvetica-bold-r-14.0"
+fgColor index 35
+bgColor index 19
+useDisplayBg
+value {
+  "Raw Data"
 }
 autoSize
 endObjectProperties

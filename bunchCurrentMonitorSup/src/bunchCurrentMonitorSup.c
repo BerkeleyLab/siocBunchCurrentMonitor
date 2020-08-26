@@ -16,6 +16,7 @@
 #include <drvAsynIPPort.h>
 #include <asynCommonSyncIO.h>
 #include <asynStandardInterfaces.h>
+#include "hsdProtocol.h"
 #include "bcmProtocol.h"
 
 /*
@@ -26,7 +27,7 @@
 
 /*
  * Local ASYN subaddress
- * Augments values in bcmProtocol.h
+ * Augments values in bcmProtocol.h and hsdProtocol.h
  */
 #define A_HI_IOC                0xF000
 # define A_IOC_LO_STATISTICS                0x000
@@ -100,7 +101,6 @@ typedef struct portLink {
     int               isCommunicating;
 } portLink;
 
-/* BCM_CONFIG -- set as appropriate */
 #define SAMPLES_PER_BUCKET (pdpvt->samplesPerPass / pdpvt->bunchesPerTurn)
 
 /*
@@ -143,8 +143,8 @@ typedef struct drvPvt {
     /*
      * I/O buffers
      */
-    struct bcmPacket commandPacket;
-    struct bcmPacket replyPacket;
+    struct hsdPacket commandPacket;
+    struct hsdPacket replyPacket;
 
     /*
      * Waveforms
@@ -224,14 +224,14 @@ static asynStatus
 cmdWriteRead(drvPvt *pdpvt, asynUser *pasynUser, int cmdArgCount, int *replyArgCount)
 {
     int retryCount;
-    size_t cmdSize = BCM_PROTOCOL_ARG_COUNT_TO_SIZE(cmdArgCount);
+    size_t cmdSize = HSD_PROTOCOL_ARG_COUNT_TO_SIZE(cmdArgCount);
     size_t nTrans;
     int eom;
     asynOctet *pasynOctet = pdpvt->cmdLink.poctet->pinterface;
     int omitSend = 0;
     asynStatus status;
 
-    pdpvt->commandPacket.magic = BCM_PROTOCOL_MAGIC;
+    pdpvt->commandPacket.magic = HSD_PROTOCOL_MAGIC;
     if (pdpvt->commandPacket.nonce == 0) {
         epicsTimeStamp now;
         epicsTimeGetCurrent(&now);
@@ -273,13 +273,13 @@ cmdWriteRead(drvPvt *pdpvt, asynUser *pasynUser, int cmdArgCount, int *replyArgC
         }
         pasynManager->unlockPort(pdpvt->cmdLink.pasynUserOctet);
         if (status == asynSuccess) {
-            if (nTrans >= BCM_PROTOCOL_ARG_COUNT_TO_SIZE(0)) {
+            if (nTrans >= HSD_PROTOCOL_ARG_COUNT_TO_SIZE(0)) {
                 if ((pdpvt->replyPacket.nonce == pdpvt->commandPacket.nonce)
                  && (pdpvt->replyPacket.magic == pdpvt->commandPacket.magic)) {
                     pdpvt->cmdLink.isCommunicating = 1;
                     pdpvt->commandCount[retryCount]++;
                     if (replyArgCount != NULL) {
-                        *replyArgCount = BCM_PROTOCOL_SIZE_TO_ARG_COUNT(nTrans);
+                        *replyArgCount = HSD_PROTOCOL_SIZE_TO_ARG_COUNT(nTrans);
                     }
                     return asynSuccess;
                 }
@@ -296,7 +296,7 @@ cmdWriteRead(drvPvt *pdpvt, asynUser *pasynUser, int cmdArgCount, int *replyArgC
                 epicsSnprintf(pasynUser->errorMessage, pasynUser->errorMessageSize,
                                "Reply packet length %u, need at least %u",
                                (unsigned int)nTrans,
-                               (unsigned int)BCM_PROTOCOL_ARG_COUNT_TO_SIZE(0));
+                               (unsigned int)HSD_PROTOCOL_ARG_COUNT_TO_SIZE(0));
                 status = asynError;
             }
         }
@@ -332,7 +332,7 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
     pnode = (interruptNode *)ellFirst(pclientList);
     while (pnode) {
         asynFloat32ArrayInterrupt *float32ArrayInterrupt = pnode->drvPvt;
-        int idx = float32ArrayInterrupt->addr & BCM_PROTOCOL_CMD_MASK_IDX;
+        int idx = float32ArrayInterrupt->addr & HSD_PROTOCOL_CMD_MASK_IDX;
         epicsFloat32 *buf;
 
         pnode = (interruptNode *)ellNext(&pnode->node);
@@ -359,7 +359,7 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
     pnode = (interruptNode *)ellFirst(pclientList);
     while (pnode) {
         asynInt16ArrayInterrupt *int16ArrayInterrupt = pnode->drvPvt;
-        int idx = int16ArrayInterrupt->addr & BCM_PROTOCOL_CMD_MASK_IDX;
+        int idx = int16ArrayInterrupt->addr & HSD_PROTOCOL_CMD_MASK_IDX;
         epicsInt16 *buf;
 
         pnode = (interruptNode *)ellNext(&pnode->node);
@@ -412,9 +412,9 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
         int ahi, alo, idx;
         uint32_t v;
         pnode = (interruptNode *)ellNext(&pnode->node);
-        ahi = int32Interrupt->addr & BCM_PROTOCOL_CMD_MASK_HI;
-        alo = int32Interrupt->addr & BCM_PROTOCOL_CMD_MASK_LO;
-        idx = int32Interrupt->addr & BCM_PROTOCOL_CMD_MASK_IDX;
+        ahi = int32Interrupt->addr & HSD_PROTOCOL_CMD_MASK_HI;
+        alo = int32Interrupt->addr & HSD_PROTOCOL_CMD_MASK_LO;
+        idx = int32Interrupt->addr & HSD_PROTOCOL_CMD_MASK_IDX;
         if (ahi == A_HI_IOC) { 
             switch (alo) {
             case A_IOC_LO_ACQ_STATUS_CLIPPING:
@@ -739,7 +739,8 @@ findTrigger(drvPvt *pdpvt)
         }
         idx++;
     }
-    return WRAP_SAMPLE_INDEX(idx);
+    idx = WRAP_SAMPLE_INDEX(idx);
+    return idx;
 }
 
 /*
@@ -819,10 +820,10 @@ processMonitorPacket(drvPvt *pdpvt, asynStatus status, int replyArgCount)
         asynInt32Interrupt *int32Interrupt = pnode->drvPvt;
         int ahi, alo, idx;
         pnode = (interruptNode *)ellNext(&pnode->node);
-        ahi = int32Interrupt->addr & BCM_PROTOCOL_CMD_MASK_HI;
-        alo = int32Interrupt->addr & BCM_PROTOCOL_CMD_MASK_LO;
-        idx = int32Interrupt->addr & BCM_PROTOCOL_CMD_MASK_IDX;
-        if (ahi == BCM_PROTOCOL_CMD_HI_SYSMON) {
+        ahi = int32Interrupt->addr & HSD_PROTOCOL_CMD_MASK_HI;
+        alo = int32Interrupt->addr & HSD_PROTOCOL_CMD_MASK_LO;
+        idx = int32Interrupt->addr & HSD_PROTOCOL_CMD_MASK_IDX;
+        if (ahi == HSD_PROTOCOL_CMD_HI_SYSMON) {
             int32_t v = 0;
             int32Interrupt->pasynUser->auxStatus = status;
             int32Interrupt->pasynUser->timestamp = when;
@@ -830,20 +831,20 @@ processMonitorPacket(drvPvt *pdpvt, asynStatus status, int replyArgCount)
                 if ((idx < 2) || (idx >= replyArgCount)) {
                     int32Interrupt->pasynUser->auxStatus = asynError;
                 }
-                else if (alo == BCM_PROTOCOL_CMD_SYSMON_LO_INT32) {
+                else if (alo == HSD_PROTOCOL_CMD_SYSMON_LO_INT32) {
                     v = pdpvt->replyPacket.args[idx];
                     }
-                else if (alo == BCM_PROTOCOL_CMD_SYSMON_LO_UINT16_LO) {
+                else if (alo == HSD_PROTOCOL_CMD_SYSMON_LO_UINT16_LO) {
                     v = pdpvt->replyPacket.args[idx] & 0xFFFF;
                 }
-                else if (alo == BCM_PROTOCOL_CMD_SYSMON_LO_UINT16_HI) {
+                else if (alo == HSD_PROTOCOL_CMD_SYSMON_LO_UINT16_HI) {
                     v = (pdpvt->replyPacket.args[idx] >> 16) & 0xFFFF;
                 }
-                else if (alo == BCM_PROTOCOL_CMD_SYSMON_LO_INT16_LO) {
+                else if (alo == HSD_PROTOCOL_CMD_SYSMON_LO_INT16_LO) {
                     v = pdpvt->replyPacket.args[idx] & 0xFFFF;
                     if (v & 0x8000) v -= 0x10000;
                 }
-                else if (alo == BCM_PROTOCOL_CMD_SYSMON_LO_INT16_HI) {
+                else if (alo == HSD_PROTOCOL_CMD_SYSMON_LO_INT16_HI) {
                     v = (pdpvt->replyPacket.args[idx] >> 16) & 0xFFFF;
                     if (v & 0x8000) v -= 0x10000;
                 }
@@ -868,9 +869,9 @@ int32Write(void *pvt, asynUser *pasynUser, epicsInt32 value)
 
     if ((status = pasynManager->getAddr(pasynUser, &address)) != asynSuccess)
         return status;
-    ahi = address & BCM_PROTOCOL_CMD_MASK_HI;
-    alo = address & BCM_PROTOCOL_CMD_MASK_LO;
-    idx = address & BCM_PROTOCOL_CMD_MASK_IDX;
+    ahi = address & HSD_PROTOCOL_CMD_MASK_HI;
+    alo = address & HSD_PROTOCOL_CMD_MASK_LO;
+    idx = address & HSD_PROTOCOL_CMD_MASK_IDX;
     switch (address) {
     case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_TRIGGER_LEVEL:
         pdpvt->triggerLevel = value;
@@ -908,34 +909,27 @@ int32Write(void *pvt, asynUser *pasynUser, epicsInt32 value)
         break;
 
     default:
-        if (ahi == BCM_PROTOCOL_CMD_HI_LONGOUT) {
-            if (alo == BCM_PROTOCOL_CMD_LONGOUT_LO_GENERIC) {
-                switch (idx) {
-                case BCM_PROTOCOL_CMD_LONGOUT_ACQUISITION_SIZE:
-                    value = pdpvt->samplesPerPass;
-                    break;
-                case BCM_PROTOCOL_CMD_LONGOUT_EVR_CLOCKS_PER_TURN:
-                    value = pdpvt->evrTicksPerTurn;
-                    break;
-                case BCM_PROTOCOL_CMD_LONGOUT_EVENT_TRIGGER:
-                    value = pdpvt->evrTriggerCode;
-                    break;
-                case BCM_PROTOCOL_CMD_LONGOUT_EVENT_INJECTION:
-                    value = pdpvt->evrInjectionCode;
-                    break;
-                }
-            }
-            if ((alo == BCM_PROTOCOL_CMD_LONGOUT_LO_GENERIC)
-             || (alo == BCM_PROTOCOL_CMD_LONGOUT_LO_SET_ACQ_MUX)) {
-                pdpvt->commandPacket.command = address;
-                pdpvt->commandPacket.args[0] = value;
-                status = cmdWriteRead(pdpvt, pasynUser, 1, NULL);
+        if ((ahi == HSD_PROTOCOL_CMD_HI_LONGOUT)
+         && (alo == HSD_PROTOCOL_CMD_LONGOUT_LO_GENERIC)) {
+            /* Override value for some addresses */
+            switch (idx) {
+            case BCM_PROTOCOL_CMD_LONGOUT_ACQUISITION_SIZE:
+                value = pdpvt->samplesPerPass;
+                break;
+            case HSD_PROTOCOL_CMD_LONGOUT_GENERIC_EVR_CLK_PER_TURN:
+                value = pdpvt->evrTicksPerTurn;
+                break;
+            case BCM_PROTOCOL_CMD_LONGOUT_EVENT_TRIGGER:
+                value = pdpvt->evrTriggerCode;
+                break;
+            case BCM_PROTOCOL_CMD_LONGOUT_EVENT_INJECTION:
+                value = pdpvt->evrInjectionCode;
                 break;
             }
         }
-        epicsSnprintf(pasynUser->errorMessage, pasynUser->errorMessageSize,
-                                                       "Invalid write address");
-        status =  asynError;
+        pdpvt->commandPacket.command = address;
+        pdpvt->commandPacket.args[0] = value;
+        status = cmdWriteRead(pdpvt, pasynUser, 1, NULL);
         break;
     }
     return status;
@@ -951,11 +945,11 @@ int32Read(void *pvt, asynUser *pasynUser, epicsInt32 *value)
 
     if ((status = pasynManager->getAddr(pasynUser, &address)) != asynSuccess)
         return status;
-    ahi = address & BCM_PROTOCOL_CMD_MASK_HI;
-    alo = address & BCM_PROTOCOL_CMD_MASK_LO;
-    idx = address & BCM_PROTOCOL_CMD_MASK_IDX;
+    ahi = address & HSD_PROTOCOL_CMD_MASK_HI;
+    alo = address & HSD_PROTOCOL_CMD_MASK_LO;
+    idx = address & HSD_PROTOCOL_CMD_MASK_IDX;
     switch (ahi) {
-    case BCM_PROTOCOL_CMD_HI_SYSMON:
+    case HSD_PROTOCOL_CMD_HI_SYSMON:
         pdpvt->commandPacket.command = address;
         status = cmdWriteRead(pdpvt, pasynUser, 0, &nRead);
         processMonitorPacket(pdpvt, status, nRead);
@@ -964,7 +958,7 @@ int32Read(void *pvt, asynUser *pasynUser, epicsInt32 *value)
         }
         break;
 
-    case BCM_PROTOCOL_CMD_HI_LONGIN:
+    case HSD_PROTOCOL_CMD_HI_LONGIN:
         pdpvt->commandPacket.command = address;
         status = cmdWriteRead(pdpvt, pasynUser, 0, &nRead);
         if ((status == asynSuccess) && (nRead != 1)) {
@@ -985,7 +979,7 @@ int32Read(void *pvt, asynUser *pasynUser, epicsInt32 *value)
             break;
         }
         else if (alo == A_IOC_LO_POLL_WAVEFORMS) {
-            pdpvt->commandPacket.command = BCM_PROTOCOL_CMD_HI_WAVEFORM;
+            pdpvt->commandPacket.command = HSD_PROTOCOL_CMD_HI_WAVEFORM;
             pdpvt->commandPacket.args[0] = 0;
             status = cmdWriteRead(pdpvt, pasynUser, 1, &nRead);
             *value = nRead;
@@ -1069,13 +1063,13 @@ int32ArrayWrite(void *pvt, asynUser *pasynUser, epicsInt32 *value, size_t n)
 
     if ((status = pasynManager->getAddr(pasynUser, &address)) != asynSuccess)
         return status;
-    ahi = address & BCM_PROTOCOL_CMD_MASK_HI;
-    idx = address & BCM_PROTOCOL_CMD_MASK_IDX;
+    ahi = address & HSD_PROTOCOL_CMD_MASK_HI;
+    idx = address & HSD_PROTOCOL_CMD_MASK_IDX;
     switch (ahi) {
-    case BCM_PROTOCOL_CMD_HI_PLL_CONFIG:
+    case HSD_PROTOCOL_CMD_HI_PLL_CONFIG:
         if (idx == 0) {
             pdpvt->commandPacket.command = address;
-            if (n > BCM_PROTOCOL_ARG_CAPACITY) n = BCM_PROTOCOL_ARG_CAPACITY;
+            if (n > HSD_PROTOCOL_ARG_CAPACITY) n = HSD_PROTOCOL_ARG_CAPACITY;
             for (i = 0 ; i < n ; i++) {
                 pdpvt->commandPacket.args[i] = value[i];
             }
@@ -1100,10 +1094,10 @@ int32ArrayRead(void *pvt, asynUser *pasynUser, epicsInt32 *value, size_t n, size
 
     if ((status = pasynManager->getAddr(pasynUser, &address)) != asynSuccess)
         return status;
-    ahi = address & BCM_PROTOCOL_CMD_MASK_HI;
-    idx = address & BCM_PROTOCOL_CMD_MASK_IDX;
+    ahi = address & HSD_PROTOCOL_CMD_MASK_HI;
+    idx = address & HSD_PROTOCOL_CMD_MASK_IDX;
     switch (ahi) {
-    case BCM_PROTOCOL_CMD_HI_PLL_CONFIG:
+    case HSD_PROTOCOL_CMD_HI_PLL_CONFIG:
         if (idx == 0) {
             pdpvt->commandPacket.command = address;
             status = cmdWriteRead(pdpvt, pasynUser, 0, &nRead);
@@ -1213,8 +1207,8 @@ octetRead(void *pvt, asynUser *pasynUser, char *data, size_t maxchars, size_t *n
     if ((status = pasynManager->getAddr(pasynUser, &address)) != asynSuccess)
         return status;
     switch (address) {
-    case BCM_PROTOCOL_CMD_HI_LONGIN|BCM_PROTOCOL_CMD_LONGIN_IDX_FIRMWARE_BUILD_DATE:
-    case BCM_PROTOCOL_CMD_HI_LONGIN|BCM_PROTOCOL_CMD_LONGIN_IDX_SOFTWARE_BUILD_DATE:
+    case HSD_PROTOCOL_CMD_HI_LONGIN|HSD_PROTOCOL_CMD_LONGIN_IDX_FIRMWARE_BUILD_DATE:
+    case HSD_PROTOCOL_CMD_HI_LONGIN|HSD_PROTOCOL_CMD_LONGIN_IDX_SOFTWARE_BUILD_DATE:
         break;
 
     default:
@@ -1354,7 +1348,7 @@ bunchCurrentMonitorConfigure(
         errlogPrintf("Warning -- Broadcast designator ignored.\n");
     }
     host = (char *)callocMustSucceed(1, hostNameLen + 30, "bcmConf");
-    sprintf(host, "%.*s:%d UDP", hostNameLen, hostName, BCM_PROTOCOL_UDP_PORT);
+    sprintf(host, "%.*s:%d UDP", hostNameLen, hostName, HSD_PROTOCOL_UDP_PORT);
 
     /*
      * Create the port that we'll use to communicate with the FPGA

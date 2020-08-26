@@ -3,8 +3,8 @@ beginScreenProperties
 major 4
 minor 0
 release 1
-x 2
-y 341
+x 156
+y 206
 w 1900
 h 600
 font "helvetica-medium-r-18.0"
@@ -328,7 +328,7 @@ beginObjectProperties
 major 4
 minor 0
 release 0
-x 1400
+x 1398
 y 0
 w 244
 h 63
@@ -341,7 +341,7 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 1451
+x 1477
 y 0
 w 28
 h 16
@@ -361,7 +361,7 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 1479
+x 1505
 y 0
 w 28
 h 16
@@ -381,27 +381,7 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 1507
-y 0
-w 28
-h 16
-font "helvetica-medium-r-14.0"
-fontAlign "center"
-fgColor index 14
-bgColor index 19
-useDisplayBg
-value {
-  "0"
-}
-endObjectProperties
-
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 1554
+x 1552
 y 47
 w 90
 h 16
@@ -420,7 +400,7 @@ beginObjectProperties
 major 4
 minor 1
 release 1
-x 1400
+x 1398
 y 47
 w 90
 h 16
@@ -440,7 +420,7 @@ beginObjectProperties
 major 4
 minor 0
 release 1
-x 1495
+x 1493
 y 43
 w 20
 h 15
@@ -448,9 +428,9 @@ lineColor index 14
 fillColor index 19
 numPoints 3
 xPoints {
-  0 1495
-  1 1515
-  2 1515
+  0 1493
+  1 1513
+  2 1513
 }
 yPoints {
   0 58
@@ -465,15 +445,15 @@ beginObjectProperties
 major 4
 minor 0
 release 0
-x 1451
+x 1477
 y 18
-w 85
+w 57
 h 22
 controlPv "$(P)$(R)rfADCstatus"
 lineColor index 14
 onColor index 20
 offColor index 3
-numBits 6
+numBits 4
 endObjectProperties
 
 # (Lines)
@@ -482,7 +462,7 @@ beginObjectProperties
 major 4
 minor 0
 release 1
-x 1527
+x 1525
 y 43
 w 21
 h 15
@@ -490,9 +470,9 @@ lineColor index 14
 fillColor index 19
 numPoints 3
 xPoints {
-  0 1548
-  1 1527
-  2 1527
+  0 1546
+  1 1525
+  2 1525
 }
 yPoints {
   0 58
@@ -505,6 +485,6 @@ endGroup
 
 visPv "$(P)$(R)rfADCstatus"
 visMin "1"
-visMax "100000000"
+visMax "100000"
 endObjectProperties
 
