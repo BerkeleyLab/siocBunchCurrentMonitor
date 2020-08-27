@@ -11,9 +11,9 @@ its FPGA firmware and software with the high speed digitizer
     <br>
 <h2>Orbit Marker<br>
 </h2>
-<p>The orbit marker signal on the first GPIO pin of the AFE should be 
-passed through a 100 Ω resistor and then taken to the second input of 
-the AFE.<br>
+<p>The orbit marker signal is is placed on the training signal line when
+ the training signal is not being used to recalibrate an ADC channel 
+after a programmable amplifier gain change. <br>
 </p>
 <br>
     <h2>Data Acquisition Sampling Clock Generation</h2>
@@ -30,7 +30,9 @@ the AFE.<br>
   <li>If using EDM, edit BCM_RawData.edl and set the X axis label to
         the time per interleaved sample (T<sub>eff</sub>).</li>
 </ol>
-<p>Here are example values for the Advanced Light Source.&nbsp; The LMK04208 jitter cleaner settings are the same as those of the high speed digitizer.<br>
+<p>Here are example values for the Advanced Light Source.&nbsp; The 
+LMK04208 jitter cleaner settings are the same as those of the high speed
+ digitizer.<br>
 </p>
 
     <blockquote>F<sub>RF</sub> = 499.64 MHz<br>
