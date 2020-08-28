@@ -35,7 +35,7 @@ bunch current monitor hardware and are the time at which the acquisition
  operation began, as triggered by the arrival of event 70, "Post SR 
 Injection Continuous".<br>
     <br>
-    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" border="1" cellspacing="2" cellpadding="2">
+    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" cellspacing="2" cellpadding="2" border="1">
       <tbody>
         <tr>
           <td style="text-align: center;"><span style="font-weight:
@@ -180,7 +180,7 @@ SR Injection", before the event 70 that triggered the acquisition.<br>
 As part of waveform processing some scalar ai records (DTYP=asynFloat64) are also updated:<br>
 
     
-<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" border="1" cellspacing="2" cellpadding="2">
+<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" cellspacing="2" cellpadding="2" border="1">
 
       <tbody>
         <tr>
@@ -194,9 +194,9 @@ As part of waveform processing some scalar ai records (DTYP=asynFloat64) are als
           </th>
         </tr>
         <tr>
-  <td style="text-align: center;">maximumQ<br>
+  <td style="text-align: center;">MaximumQ<br>
   </td>
-  <td style="text-align: center;">F10A<br>
+  <td style="text-align: center;">F10B<br>
   </td>
   <td style="text-align: left;">Charge in largest bunch.&nbsp; &nbsp; Value is in units of mA unless the beam 
 current value is not available in which case the units are simply scaled
@@ -204,12 +204,20 @@ current value is not available in which case the units are simply scaled
   </td>
 </tr>
 <tr>
-  <td style="text-align: center;">maximumADC</td>
+  <td style="text-align: center;">MaximumADC</td>
   <td style="text-align: center;">F109<br>
   </td>
   <td style="text-align: left;">Highest ADC reading.<br>
 </td>
+</tr><tr>
+  <td style="text-align: center;">MaximumV<br>
+  </td>
+  <td style="text-align: center;">F10A<br>
+  </td>
+  <td style="text-align: left;">Highest voltage reading.<br>
+  </td>
 </tr>
+
 
 
         
@@ -250,7 +258,7 @@ current value is not available in which case the units are simply scaled
     <br>
 
     
-<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" border="1" cellspacing="2" cellpadding="2">
+<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" cellspacing="2" cellpadding="2" border="1">
 
       <tbody>
         <tr>
@@ -262,9 +270,9 @@ current value is not available in which case the units are simply scaled
             ASYN<br>
             Subaddress<br>
           </th>
-          <td valign="middle" align="center"><b>FTVL</b><br>
+          <td align="center" valign="middle"><b>FTVL</b><br>
 </td>
-<td valign="middle" align="center"><b>NELM</b><br>
+<td align="center" valign="middle"><b>NELM</b><br>
 </td>
 <th style="vertical-align: middle; text-align: center;">Description<br>
           </th>
@@ -302,7 +310,7 @@ Set PINI="YES", DTYP=asynFloat64ArrayOut, INP="@asyn($(PORT) <span style="font-s
 
 
     
-<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" border="1" cellspacing="2" cellpadding="2">
+<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" cellspacing="2" cellpadding="2" border="1">
 
 
       <tbody>
@@ -315,9 +323,9 @@ Set PINI="YES", DTYP=asynFloat64ArrayOut, INP="@asyn($(PORT) <span style="font-s
             ASYN<br>
             Subaddress<br>
           </th>
-          <td valign="middle" align="center"><b>FTVL</b><br>
+          <td align="center" valign="middle"><b>FTVL</b><br>
 </td>
-<td valign="middle" align="center"><b>NELM</b><br>
+<td align="center" valign="middle"><b>NELM</b><br>
 </td>
 <th style="vertical-align: middle; text-align: center;">Description<br>
           </th>
@@ -361,7 +369,7 @@ Set PINI="YES", DTYP=asynFloat64ArrayOut, INP="@asyn($(PORT) <span style="font-s
       italic;">xxx</span> is a numeric value as described in the
     following table.<span style="font-style: italic;"></span><br>
     <br>
-    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" border="1" cellspacing="2" cellpadding="2">
+    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" cellspacing="2" cellpadding="2" border="1">
       <tbody>
         <tr>
           <td style="text-align: center;"><span style="font-weight:
@@ -402,7 +410,7 @@ Set PINI="YES", DTYP=asynFloat64ArrayOut, INP="@asyn($(PORT) <span style="font-s
       italic;">xxx</span> is a numeric value as described in the
     following table.<br>
     &nbsp; <br>
-    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" border="1" cellspacing="2" cellpadding="2">
+    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" cellspacing="2" cellpadding="2" border="1">
       <tbody>
         <tr>
           <td style="text-align: center;"><span style="font-weight:
@@ -440,7 +448,7 @@ Set DTYP=asynInt32 and OUT="@asyn($(PORT) <span style="font-style: italic;">xxx<
 <br>
 
     
-<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" border="1" cellspacing="2" cellpadding="2">
+<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" cellspacing="2" cellpadding="2" border="1">
 
       <tbody>
         <tr>
@@ -578,7 +586,17 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
     <td style="text-align: center;">longout</td>
 <td style="text-align: left;">Sample values less than this fraction (in parts per million) of the peak ADC reading will be ignored.<br>
     </td>
-  </tr>
+  </tr><tr>
+  <td style="text-align: center;">ignoreCalibration<br>
+  </td>
+  <td style="text-align: center;">0x1F0C<br>
+  </td>
+  <td style="text-align: center;">bo<br>
+  </td>
+  <td style="text-align: left;">Inhibit application of calibration factors to ADC readings.<br>
+  </td>
+</tr>
+
 
 
 
@@ -588,7 +606,7 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
     <br><br>
 <br>
     <h2>String Input Records</h2>
-<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" border="1" cellspacing="2" cellpadding="2">
+<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" cellspacing="2" cellpadding="2" border="1">
 <tbody><tr><td style="text-align: center;"><span style="font-weight:
               bold;">Name</span><br>
           </td><th style="text-align: center;">DTYP<br>
