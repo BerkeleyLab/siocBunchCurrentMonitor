@@ -22,12 +22,6 @@
 #define ACQ_CHANNEL_COUNT 2
 
 /*
- * Time conversion
- */
-#define NOMINAL_RF_FREQUENCY 499.642e6
-#define NS_PER_TICK (1.0e9 / ((NOMINAL_RF_FREQUENCY / 4)))
-
-/*
  * Local ASYN subaddress
  * Augments values in bcmProtocol.h and hsdProtocol.h
  */
@@ -133,7 +127,7 @@ typedef struct drvPvt {
     int             interleaveStride;
     int             evrTriggerCode;
     int             evrInjectionCode;
-    int             evrTicksPerSecond;
+    int             evr_nsPerTick;
 
     /*
      * Local state
@@ -634,7 +628,8 @@ setTimestamp(drvPvt *pdpvt, int isValid,
     epicsTimeStamp iocTime;
 
     epicsTimeGetCurrent(&iocTime);
-    if (isValid && (posixXeconds != 0) && ((x = ticks * NS_PER_TICK) < 5.5e9)) {
+    if (isValid && (posixXeconds != 0)
+     && ((x = ticks * pdpvt->evr_nsPerTick) < 3.5e9)) {
         int diff;
         if (posixXeconds > POSIX_TIME_AT_EPICS_EPOCH)
             ts->secPastEpoch = posixXeconds - POSIX_TIME_AT_EPICS_EPOCH;
@@ -1345,7 +1340,7 @@ bunchCurrentMonitorConfigure(
     pdpvt->interleaveStride = interleaveStride;
     pdpvt->evrTriggerCode = evrTriggerCode;
     pdpvt->evrInjectionCode = evrInjectionCode;
-    pdpvt->evrTicksPerSecond = evrTicksPerSecond;
+    pdpvt->evr_nsPerTick = 1.0e9 / evrTicksPerSecond;
     if ((samplesPerPass < 10)
      || (samplesPerPass > (1<<17))
      || (interleaveStride < 1)
