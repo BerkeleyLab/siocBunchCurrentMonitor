@@ -62,8 +62,9 @@ record(fanout, "$(P)$(R)reconnC_") {
     field(EVNT, "RECON")
     field(LNKD, "$(P)$(R)acq:data:negate")
     field(LNK1, "$(P)$(R)acq:trig:negate")
-    field(LNK2, "$(P)$(R)acq:filter")
-    field(LNK3, "$(P)$(R)acq:filterDelay")
+    field(LNK2, "$(P)$(R)acq:ignoreCalibration")
+    field(LNK3, "$(P)$(R)acq:filter")
+    field(LNK4, "$(P)$(R)acq:filterDelay")
 }
 
 #
@@ -181,6 +182,14 @@ record(bo, "$(P)$(R)acq:trig:negate") {
     field(OUT,  "@asyn($(PORT), 0xF106, 1)")
     field(ZNAM, "Normal")
     field(ONAM, "Negate")
+    info(autosaveFields_pass0, "VAL")
+}
+record(bo, "$(P)$(R)acq:ignoreCalibration") {
+    field(DESC, "Ignore calibration readings")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT), 0xF10C, 1)")
+    field(ZNAM, "Apply")
+    field(ONAM, "Ignore")
     info(autosaveFields_pass0, "VAL")
 }
 
@@ -349,11 +358,20 @@ record(ai, "$(P)$(R)MaximumADC") {
     field(PREC, "4")
     field(SCAN, "I/O Intr")
 }
+record(ai, "$(P)$(R)MaximumV") {
+    field(DESC, "Maximum voltage")
+    field(DTYP, "asynFloat64")
+    field(TSE,  "-2")
+    field(INP,  "@asyn($(PORT), 0xF10A, 1)")
+    field(EGU,  "counts")
+    field(PREC, "4")
+    field(SCAN, "I/O Intr")
+}
 record(ai, "$(P)$(R)MaximumQ") {
     field(DESC, "Maximum charge in a bunch")
     field(DTYP, "asynFloat64")
     field(TSE,  "-2")
-    field(INP,  "@asyn($(PORT), 0xF10A, 1)")
+    field(INP,  "@asyn($(PORT), 0xF10B, 1)")
     field(EGU,  "mA")
     field(PREC, "3")
     field(HIGH, "5.5")
