@@ -23,7 +23,7 @@ after a programmable amplifier gain change. <br>
         script and pick an appropriate ADC sampling frequency.&nbsp;
         Running the output of the script through ’sort -n’ puts things
         into a nice order.&nbsp; The maximum number of ADC samples per
-        turn is 131072.</li>
+        turn is 262144.</li>
   <li>Follow the steps in the high speed digitizer documentation to set the timing system components.<br>
   </li>
   <li>If using EDM, edit BCM_RawData.edl and set the X axis label to
@@ -162,7 +162,7 @@ XM-500 mezzanine card that is supplied with the ZCU111 kit.&nbsp; Open
 the block design and configure the ADCs to AC Link coupling then 
 regenerate the block design and rebuild the project.&nbsp; On startup 
 there will be lots of messages about inability to set values to the 
-analog front end card components, but these can be ignored.&nbsp; The RF
+analog front end card components, but these can be ignored.&nbsp; To properly perform an initial calibration the RF
  ADCs require that there be no signal present during a (re)start 
 operation.&nbsp; This can not be controlled by the FPGA when the XM-500 
 is used so the ADC should be restarted when no beam signal is present.<br>
