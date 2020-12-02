@@ -1,0 +1,37 @@
+# Subset of high speed digitizer perADC.template
+record(ao, "$(P)$(R)In$(I):gain") {
+    field(DESC, "Programmable gain")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT), 0x180$(C), 1)")
+    field(EGU,  "dB")
+    field(LINR, "SLOPE")
+    field(ESLO, "-1.0")
+    field(EOFF, "26")
+    field(LOPR, "-6")
+    field(HOPR, "26")
+    field(DRVL, "-6")
+    field(DRVH, "26")
+    info(autosaveFields_pass0, "VAL")
+}
+record(mbbo, "$(P)$(R)In$(I):coupling") {
+    field(DESC, "In coupling")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT), 0x1C0$(C), 1)")
+    field(ZRVL, "0")
+    field(ZRST, "DC")
+    field(ONVL, "1")
+    field(ONST, "AC")
+    field(TWVL, "2")
+    field(TWST, "Calibrate")
+    field(THVL, "3")
+    field(THST, "Training")
+    info(autosaveFields_pass0, "VAL")
+}
+# Push values on (re)connect
+record(fanout, "$(P)$(R)In$(I):reconn_") {
+    field(DESC, "Push channel $(C) settings on (re)connect")
+    field(SCAN, "Event")
+    field(EVNT, "RECON")
+    field(LNK1, "$(P)$(R)In$(I):gain")
+    field(LNK2, "$(P)$(R)In$(I):coupling")
+}
