@@ -11,6 +11,13 @@ file "perBuildDate.template"
   { "\$(P)", "\$(R)", "\$(PORT)",  "softwareBuildDate", 1 }
 }
 
+file "perSerialNumber.template"
+{ pattern
+{ P,     R,       PORT,            NAME,  A }
+  { "\$(P)", "\$(R)", "\$(PORT)",  "DFE", 4 }
+  { "\$(P)", "\$(R)", "\$(PORT)",  "AFE", 5 }
+}
+
 file "perADC.template"
 { pattern
 {    P     R,    PORT,        I, C }

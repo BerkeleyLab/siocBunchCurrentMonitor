@@ -1,0 +1,7 @@
+record(longin, "$(P)$(R)$(NAME)sn") {
+    field(DESC, "$(NAME) serial number")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT) 0x000$(A) 0)")
+    field(SCAN, "Event")
+    field(EVNT, "RECON")
+}
