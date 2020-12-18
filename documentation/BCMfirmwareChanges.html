@@ -139,21 +139,30 @@ LMK04208 jitter cleaner settings are the same as those of the high speed
 <ul>
   </ul></div>
 <ul>
-  <li>Run the checkInterleave.py script in the 
+  
+<li>Run the checkInterleave.py script in the 
 WorkspaceBCM/BunchCurrentMonitor/scripts directory to find an acceptable
  sampling frequency and interleave factor.</li>
+
   <li>Run the TICS Pro software (Windows only) to produce a set of LMX2594 register values.</li>
-  <li>If the event receiver frequency is significantly different than 
-the value noted above then it may be necessary to run TICS Pro to get a 
+  <li>Run TICS Pro to get a 
 new set of LMK04208 register values as well.&nbsp; Make sure that all 
 the constraints noted in the HSD documentation are met.</li>
   <li>Run the createRFCLKheader.sh script in the 
 WorkspaceBCM/BunchCurrentMonitor/scripts directory to convert the TICS Pro '.tcs' files to C initializers.</li>
   <li>Edit config.h and set the values based on the above.&nbsp; The 
-MMCM multiplier should be set to place the VCO between 600 and 1440 
+MMCM multiplier should be set to place the MMCM VCO between 800 and 1440
+ 
 MHz.&nbsp; The MMCM multiplier and divider fractions, if any, must be an
  integer number of eighths (0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 
-0.875).</li>
+0.875).&nbsp; You can also use the the Vivado block design editor to 
+determine the settings and then copy the multiplier and divider value 
+that the design wizard chooses.<br>
+</li>
+<li>Edit the HighSpeedDigitizerTop.xdc constraints file and enter the 
+appropriate numbers for the FPGA_REFCLK_OUT_C_P and SYSREF_FPGA_C_P 
+clocks periods.</li>
+
 </ul>
 
 <h1>Using XM-500</h1>
@@ -174,7 +183,7 @@ is used so the ADC should be restarted when no beam signal is present.<br>
 WorkspaceBCM/BunchCurrentMonitor/src directory to create gpioIDX.v in the firmware source directory.</li>
   <li>Change directories to the firmware source directory (HighSpeedDigitizer/HighSpeedDigitizer.srcs/sources_1/hdl).</li>
   <li>Run the startVivado.sh script to start the Vivado session.</li>
-  <li>Click the 'Run Synthesis' command and work through the synthesis, implementation, and bistream generation steps.<br>
+  <li>Click the 'Run Synthesis' command and work through the synthesis, implementation, and bitstream generation steps.<br>
   </li>
   <li>Export the hardware to HighSpeedDigitizer/BunchCurrentMonitor.xsa.</li>
   <li>Start Vitis and set the workspace to HighSpeedDigitizer/WorkspaceBCM.</li>
@@ -199,5 +208,6 @@ FPGA or mount a microSD card and copy the bootable image to it.<br>
       <blockquote> </blockquote>
     </blockquote>
   
+
 
 </body></html>
