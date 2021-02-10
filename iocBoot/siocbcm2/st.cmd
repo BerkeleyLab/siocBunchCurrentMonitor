@@ -23,7 +23,7 @@ epicsEnvSet("IOCSH_TOP","$(EPICS_BASE)/../modules/soft/iocsh")
 epicsEnvSet("ENGINEER", "wenorum")
 epicsEnvSet("LOCATION", "")
 epicsEnvSet("WIKI", "")
-epicsEnvSet("IOCNAME", "siocbcm2")
+epicsEnvSet("IOCNAME", "bcm2")
 
 ###############################################################################
 # Register all support components
