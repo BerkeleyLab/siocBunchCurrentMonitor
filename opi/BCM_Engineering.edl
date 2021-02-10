@@ -2578,6 +2578,7 @@ x 475
 y 140
 w 49
 h 15
+controlPv "$(P)$(R)evrStatus_"
 lineColor index 14
 onColor index 15
 offColor index 3
