@@ -514,7 +514,7 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
     }
     else {
         int bucketOfPeak = indexOfPeak / SAMPLES_PER_BUCKET;
-        int cutoff = peakValue * (pdpvt->squelch) / 1.0e6;
+        int cutoff = peakValue * (pdpvt->squelch / 1.0e6);
         epicsTimeStamp now;
         double elapsed;
         double scaleFactor;
