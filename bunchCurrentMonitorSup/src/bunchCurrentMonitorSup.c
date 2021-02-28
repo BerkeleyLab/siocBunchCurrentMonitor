@@ -509,8 +509,11 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
     asynPrint(pasynUser, ASYN_TRACEIO_DRIVER, "peakValue: %d  Index: %d\n",
                                                             peakValue, indexOfPeak);
     if (peakValue < MINIMUM_CUTOFF) {
-        for (i = 0 ; i < pdpvt->bunchesPerTurn ; i++)
-            memset (pdpvt->bunchQ, 0, sizeof(*pdpvt->bunchQ) * pdpvt->bunchesPerTurn);
+        for (i = 0 ; i < pdpvt->bunchesPerTurn ; i++) {
+            pdpvt->bunchQ[i] = 0;
+        }
+        pdpvt->maxQ = 1;
+
     }
     else {
         int bucketOfPeak = indexOfPeak / SAMPLES_PER_BUCKET;
@@ -522,6 +525,7 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
         /*
          * Sum samples around peaks
          */
+        pdpvt->maxQ = 0;
         if (cutoff < MINIMUM_CUTOFF) cutoff = MINIMUM_CUTOFF;
         for (i = 0 ; i < pdpvt->bunchesPerTurn ; i++) {
             int ix, j, s;
@@ -579,6 +583,7 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
             }
             pdpvt->bunchQ[b] = sum;
             totalCount += sum;
+            if (sum > pdpvt->maxQ) pdpvt->maxQ = sum;
         }
 
         /*
@@ -590,16 +595,17 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
          */
         epicsTimeGetCurrent(&now);
         elapsed = epicsTimeDiffInSeconds(&now, &pdpvt->whenCurrentUpdated);
-        if ((elapsed < 0) || (elapsed > 30) || (pdpvt->beamCurrent <= 0))
-            scaleFactor = 1.0;
-        else
+        if ((elapsed < 0) || (elapsed > 30) || (pdpvt->beamCurrent <= 1000000)) {
+            scaleFactor = 1.0 / pdpvt->maxQ;
+            pdpvt->maxQ = 1.0;
+        }
+        else {
             scaleFactor = pdpvt->beamCurrent / (totalCount * 1e6);
-        pdpvt->maxQ = 0;
+        }
         for (i = 0 ; i < pdpvt->bunchesPerTurn ; i++) {
             pdpvt->bunchQ[i] *= scaleFactor;
             pdpvt->bunchQdelta[i] = (pdpvt->bunchQ[i] - pdpvt->bunchQprev[i]);
             pdpvt->bunchQprev[i] = pdpvt->bunchQ[i];
-            if (pdpvt->bunchQ[i] > pdpvt->maxQ) pdpvt->maxQ = pdpvt->bunchQ[i];
         }
     }
 }
