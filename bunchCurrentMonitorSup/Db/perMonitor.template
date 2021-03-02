@@ -14,6 +14,15 @@ record (bi, "$(P)$(R)sysmonTrig_") {
 }
 
 #
+# Software reboot support
+#
+record(longout, "$(P)$(R)FPGA:reboot") {
+    field(DESC, "Write 1, 100, 10000 to force reboot")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT) 0x1F00 0)")
+}
+
+#
 # Push values to FPGA on reconnection.
 # Monitor the status of a periodically-scanned readback to
 # detect reconnection or FPGA power up.
