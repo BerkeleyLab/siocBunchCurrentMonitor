@@ -1006,7 +1006,8 @@ int32Read(void *pvt, asynUser *pasynUser, epicsInt32 *value)
         status = cmdWriteRead(pdpvt, pasynUser, 0, &nRead);
         processMonitorPacket(pdpvt, status, nRead);
         if ((status == asynSuccess) && (nRead >= 1)) {
-            *value = pdpvt->replyPacket.args[nRead-1];
+            /* Channel count and power-up status are in last word */
+            *value = pdpvt->replyPacket.args[nRead-1] & 0xFFFF;
         }
         break;
 
