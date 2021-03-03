@@ -469,7 +469,7 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
 static void
 determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
 {
-    int sum = 0;
+    int sum = 0, maxSum = 0;
     int peakValue = -100000;
     int indexOfPeak = 0;
     int totalCount = 0;
@@ -525,7 +525,6 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
         /*
          * Sum samples around peaks
          */
-        pdpvt->maxQ = 0;
         if (cutoff < MINIMUM_CUTOFF) cutoff = MINIMUM_CUTOFF;
         for (i = 0 ; i < pdpvt->bunchesPerTurn ; i++) {
             int ix, j, s;
@@ -583,7 +582,7 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
             }
             pdpvt->bunchQ[b] = sum;
             totalCount += sum;
-            if (sum > pdpvt->maxQ) pdpvt->maxQ = sum;
+            if (sum > maxSum) maxSum = sum;
         }
 
         /*
@@ -596,12 +595,12 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
         epicsTimeGetCurrent(&now);
         elapsed = epicsTimeDiffInSeconds(&now, &pdpvt->whenCurrentUpdated);
         if ((elapsed < 0) || (elapsed > 30) || (pdpvt->beamCurrent <= 1000000)) {
-            scaleFactor = 1.0 / pdpvt->maxQ;
-            pdpvt->maxQ = 1.0;
+            scaleFactor = 1.0 / maxSum;
         }
         else {
             scaleFactor = pdpvt->beamCurrent / (totalCount * 1e6);
         }
+        pdpvt->maxQ = maxSum * scaleFactor;
         for (i = 0 ; i < pdpvt->bunchesPerTurn ; i++) {
             pdpvt->bunchQ[i] *= scaleFactor;
             pdpvt->bunchQdelta[i] = (pdpvt->bunchQ[i] - pdpvt->bunchQprev[i]);
