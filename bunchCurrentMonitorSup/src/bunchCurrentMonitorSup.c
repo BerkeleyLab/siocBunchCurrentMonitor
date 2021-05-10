@@ -615,8 +615,8 @@ applyOffset(int rawValue, int offset, int negate)
 {
     int v = rawValue - offset;
     if (negate) v = -v;
-    if (v > 32767) return 32767;
-    if (v < -32768) return -32768;
+    if (v > SHRT_MAX) return SHRT_MAX;
+    if (v < SHRT_MIN) return SHRT_MIN;
     return v;
 }
 
