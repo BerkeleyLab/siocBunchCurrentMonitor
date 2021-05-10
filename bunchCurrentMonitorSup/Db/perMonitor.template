@@ -34,18 +34,13 @@ record(calcout, "$(P)$(R)reconnChk_") {
     field(INPD, "0")
     field(CALC, "A=0&&((D!=0)||B);D:=A")
     field(OOPT, "When Non-zero")
-    field(OUT,  "$(P)$(R)reconnA_.PROC")
+    field(OUT,  "$(P)$(R)reconnE_.PROC")
 }
-record(fanout, "$(P)$(R)reconnA_") {
-    field(PINI, "YES")
-    field(LNK1, "$(P)$(R)evrClkPerTurn")
-    field(LNK2, "$(P)$(R)reconnX_")
-    field(FLNK, "$(P)$(R)clrPowerup_")
-}
-record(event, "$(P)$(R)reconnX_") {
+record(event, "$(P)$(R)reconnE_") {
     field(DTYP, "Soft Channel")
     field(VAL,  "RECON")
     field(PINI, "RUNNING")
+    field(FLNK, "$(P)$(R)clrPowerup_")
 }
 record(longout, "$(P)$(R)clrPowerup_") {
     field(DESC, "Clear FPGA power-up status")
@@ -443,6 +438,20 @@ record(longin, "$(P)$(R)rfADCstatus") {
     field(DESC, "RF ADC status (Per chan overvolt:clip)")
     field(DTYP, "asynInt32")
     field(INP,  "@asyn($(PORT), 0x2018, 0)")
+    field(SCAN, "I/O Intr")
+    field(TSE,  "-2")
+}
+record(longin, "$(P)$(R)mgtSyncLost") {
+    field(DESC, "Count MGT Rx synchroniziation losses)")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT), 0x2119, 0)")
+    field(SCAN, "I/O Intr")
+    field(TSE,  "-2")
+}
+record(longin, "$(P)$(R)mgtRxSlide") {
+    field(DESC, "Count MGT Rx slide reqeusts)")
+    field(DTYP, "asynInt32")
+    field(INP,  "@asyn($(PORT), 0x2219, 0)")
     field(SCAN, "I/O Intr")
     field(TSE,  "-2")
 }
