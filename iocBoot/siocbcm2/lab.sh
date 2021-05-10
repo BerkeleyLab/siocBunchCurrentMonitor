@@ -1,6 +1,6 @@
 #!/bin/sh
 
-BCM_ADDRESS="${BCM_ADDRESS=192.168.1.136}"
+BCM_ADDRESS="${BCM_ADDRESS=192.168.1.211}"
 case "$#" in
     1)  BCM_ADDRESS="$1" ;;
     *)
