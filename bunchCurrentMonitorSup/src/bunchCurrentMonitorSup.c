@@ -1,6 +1,7 @@
 /*
  * Bunch current monitor device support
  */
+#include <limits.h>
 #include <string.h>
 #include <epicsStdio.h>
 #include <epicsString.h>
@@ -20,6 +21,11 @@
 #include "bcmProtocol.h"
 
 #define ACQ_CHANNEL_COUNT 2
+
+#define AFE_COUPLING_DC         0
+#define AFE_COUPLING_AC         1
+#define AFE_COUPLING_CALIBRATE  2
+#define AFE_COUPLING_TRAINING   3
 
 /*
  * Local ASYN subaddress
@@ -469,7 +475,6 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
 static void
 determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
 {
-    int sum = 0, maxSum = 0;
     int peakValue = -100000;
     int indexOfPeak = 0;
     int totalCount = 0;
@@ -478,20 +483,12 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
     int i;
     double voltsPerCount;
 
-    /* Find peak, remove DC offset */
+    /* Find peak */
     pdpvt->peakADC = 0;
     for (i = 0 ; i < pdpvt->samplesPerPass ; i++) {
-        sum += pdpvt->dataFiltered[i];
-    }
-    sum /= pdpvt->samplesPerPass;
-    for (i = 0 ; i < pdpvt->samplesPerPass ; i++) {
-        int a = pdpvt->dataFiltered[i];
+        int v = pdpvt->dataFiltered[i];
         int r = pdpvt->dataRaw[i];
-        int v = a - sum;
-        if (r > pdpvt->peakADC) pdpvt->peakADC = r;
-        if (v > 32767) v = 32767;
-        if (v < -32768) v = -32768;
-        pdpvt->dataFiltered[i] = v;
+        if (abs(r) > pdpvt->peakADC) pdpvt->peakADC = r;
         if (v > peakValue) {
             peakValue = v;
             indexOfPeak = i;
@@ -518,6 +515,7 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
     else {
         int bucketOfPeak = indexOfPeak / SAMPLES_PER_BUCKET;
         int cutoff = peakValue * (pdpvt->squelch / 1.0e6);
+        int maxSum = 0;
         epicsTimeStamp now;
         double elapsed;
         double scaleFactor;
@@ -617,8 +615,8 @@ applyOffset(int rawValue, int offset, int negate)
 {
     int v = rawValue - offset;
     if (negate) v = -v;
-    if (v < -32768) return -32768;
     if (v > 32767) return 32767;
+    if (v < -32768) return -32768;
     return v;
 }
 
@@ -706,8 +704,12 @@ readWaveforms(drvPvt *pdpvt, asynUser *pasynUser, int nRead)
         if (pdpvt->ignoreCalibration) {
             cp->offset = 0;
         }
+        else if ((cp->coupling == AFE_COUPLING_AC)
+              || (cp->coupling == AFE_COUPLING_TRAINING)) {
+            cp->offset = cp->open;
+        }
         else {
-            cp->offset = (cp->coupling==1) ?  cp->open : cp->gnd;
+            cp->offset = cp->gnd;
         }
     }
     for (;;) {
@@ -798,27 +800,47 @@ findTrigger(drvPvt *pdpvt)
 }
 
 /*
- * Apply digital filter
+ * Apply digital filters
  */
 static void
-applyFilter(drvPvt *pdpvt, int16_t *src, int16_t *dest)
+applyFilter(drvPvt *pdpvt, const int16_t *src, int16_t *dest)
 {
-    int i, j;
-    int offset = pdpvt->filterCoefficientCount - pdpvt->filterDelay;
+    int i, offset;
+    int sampleSum = 0;
 
-    if (pdpvt->filterCoefficients && (pdpvt->filterCoefficientCount > 0)) {
-        for (i = 0 ; i < pdpvt->samplesPerPass ; i++) {
-            double sum = 0.0;
-            for (j = 0 ; j < pdpvt->filterCoefficientCount ; j++) {
-                sum += src[WRAP_SAMPLE_INDEX(i+j)]*pdpvt->filterCoefficients[j];
-            }
-            if (sum > 32767) sum = 32767;
-            if (sum < -32768) sum = -32768;
-            dest[WRAP_SAMPLE_INDEX(i+offset)] = sum;
-        }
+    /* Avoid modulus of negative number */
+    if (pdpvt->filterDelay < 0) {
+        offset = pdpvt->samplesPerPass -
+                           (-pdpvt->samplesPerPass % pdpvt->samplesPerPass);
     }
-    else{
-        memcpy(dest, src, pdpvt->samplesPerPass * sizeof *dest);
+    else {
+        offset = pdpvt->filterDelay % pdpvt->samplesPerPass;
+    }
+    for (i = 0 ; i < pdpvt->samplesPerPass ; i++) {
+        short filteredValue;
+        if (pdpvt->filterCoefficientCount > 0) {
+            int j;
+            double fSum = 0.0;
+            for (j = 0 ; j < pdpvt->filterCoefficientCount ; j++) {
+                fSum += src[WRAP_SAMPLE_INDEX(i+j)] *
+                                                   pdpvt->filterCoefficients[j];
+            }
+            if (fSum > SHRT_MAX) fSum = SHRT_MAX;
+            if (fSum < SHRT_MIN) fSum = SHRT_MIN;
+            filteredValue = fSum;
+        }
+        else {
+            filteredValue = src[i];
+        }
+        dest[WRAP_SAMPLE_INDEX(i+offset)] = filteredValue;
+        sampleSum += filteredValue;
+    }
+    sampleSum /= pdpvt->samplesPerPass;
+    for (i = 0 ; i < pdpvt->samplesPerPass ; i++) {
+        int v = dest[i] - sampleSum;
+        if (v > SHRT_MAX) v = SHRT_MAX;
+        if (v < SHRT_MIN) v = SHRT_MIN;
+        dest[i] = v;
     }
 }
 
@@ -1210,8 +1232,7 @@ asynFloat64ArrayWrite(void *pvt, asynUser *pasynUser, epicsFloat64 *value, size_
     drvPvt *pdpvt = (drvPvt *)pvt;
     size_t l = n * sizeof *value;
 
-    free(pdpvt->filterCoefficients);
-    pdpvt->filterCoefficients = malloc(l);
+    pdpvt->filterCoefficients = realloc(pdpvt->filterCoefficients, l);
     if (pdpvt->filterCoefficients == NULL) {
         pdpvt->filterCoefficientCount = 0;
         epicsSnprintf(pasynUser->errorMessage, pasynUser->errorMessageSize,
