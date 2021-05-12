@@ -29,7 +29,7 @@ file "perSysmonChan.template"
 { pattern
 { P  R,    PORT,                   NAME,    A,        EGU,           ESLO,    EOFF, PREC, LOPR,  HOPR,   LOLO,    LOW,   HIGH,   HIHI,  LLSV,   LSV,   HSV,  HHSV,       DESC }
  { \$(P),\$(R),\$(PORT)      "VccINT:V", 0x2102,      "V",        1.25e-3,       0,    4,    0,     5,   0.75,   0.80,   0.95,   1.00, MAJOR, MINOR, MINOR, MAJOR, "VccINT voltage" }
- { \$(P),\$(R),\$(PORT)      "VccINT:I", 0x2402,      "A",        1.25e-3,       0,    4,    0,     5,   0.40,   0.60,    4.5,    4.8, MAJOR, MINOR, MINOR, MAJOR, "VccINT current" }
+ { \$(P),\$(R),\$(PORT)      "VccINT:I", 0x2402,      "A",        1.25e-3,       0,    4,    0,     6,   3.80,   4.00,    5.0,    5.2, MAJOR, MINOR, MINOR, MAJOR, "VccINT current" }
  { \$(P),\$(R),\$(PORT)   "VccINT_IO:V", 0x2103,      "V",        1.25e-3,       0,    4,    0,     5,   0.75,   0.80,   0.95,   1.00, MAJOR, MINOR, MINOR, MAJOR, "VccINT I/O BRAM voltage" }
  { \$(P),\$(R),\$(PORT)   "VccINT_IO:I", 0x2403,      "A",         500e-6,       0,    4,    0,     5,   0.10,   0.20,    2.5,    2.8, MAJOR, MINOR, MINOR, MAJOR, "VccINT I/O BRAM current" }
  { \$(P),\$(R),\$(PORT)      "Vcc1V8:V", 0x2104,      "V",        1.25e-3,       0,    4,    0,     5,   1.60,   1.70,   1.90,   2.00, MAJOR, MINOR, MINOR, MAJOR, "1.8V supply voltage" }
@@ -61,8 +61,8 @@ file "perSysmonChan.template"
  { \$(P),\$(R),\$(PORT)     "Util3V3:V", 0x2111,      "V",      3.9062e-3,       0,    4,    0,     5,   3.20,   3.10,   3.40,   3.50, MAJOR, MINOR, MINOR, MAJOR, "Utility 3.3V supply voltage" }
  { \$(P),\$(R),\$(PORT)     "Util3V3:I", 0x2211,      "A",      3.9062e-3,       0,    4,    0,    10,   0.00,   0.10,   7.00,   8.00, MAJOR, MINOR, MINOR, MAJOR, "Utility 3.3V supply current" }
 
- { \$(P),\$(R),\$(PORT)       "PL:temp", 0x2112,"degrees C",          0.1,        0,   3,    0,   100,      5,     10,     65,     75, MAJOR, MINOR, MINOR, MAJOR, "Programmable logic temperature" }
- { \$(P),\$(R),\$(PORT)       "PS:temp", 0x2212,"degrees C",          0.1,        0,   3,    0,   100,      5,     10,     65,     75, MAJOR, MINOR, MINOR, MAJOR, "Processing system temperature" }
+ { \$(P),\$(R),\$(PORT)       "PL:temp", 0x2112,"degrees C",          0.1,        0,   3,    0,   100,      5,     10,     70,     75, MAJOR, MINOR, MINOR, MAJOR, "Programmable logic temperature" }
+ { \$(P),\$(R),\$(PORT)       "PS:temp", 0x2212,"degrees C",          0.1,        0,   3,    0,   100,      5,     10,     70,     75, MAJOR, MINOR, MINOR, MAJOR, "Processing system temperature" }
  { \$(P),\$(R),\$(PORT)   "ADC_AXI_CLK", 0x2013,    "MHz",           1e-6,        0,   9,    0,   250,    453,    454,    455,    456, MAJOR, MINOR, MINOR, MAJOR, "ADC AXI clock frequency" }
 
  { \$(P),\$(R),\$(PORT)      "SFP:temp", 0x2315,"degrees C",   3.90625e-3,        0,   3,    0,   100,      5,     10,     65,     75, MAJOR, MINOR, MINOR, MAJOR, "EVR SFP temperature" }
