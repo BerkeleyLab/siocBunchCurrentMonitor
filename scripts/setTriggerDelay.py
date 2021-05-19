@@ -37,7 +37,7 @@ def getPV(suffix):
         sys.exit(1)
     pv.get_ctrlvars()
     if (pv.severity != 0):
-        print('Value of "%s" is questionable -- severity=%d.\n' % (pvName, pv.severity), file=sys.stderr)
+        print('Value of "%s" is questionable -- severity=%d.' % (pvName, pv.severity), file=sys.stderr)
         sys.exit(1)
     return pv
     
