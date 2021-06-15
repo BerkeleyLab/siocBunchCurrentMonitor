@@ -3,9 +3,9 @@ beginScreenProperties
 major 4
 minor 0
 release 1
-x 160
-y 176
-w 1110
+x 139
+y 593
+w 1100
 h 600
 font "helvetica-medium-r-18.0"
 ctlFont "helvetica-medium-r-12.0"
@@ -20,6 +20,7 @@ ctlBgColor2 index 21
 topShadowColor index 2
 botShadowColor index 0
 title "Bunch Current Monitor"
+showGrid
 endScreenProperties
 
 # (X-Y Graph)
@@ -31,7 +32,7 @@ release 0
 # Geometry
 x 2
 y 64
-w 1106
+w 1097
 h 525
 # Appearance
 border
@@ -152,8 +153,8 @@ beginObjectProperties
 major 4
 minor 4
 release 0
-x 1005
-y 33
+x 992
+y 16
 w 95
 h 24
 fgColor index 14
