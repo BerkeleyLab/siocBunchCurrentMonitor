@@ -1784,26 +1784,6 @@ endGroup
 
 endObjectProperties
 
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 5
-y 566
-w 100
-h 16
-font "helvetica-medium-r-14.0"
-fontAlign "right"
-fgColor index 14
-bgColor index 19
-useDisplayBg
-value {
-  "Trigger ADC"
-}
-endObjectProperties
-
 # (Group)
 object activeGroupClass
 beginObjectProperties
@@ -2540,86 +2520,6 @@ beginObjectProperties
 major 4
 minor 0
 release 0
-x 23
-y 596
-w 587
-h 122
-
-beginGroup
-
-# (Slider)
-object activeSliderClass
-beginObjectProperties
-major 4
-minor 0
-release 0
-x 23
-y 628
-w 587
-h 90
-fgColor index 14
-bgColor index 3
-2ndBgColor index 31
-controlColor index 14
-indicatorColor index 7
-font "helvetica-medium-r-12.0"
-controlPv "$(P)$(R)In:trig:gain"
-controlLabel "Gain (dB)"
-readLabelType "pvName"
-increment 1
-incMultiplier 10
-limitsFromDb
-displayFormat "FFloat"
-endObjectProperties
-
-# (Menu Button)
-object activeMenuButtonClass
-beginObjectProperties
-major 4
-minor 0
-release 0
-x 203
-y 596
-w 100
-h 25
-fgColor index 14
-bgColor index 31
-inconsistentColor index 21
-topShadowColor index 30
-botShadowColor index 32
-controlPv "$(P)$(R)In:trig:coupling"
-font "helvetica-medium-r-14.0"
-endObjectProperties
-
-# (Menu Button)
-object activeMenuButtonClass
-beginObjectProperties
-major 4
-minor 0
-release 0
-x 113
-y 596
-w 80
-h 25
-fgColor index 14
-bgColor index 31
-inconsistentColor index 21
-topShadowColor index 30
-botShadowColor index 32
-controlPv "$(P)$(R)acq:trig:negate"
-font "helvetica-medium-r-14.0"
-endObjectProperties
-
-endGroup
-
-endObjectProperties
-
-# (Group)
-object activeGroupClass
-beginObjectProperties
-major 4
-minor 0
-release 0
 x 5
 y 457
 w 605
@@ -3016,6 +2916,106 @@ useDisplayBg
 value {
   "Squelch Level"
 }
+endObjectProperties
+
+endGroup
+
+endObjectProperties
+
+# (Group)
+object activeGroupClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 5
+y 596
+w 605
+h 122
+
+beginGroup
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 5
+y 606
+w 100
+h 16
+font "helvetica-medium-r-14.0"
+fontAlign "right"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "Trigger ADC"
+}
+endObjectProperties
+
+# (Slider)
+object activeSliderClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 23
+y 628
+w 587
+h 90
+fgColor index 14
+bgColor index 3
+2ndBgColor index 31
+controlColor index 14
+indicatorColor index 7
+font "helvetica-medium-r-12.0"
+controlPv "$(P)$(R)In:trig:gain"
+controlLabel "Gain (dB)"
+readLabelType "pvName"
+increment 1
+incMultiplier 10
+limitsFromDb
+displayFormat "FFloat"
+endObjectProperties
+
+# (Menu Button)
+object activeMenuButtonClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 203
+y 596
+w 100
+h 25
+fgColor index 14
+bgColor index 31
+inconsistentColor index 21
+topShadowColor index 30
+botShadowColor index 32
+controlPv "$(P)$(R)In:trig:coupling"
+font "helvetica-medium-r-14.0"
+endObjectProperties
+
+# (Menu Button)
+object activeMenuButtonClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 113
+y 596
+w 80
+h 25
+fgColor index 14
+bgColor index 31
+inconsistentColor index 21
+topShadowColor index 30
+botShadowColor index 32
+controlPv "$(P)$(R)acq:trig:negate"
+font "helvetica-medium-r-14.0"
 endObjectProperties
 
 endGroup
