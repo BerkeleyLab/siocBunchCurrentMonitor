@@ -71,7 +71,7 @@ first_index = (max_index - (SAMPLES_PER_BUCKET/4) + ADC_LEN) % ADC_LEN
 delayChange = (first_index + ADC_LEN - \
               ((args.cam - FIRST_BUCKET_NUMBER) * SAMPLES_PER_BUCKET)) % ADC_LEN
 newDelay = (dly + ADC_LEN - delayChange) % ADC_LEN
-print('Trigger delay value %d' % (dly),)
+print('Trigger delay value %d' % (dly), end=" ")
 if (delayChange == 0):
     if (args.update):
         print('already correct -- will not be updated.')
