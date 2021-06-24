@@ -4,8 +4,8 @@
 #include <stdint.h>
 
 #define HSD_PROTOCOL_UDP_PORT        50005
-#define HSD_PROTOCOL_MAGIC           0xBD008425
-#define HSD_PROTOCOL_MAGIC_SWAPPED   0x258400BD
+#define HSD_PROTOCOL_MAGIC           0xBD008426
+#define HSD_PROTOCOL_MAGIC_SWAPPED   0x268400BD
 #define HSD_PROTOCOL_ARG_CAPACITY    350
 
 struct hsdPacket {
