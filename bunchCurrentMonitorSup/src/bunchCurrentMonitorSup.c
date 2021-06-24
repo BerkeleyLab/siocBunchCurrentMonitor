@@ -172,8 +172,8 @@ typedef struct drvPvt {
     epicsTimeStamp  whenAcquired;
     epicsInt16     *dataRaw;
     epicsInt16     *trigRaw;
-    epicsInt16     *dataFiltered;
-    epicsInt16     *trigFiltered;
+    epicsFloat32   *dataFiltered;
+    epicsFloat32   *trigFiltered;
     epicsInt16     *peakLocation;
     epicsFloat32   *bunchQ;
     epicsFloat32   *bunchQprev;
@@ -348,17 +348,33 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
     while (pnode) {
         asynFloat32ArrayInterrupt *float32ArrayInterrupt = pnode->drvPvt;
         int idx = float32ArrayInterrupt->addr & HSD_PROTOCOL_CMD_MASK_IDX;
+        int n;
         epicsFloat32 *buf;
 
         pnode = (interruptNode *)ellNext(&pnode->node);
         switch (idx) {
-        case A_WAVEFORMS_IDX_BUNCH_Q:       buf = pdpvt->bunchQ;        break;
-        case A_WAVEFORMS_IDX_BUNCH_Q_DELTA: buf = pdpvt->bunchQdelta;   break;
+        case A_WAVEFORMS_IDX_DATA_FILTERED:
+            buf = pdpvt->dataFiltered;
+            n = pdpvt->samplesPerPass;
+            break;
+        case A_WAVEFORMS_IDX_TRIG_FILTERED:
+            buf = pdpvt->trigFiltered;
+            n = pdpvt->samplesPerPass;
+            break;
+        case A_WAVEFORMS_IDX_BUNCH_Q:
+            buf = pdpvt->bunchQ;
+            n = pdpvt->bunchesPerTurn;
+            break;
+        case A_WAVEFORMS_IDX_BUNCH_Q_DELTA:
+            buf = pdpvt->bunchQdelta;
+            n = pdpvt->bunchesPerTurn;
+            break;
         case A_WAVEFORMS_IDX_BUNCH_Q_INJ:
             if (!(pdpvt->acqStatus & BCM_PROTOCOL_ACQ_FOLLOWS_INJECTION)) {
                 continue;
             }
             buf = pdpvt->bunchQdelta;
+            n = pdpvt->bunchesPerTurn;
             break;
         default: continue;
         }
@@ -366,7 +382,7 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
         float32ArrayInterrupt->pasynUser->timestamp = pdpvt->whenAcquired;
         float32ArrayInterrupt->callback(float32ArrayInterrupt->userPvt,
                                         float32ArrayInterrupt->pasynUser,
-                                        buf, pdpvt->bunchesPerTurn);
+                                        buf, n);
     }
     pasynManager->interruptEnd(pdpvt->asynInterfaces.float32ArrayInterruptPvt);
 
@@ -381,8 +397,6 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
         switch (idx) {
         case A_WAVEFORMS_IDX_DATA_RAW:      buf = pdpvt->dataRaw;      break;
         case A_WAVEFORMS_IDX_TRIG_RAW:      buf = pdpvt->trigRaw;      break;
-        case A_WAVEFORMS_IDX_DATA_FILTERED: buf = pdpvt->dataFiltered; break;
-        case A_WAVEFORMS_IDX_TRIG_FILTERED: buf = pdpvt->trigFiltered; break;
         case A_WAVEFORMS_IDX_PEAK_LOCATION: buf = pdpvt->peakLocation; break;
         default:                                                       continue;
         }
@@ -475,9 +489,8 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
 static void
 determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
 {
-    int peakValue = -100000;
+    epicsFloat32 peakValue = -100000, totalCount = 0;
     int indexOfPeak = 0;
-    int totalCount = 0;
     int halfWidthMax = SAMPLES_PER_BUCKET / 3;
     int searchHalfwidth = halfWidthMax / 2;
     int i;
@@ -486,7 +499,7 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
     /* Find peak */
     pdpvt->peakADC = 0;
     for (i = 0 ; i < pdpvt->samplesPerPass ; i++) {
-        int v = pdpvt->dataFiltered[i];
+        epicsFloat32 v = pdpvt->dataFiltered[i];
         int r = pdpvt->dataRaw[i];
         if (abs(r) > pdpvt->peakADC) pdpvt->peakADC = r;
         if (v > peakValue) {
@@ -503,8 +516,8 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
     }
     pdpvt->peakV = pdpvt->peakADC * voltsPerCount;
     memset (pdpvt->peakLocation, 0, sizeof(*pdpvt->peakLocation) * pdpvt->samplesPerPass);
-    asynPrint(pasynUser, ASYN_TRACEIO_DRIVER, "peakValue: %d  Index: %d\n",
-                                                            peakValue, indexOfPeak);
+    asynPrint(pasynUser, ASYN_TRACEIO_DRIVER, "peakValue: %g  Index: %d\n",
+                                                        peakValue, indexOfPeak);
     if (peakValue < MINIMUM_CUTOFF) {
         for (i = 0 ; i < pdpvt->bunchesPerTurn ; i++) {
             pdpvt->bunchQ[i] = 0;
@@ -514,8 +527,8 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
     }
     else {
         int bucketOfPeak = indexOfPeak / SAMPLES_PER_BUCKET;
-        int cutoff = peakValue * (pdpvt->squelch / 1.0e6);
-        int maxSum = 0;
+        epicsFloat32 cutoff = peakValue * (pdpvt->squelch / 1.0e6);
+        epicsFloat32 maxSum = 0;
         epicsTimeStamp now;
         double elapsed;
         double scaleFactor;
@@ -525,12 +538,12 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
          */
         if (cutoff < MINIMUM_CUTOFF) cutoff = MINIMUM_CUTOFF;
         for (i = 0 ; i < pdpvt->bunchesPerTurn ; i++) {
-            int ix, j, s;
+            int ix, j;
             int b = (i + bucketOfPeak) % pdpvt->bunchesPerTurn;
             int nominalCenter = WRAP_SAMPLE_INDEX(indexOfPeak +
                                                        (i * SAMPLES_PER_BUCKET));
             int actualCenter = nominalCenter;
-            int sum = 0;
+            epicsFloat32 s, sum = 0;
             int flatTop = 0;
             peakValue = -100000;
             for (j = -searchHalfwidth ; j <= searchHalfwidth ; j++) {
@@ -743,13 +756,13 @@ readWaveforms(drvPvt *pdpvt, asynUser *pasynUser, int nRead)
  * Rotate acquisition buffers to get trigger in desired location
  */
 static void
-reverseBuffer(int16_t *buf, int size)
+reverseBufferInt16(epicsInt16 *buf, int size)
 {
-    int16_t *lo = buf;
-    int16_t *hi = buf + size - 1;
+    epicsInt16 *lo = buf;
+    epicsInt16 *hi = buf + size - 1;
 
     while (lo < hi) {
-        int16_t t = *lo;
+        epicsInt16 t = *lo;
         *lo = *hi;
         *hi = t;
         lo++;
@@ -757,19 +770,40 @@ reverseBuffer(int16_t *buf, int size)
     }
 }
 static void
-rotateBuffer(int16_t *buf, int shift, int size)
+rotateBufferInt16(epicsInt16 *buf, int shift, int size)
 {
-    reverseBuffer(buf, shift);
-    reverseBuffer(buf +  shift, size - shift);
-    reverseBuffer(buf, size);
+    reverseBufferInt16(buf, shift);
+    reverseBufferInt16(buf +  shift, size - shift);
+    reverseBufferInt16(buf, size);
+}
+static void
+reverseBufferFloat32(epicsFloat32 *buf, int size)
+{
+    epicsFloat32 *lo = buf;
+    epicsFloat32 *hi = buf + size - 1;
+
+    while (lo < hi) {
+        epicsFloat32 t = *lo;
+        *lo = *hi;
+        *hi = t;
+        lo++;
+        hi--;
+    }
+}
+static void
+rotateBufferFloat32(epicsFloat32 *buf, int shift, int size)
+{
+    reverseBufferFloat32(buf, shift);
+    reverseBufferFloat32(buf +  shift, size - shift);
+    reverseBufferFloat32(buf, size);
 }
 static void
 rotateBuffers(drvPvt *pdpvt, int shift)
 {
-    rotateBuffer(pdpvt->dataRaw, shift, pdpvt->samplesPerPass);
-    rotateBuffer(pdpvt->trigRaw, shift, pdpvt->samplesPerPass);
-    rotateBuffer(pdpvt->dataFiltered, shift, pdpvt->samplesPerPass);
-    rotateBuffer(pdpvt->trigFiltered, shift, pdpvt->samplesPerPass);
+    rotateBufferInt16(pdpvt->dataRaw, shift, pdpvt->samplesPerPass);
+    rotateBufferInt16(pdpvt->trigRaw, shift, pdpvt->samplesPerPass);
+    rotateBufferFloat32(pdpvt->dataFiltered, shift, pdpvt->samplesPerPass);
+    rotateBufferFloat32(pdpvt->trigFiltered, shift, pdpvt->samplesPerPass);
 }
 
 /*
@@ -781,7 +815,7 @@ static int
 findTrigger(drvPvt *pdpvt)
 {
     int idx = 0, limit = pdpvt->samplesPerPass + (pdpvt->samplesPerPass / 2);
-    int threshold = pdpvt->triggerLevel - TRIGGER_HYSTERESIS;
+    epicsFloat32 threshold = pdpvt->triggerLevel - TRIGGER_HYSTERESIS;
 
     while (pdpvt->trigFiltered[WRAP_SAMPLE_INDEX(idx)] > threshold) {
         if (idx >= limit) {
@@ -800,13 +834,13 @@ findTrigger(drvPvt *pdpvt)
 }
 
 /*
- * Apply digital filters
+ * Apply digital filter and remove DC offset
  */
 static void
-applyFilter(drvPvt *pdpvt, const int16_t *src, int16_t *dest)
+applyFilter(drvPvt *pdpvt, const epicsInt16 *src, epicsFloat32 *dest)
 {
     int i, offset;
-    int sampleSum = 0;
+    double sampleSum = 0;
 
     /* Avoid modulus of negative number */
     if (pdpvt->filterDelay < 0) {
@@ -817,17 +851,14 @@ applyFilter(drvPvt *pdpvt, const int16_t *src, int16_t *dest)
         offset = pdpvt->filterDelay % pdpvt->samplesPerPass;
     }
     for (i = 0 ; i < pdpvt->samplesPerPass ; i++) {
-        short filteredValue;
+        double filteredValue;
         if (pdpvt->filterCoefficientCount > 0) {
             int j;
-            double fSum = 0.0;
+            filteredValue = 0.0;
             for (j = 0 ; j < pdpvt->filterCoefficientCount ; j++) {
-                fSum += src[WRAP_SAMPLE_INDEX(i+j)] *
+                filteredValue += src[WRAP_SAMPLE_INDEX(i+j)] *
                                                    pdpvt->filterCoefficients[j];
             }
-            if (fSum > SHRT_MAX) fSum = SHRT_MAX;
-            if (fSum < SHRT_MIN) fSum = SHRT_MIN;
-            filteredValue = fSum;
         }
         else {
             filteredValue = src[i];
@@ -837,10 +868,7 @@ applyFilter(drvPvt *pdpvt, const int16_t *src, int16_t *dest)
     }
     sampleSum /= pdpvt->samplesPerPass;
     for (i = 0 ; i < pdpvt->samplesPerPass ; i++) {
-        int v = dest[i] - sampleSum;
-        if (v > SHRT_MAX) v = SHRT_MAX;
-        if (v < SHRT_MIN) v = SHRT_MIN;
-        dest[i] = v;
+        dest[i] -= sampleSum;
     }
 }
 
@@ -1390,10 +1418,10 @@ bunchCurrentMonitorConfigure(
                                                 sizeof(epicsInt16), portName);
     pdpvt->trigRaw = (epicsInt16 *)callocMustSucceed(pdpvt->samplesPerPass,
                                                 sizeof(epicsInt16), portName);
-    pdpvt->dataFiltered = (epicsInt16 *)callocMustSucceed(pdpvt->samplesPerPass,
-                                                sizeof(epicsInt16), portName);
-    pdpvt->trigFiltered = (epicsInt16 *)callocMustSucceed(pdpvt->samplesPerPass,
-                                                sizeof(epicsInt16), portName);
+    pdpvt->dataFiltered = (epicsFloat32 *)callocMustSucceed(pdpvt->samplesPerPass,
+                                                sizeof(epicsFloat32), portName);
+    pdpvt->trigFiltered = (epicsFloat32 *)callocMustSucceed(pdpvt->samplesPerPass,
+                                                sizeof(epicsFloat32), portName);
     pdpvt->peakLocation = (epicsInt16*)callocMustSucceed(pdpvt->samplesPerPass,
                                                 sizeof(epicsInt16), portName);
     pdpvt->bunchQ = (epicsFloat32*)callocMustSucceed(pdpvt->bunchesPerTurn,

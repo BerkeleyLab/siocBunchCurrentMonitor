@@ -272,20 +272,20 @@ record(waveform, "$(P)$(R)Trigger") {
 }
 record(waveform, "$(P)$(R)ADC:Filtered") {
     field(DESC, "Filtered ADC waveform")
-    field(DTYP, "asynInt16ArrayIn")
+    field(DTYP, "asynFloat32ArrayIn")
     field(TSE,  "-2")
     field(INP,  "@asyn($(PORT), 0xF202, 1)")
     field(NELM, "$(SAMPLES_PER_TURN)")
-    field(FTVL, "SHORT")
+    field(FTVL, "FLOAT")
     field(SCAN, "I/O Intr")
 }
 record(waveform, "$(P)$(R)Trigger:Filtered") {
     field(DESC, "Filtered trigger (SROC) waveform")
-    field(DTYP, "asynInt16ArrayIn")
+    field(DTYP, "asynFloat32ArrayIn")
     field(TSE,  "-2")
     field(INP,  "@asyn($(PORT), 0xF203, 1)")
     field(NELM, "$(SAMPLES_PER_TURN)")
-    field(FTVL, "SHORT")
+    field(FTVL, "FLOAT")
     field(SCAN, "I/O Intr")
 }
 record(waveform, "$(P)$(R)Peaks") {
