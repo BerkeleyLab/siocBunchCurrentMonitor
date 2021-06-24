@@ -740,7 +740,7 @@ readWaveforms(drvPvt *pdpvt, asynUser *pasynUser, int nRead)
             break;
         }
         pdpvt->commandPacket.args[0] = readOffset;
-        status = cmdWriteRead(pdpvt, pasynUser, 1, &nRead);
+        status = cmdWriteRead(pdpvt, pasynUser, 2, &nRead);
         if (status != asynSuccess) return status;
         if (nRead < 1) {
             epicsSnprintf(pasynUser->errorMessage, pasynUser->errorMessageSize,
@@ -1084,7 +1084,8 @@ int32Read(void *pvt, asynUser *pasynUser, epicsInt32 *value)
         else if (alo == A_IOC_LO_POLL_WAVEFORMS) {
             pdpvt->commandPacket.command = HSD_PROTOCOL_CMD_HI_WAVEFORM;
             pdpvt->commandPacket.args[0] = 0;
-            status = cmdWriteRead(pdpvt, pasynUser, 1, &nRead);
+            pdpvt->commandPacket.args[1] = 0;
+            status = cmdWriteRead(pdpvt, pasynUser, 2, &nRead);
             *value = nRead;
             if (status == asynSuccess) {
                 if (nRead < 8) {
