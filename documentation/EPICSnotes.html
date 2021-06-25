@@ -64,8 +64,10 @@ Injection Continuous".<br>
 per turn<br>
 </td>
 <td style="text-align: left;">ADC 
-values from data channel.&nbsp; Values are scaled to a range of [-32768,32767 and averaged over the specified number of acquisition cycles.
-
+values from data channel.&nbsp; Values are scaled to a range of 
+[-32768,32767] and averaged over the specified number of acquisition 
+cycles.&nbsp; The calibration 0 volt reading has been subtracted from 
+the values in this record.<br>
 </td>
         </tr><tr>
   <td style="text-align: center;"><a name="trig:raw"></a>Trigger<br>
@@ -79,9 +81,8 @@ values from data channel.&nbsp; Values are scaled to a range of [-32768,32767 an
 per turn
   </td>
   <td style="text-align: left;">ADC values from trigger channel.&nbsp; 
-Values are scaled to a range of [-32768,32767 and averaged over the 
-specified number of acquisition cycles.
-</td>
+Values are scaled to a range of [-32768,32767] and averaged over the 
+specified number of acquisition cycles.&nbsp; The calibration 0 volt reading has been subtracted from the values in this record.</td>
 </tr>
 <tr>
   <td style="text-align: center;">ADC:Filtered<br>
@@ -93,7 +94,7 @@ specified number of acquisition cycles.
   <td style="text-align: center;">Samples<br>
 per turn<br>
   </td>
-  <td style="text-align: left;">Data channel waveform record values with DC offset removed and passed through FIR filter with coefficients from the&nbsp;<a href="#filterCoefficients">acq:filter</a> record.<br>
+  <td style="text-align: left;">Data channel waveform record values after the application of<span style="text-decoration: underline;"> </span><span style="text-decoration: underline;"></span>the FIR filter and with DC offset removed.&nbsp; FIR filter coefficients are obtained from the&nbsp;<a href="#filterCoefficients">acq:filter</a> record.<br>
   </td>
 </tr>
 <tr>
@@ -106,7 +107,9 @@ per turn<br>
   <td style="text-align: center;">Samples<br>
 per&nbsp; turn<br>
   </td>
-  <td style="text-align: left;"><span style="text-decoration: underline;">Trigger </span>channel waveform record values with DC offset removed and passed through FIR filter with coefficients from the&nbsp;<a href="file:///Users/wenorum%201/xildev/src/siocBunchCurrentMonitor/documentation/EPICSnotes.html#filterCoefficients">acq:filter</a> record.</td>
+  <td style="text-align: left;"><span style="text-decoration: underline;"></span>Trigger channel waveform record values after the application of the FIR filter 
+and with DC offset removed.&nbsp; FIR filter coefficients are obtained from 
+the&nbsp;<a href="file:///Users/wenorum%201/xildev/src/siocBunchCurrentMonitor/documentation/EPICSnotes.html#filterCoefficients">acq:filter</a> record.</td>
 </tr>
 <tr>
   <td style="text-align: center;">Peaks<br>
@@ -120,12 +123,12 @@ per&nbsp; turn<br>
 per turn
   </td>
   <td style="text-align: left;">Shows the locations of the peaks in 
-the :data:raw record as chosen by the peak finding algorithm.&nbsp; A 
-value of 5000 indicates that the corresponding location in the :data:raw 
-record has been chosen as a&nbsp; bunch peak.&nbsp; A value equal to the
- squelch level indicates that the corresponding :data:raw value has been 
+the <a moz-do-not-send="true" href="file:///Users/wenorum%201/xildev/src/siocBunchCurrentMonitor/documentation/EPICSnotes.html#data:raw">ADC</a>  record chosen by the peak finding algorithm and which values were used in the bunch charge computation.&nbsp; A 
+value of 5000 indicates that the corresponding location in the <a moz-do-not-send="true" href="#data:raw">ADC</a> 
+record waqs chosen as a&nbsp; bunch peak.&nbsp; A value equal to the
+ squelch level indicates that the corresponding value in the <a moz-do-not-send="true" href="#data:raw">ADC</a> record was 
 used to compute the charge.&nbsp; A value of 0 indicates that the 
-corresponding :data:raw value is unused in the charge computation.<br>
+corresponding value in the <a moz-do-not-send="true" href="l#data:raw">ADC</a> record was unused.<br>
   </td>
 </tr>
 <tr>
@@ -141,8 +144,8 @@ per turn
   </td>
   <td style="text-align: left;">Shows the results of the peak 
 analysis algorithm.&nbsp; The values are in units of mA unless the beam 
-current value is not available in which case the units are simply scaled
-so that the largest peak is 1.0.&nbsp; The record name implies that the units are those of 
+current value was not available when this record was processed, in which case the units are simply scaled
+so that the largest peak is 1.00.&nbsp; The record name implies that the units are those of 
 charge, not current.&nbsp; This is a leftover from a previous version of
  the monitor.&nbsp; Some facilities rename this record and the 
 corresponding <a href="#BunchQ_SI">string input time stamp record</a> with an ‘I’ in place of the ‘Q’.<br>
@@ -699,6 +702,7 @@ SCAN=Passive, forward linked from $(P)$(R)BunchQinj_WF.
 
 
   
+
 
 
 
