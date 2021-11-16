@@ -36,7 +36,7 @@
 # define A_IOC_LO_INTERNAL_VALUE            0x100
 #  define A_INTERNAL_VALUE_IDX_TRIGGER_LEVEL    0x00
 #  define A_INTERNAL_VALUE_IDX_TRIGGER_DELAY    0x01
-#  define A_INTERNAL_VALUE_IDX_SQUELCH_LEVEL    0x02
+#  define A_INTERNAL_VALUE_IDX_RELATIVE_SQUELCH 0x02
 #  define A_INTERNAL_VALUE_IDX_SET_BEAM_CURRENT 0x03
 #  define A_INTERNAL_VALUE_IDX_NO_INTERLEAVE    0x04
 #  define A_INTERNAL_VALUE_IDX_NEGATE_DATA      0x05
@@ -46,6 +46,7 @@
 #  define A_INTERNAL_VALUE_IDX_MAXIMUM_V        0x0A
 #  define A_INTERNAL_VALUE_IDX_MAXIMUM_CHARGE   0x0B
 #  define A_INTERNAL_VALUE_IDX_IGNORE_CALIB     0x0C
+#  define A_INTERNAL_VALUE_IDX_ABSOLUTE_SQUELCH 0x0D
 # define A_IOC_LO_POLL_WAVEFORMS            0x200
 #  define A_WAVEFORMS_IDX_DATA_RAW              0x00
 #  define A_WAVEFORMS_IDX_TRIG_RAW              0x01
@@ -139,7 +140,8 @@ typedef struct drvPvt {
      * Local state
      */
     int             ignoreCalibration;
-    int             squelch;
+    int             relativeSquelch;
+    int             absoluteSquelch;
     int             triggerDelay;
     int             triggerLevel;
     int             acqStatus;
@@ -518,7 +520,7 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
     memset (pdpvt->peakLocation, 0, sizeof(*pdpvt->peakLocation) * pdpvt->samplesPerPass);
     asynPrint(pasynUser, ASYN_TRACEIO_DRIVER, "peakValue: %g  Index: %d\n",
                                                         peakValue, indexOfPeak);
-    if (peakValue < MINIMUM_CUTOFF) {
+    if (peakValue < pdpvt->absoluteSquelch) {
         for (i = 0 ; i < pdpvt->bunchesPerTurn ; i++) {
             pdpvt->bunchQ[i] = 0;
         }
@@ -527,7 +529,7 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
     }
     else {
         int bucketOfPeak = indexOfPeak / SAMPLES_PER_BUCKET;
-        epicsFloat32 cutoff = peakValue * (pdpvt->squelch / 1.0e6);
+        epicsFloat32 cutoff = peakValue * (pdpvt->relativeSquelch / 1.0e6);
         epicsFloat32 maxSum = 0;
         epicsTimeStamp now;
         double elapsed;
@@ -606,7 +608,7 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
         epicsTimeGetCurrent(&now);
         elapsed = epicsTimeDiffInSeconds(&now, &pdpvt->whenCurrentUpdated);
         if ((elapsed < 0) || (elapsed > 30) || (pdpvt->beamCurrent <= 1000000)) {
-            scaleFactor = 1.0 / maxSum;
+                scaleFactor = 1.0 / maxSum;
         }
         else {
             scaleFactor = pdpvt->beamCurrent / (totalCount * 1e6);
@@ -981,8 +983,12 @@ int32Write(void *pvt, asynUser *pasynUser, epicsInt32 value)
         pdpvt->triggerDelay = WRAP_SAMPLE_INDEX(value);
         break;
 
-    case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_SQUELCH_LEVEL:
-        pdpvt->squelch = value;
+    case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_RELATIVE_SQUELCH:
+        pdpvt->relativeSquelch = value;
+        break;
+
+    case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_ABSOLUTE_SQUELCH:
+        pdpvt->absoluteSquelch = value;
         break;
 
     case A_HI_IOC|A_IOC_LO_INTERNAL_VALUE|A_INTERNAL_VALUE_IDX_SET_BEAM_CURRENT:

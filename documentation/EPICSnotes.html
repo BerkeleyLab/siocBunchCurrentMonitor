@@ -35,7 +35,7 @@ bunch current monitor hardware and are the time at which the acquisition
  operation began, as triggered by the arrival of event 70, "Post SR 
 Injection Continuous".<br>
     <br>
-    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" cellspacing="2" cellpadding="2" border="1">
+    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" border="1" cellspacing="2" cellpadding="2">
       <tbody>
         <tr>
           <td style="text-align: center;"><span style="font-weight:
@@ -85,7 +85,7 @@ Values are scaled to a range of [-32768,32767] and averaged over the
 specified number of acquisition cycles.&nbsp; The calibration 0 volt reading has been subtracted from the values in this record.</td>
 </tr>
 <tr>
-  <td style="text-align: center;">ADC:Filtered<br>
+  <td style="text-align: center;"><a name="ADC:Filtered"></a>ADC:Filtered<br>
   </td>
   <td style="text-align: center;">F202<br>
   </td>
@@ -186,7 +186,7 @@ SR Injection", before the event 70 that triggered the acquisition.<br>
 As part of waveform processing some scalar ai records (DTYP=asynFloat64) are also updated:<br>
 
     
-<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" cellspacing="2" cellpadding="2" border="1">
+<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" border="1" cellspacing="2" cellpadding="2">
 
       <tbody>
         <tr>
@@ -264,7 +264,7 @@ current value is not available in which case the units are simply scaled
     <br>
 
     
-<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" cellspacing="2" cellpadding="2" border="1">
+<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" border="1" cellspacing="2" cellpadding="2">
 
       <tbody>
         <tr>
@@ -276,9 +276,9 @@ current value is not available in which case the units are simply scaled
             ASYN<br>
             Subaddress<br>
           </th>
-          <td valign="middle" align="center"><b>FTVL</b><br>
+          <td align="center" valign="middle"><b>FTVL</b><br>
 </td>
-<td valign="middle" align="center"><b>NELM</b><br>
+<td align="center" valign="middle"><b>NELM</b><br>
 </td>
 <th style="vertical-align: middle; text-align: center;">Description<br>
           </th>
@@ -316,7 +316,7 @@ Set PINI="YES", DTYP=asynFloat64ArrayOut, INP="@asyn($(PORT) <span style="font-s
 
 
     
-<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" cellspacing="2" cellpadding="2" border="1">
+<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%; height: 78px;" border="1" cellspacing="2" cellpadding="2">
 
 
       <tbody>
@@ -329,9 +329,9 @@ Set PINI="YES", DTYP=asynFloat64ArrayOut, INP="@asyn($(PORT) <span style="font-s
             ASYN<br>
             Subaddress<br>
           </th>
-          <td valign="middle" align="center"><b>FTVL</b><br>
+          <td align="center" valign="middle"><b>FTVL</b><br>
 </td>
-<td valign="middle" align="center"><b>NELM</b><br>
+<td align="center" valign="middle"><b>NELM</b><br>
 </td>
 <th style="vertical-align: middle; text-align: center;">Description<br>
           </th>
@@ -375,7 +375,7 @@ Set PINI="YES", DTYP=asynFloat64ArrayOut, INP="@asyn($(PORT) <span style="font-s
       italic;">xxx</span> is a numeric value as described in the
     following table.<span style="font-style: italic;"></span><br>
     <br>
-    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" cellspacing="2" cellpadding="2" border="1">
+    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" border="1" cellspacing="2" cellpadding="2">
       <tbody>
         <tr>
           <td style="text-align: center;"><span style="font-weight:
@@ -416,7 +416,7 @@ Set PINI="YES", DTYP=asynFloat64ArrayOut, INP="@asyn($(PORT) <span style="font-s
       italic;">xxx</span> is a numeric value as described in the
     following table.<br>
     &nbsp; <br>
-    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" cellspacing="2" cellpadding="2" border="1">
+    <table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" border="1" cellspacing="2" cellpadding="2">
       <tbody>
         <tr>
           <td style="text-align: center;"><span style="font-weight:
@@ -447,14 +447,14 @@ above.&nbsp; If no new data are ready no transfer takes place and the
     <br>
 <h2>Output Records<br>
     </h2>
-Set DTYP=asynInt32 and OUT="@asyn($(PORT) <span style="font-style: italic;">xxx</span>)", where <span style="font-style: italic;"></span> $(PORT) expands to the port
+Set DTYP=asynInt32 and OUT="@asyn($(PORT) <span style="font-style: italic;">xxx</span>)", where <span style="font-style: italic;"></span> $(POR4T) expands to the port
     name in the bunchCurrentMonitorConfigure command and <span style="font-style:
       italic;">xxx</span> is a numeric value as described in the
     following table.&nbsp; SCAN="Passive" and PINI="NO" since these values are automatically pushed to the FPGA using the <a href="#reconnect">update on reconnect</a> mechanism.<br>
 <br>
 
     
-<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" cellspacing="2" cellpadding="2" border="1">
+<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" border="1" cellspacing="2" cellpadding="2">
 
       <tbody>
         <tr>
@@ -601,7 +601,16 @@ number of samples corresponding to&nbsp; ±1 full turn.<br>
   </td>
   <td style="text-align: left;">Inhibit application of calibration factors to ADC readings.<br>
   </td>
+</tr><tr>
+  <td style="text-align: center;">SquelchCounts</td>
+  <td style="text-align: center;">0x1F0D<br>
+  </td>
+  <td style="text-align: center;">longout<br>
+  </td>
+  <td style="text-align: left;">All <a moz-do-not-send="true" href="#BunchQ_WF">BunchQ</a> values will be set to zero if the peak&nbsp;<a moz-do-not-send="true" href="#ADC:Filtered">ADC:Filtered</a> reading is less than this value.<br>
+  </td>
 </tr>
+
 
 
 
@@ -614,7 +623,7 @@ records are present, including those to set the input channel gain and
 coupling.<br>
 <br>
     <h2>String Input Records</h2>
-<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" cellspacing="2" cellpadding="2" border="1">
+<table style=" text-align: left; margin-left: auto; margin-right: auto; width: 90%;" border="1" cellspacing="2" cellpadding="2">
 <tbody><tr><td style="text-align: center;"><span style="font-weight:
               bold;">Name</span><br>
           </td><th style="text-align: center;">DTYP<br>

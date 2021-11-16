@@ -51,24 +51,21 @@ record(longout, "$(P)$(R)clrPowerup_") {
 record(fanout, "$(P)$(R)reconnB_") {
     field(SCAN, "Event")
     field(EVNT, "RECON")
-    field(LNK1, "$(P)$(R)acq:SampleCount")
-    field(LNK2, "$(P)$(R)acq:PassCount")
-    field(LNK3, "$(P)$(R)acq:EVRperTurn")
-    field(LNK4, "$(P)$(R)acq:TriggerEvent")
-    field(LNK5, "$(P)$(R)acq:InjectionEvent")
-    field(LNK6, "$(P)$(R)acq:NoInterleave")
-    field(LNK7, "$(P)$(R)Trigger:Level")
-    field(LNK8, "$(P)$(R)Trigger:Delay")
-    field(LNK9, "$(P)$(R)SquelchPPM")
-}
-record(fanout, "$(P)$(R)reconnC_") {
-    field(SCAN, "Event")
-    field(EVNT, "RECON")
-    field(LNKD, "$(P)$(R)acq:data:negate")
-    field(LNK1, "$(P)$(R)acq:trig:negate")
-    field(LNK2, "$(P)$(R)acq:ignoreCalibration")
-    field(LNK3, "$(P)$(R)acq:filter")
-    field(LNK4, "$(P)$(R)acq:filterDelay")
+    field(LNK0, "$(P)$(R)acq:SampleCount")
+    field(LNK1, "$(P)$(R)acq:PassCount")
+    field(LNK2, "$(P)$(R)acq:EVRperTurn")
+    field(LNK3, "$(P)$(R)acq:TriggerEvent")
+    field(LNK4, "$(P)$(R)acq:InjectionEvent")
+    field(LNK5, "$(P)$(R)acq:NoInterleave")
+    field(LNK6, "$(P)$(R)Trigger:Level")
+    field(LNK7, "$(P)$(R)Trigger:Delay")
+    field(LNK8, "$(P)$(R)SquelchPPM")
+    field(LNK9, "$(P)$(R)SquelchCounts")
+    field(LNKA, "$(P)$(R)acq:data:negate")
+    field(LNKB, "$(P)$(R)acq:trig:negate")
+    field(LNKC, "$(P)$(R)acq:ignoreCalibration")
+    field(LNKD, "$(P)$(R)acq:filter")
+    field(LNKE, "$(P)$(R)acq:filterDelay")
 }
 
 #
@@ -231,6 +228,17 @@ record(longout, "$(P)$(R)SquelchPPM") {
     field(HOPR, "1000000")
     field(DRVL, "0")
     field(DRVH, "1000000")
+    info(autosaveFields_pass0, "VAL")
+}
+record(longout, "$(P)$(R)SquelchCounts") {
+    field(DESC, "Ignore samples < this many ADC counts")
+    field(DTYP, "asynInt32")
+    field(OUT,  "@asyn($(PORT), 0xF10D, 1)")
+    field(EGU,  "Counts")
+    field(LOPR, "0")
+    field(HOPR, "65535")
+    field(DRVL, "0")
+    field(DRVH, "65535")
     info(autosaveFields_pass0, "VAL")
 }
 
@@ -430,28 +438,28 @@ record(longin, "$(P)$(R)evrStatus_") {
 record(longin, "$(P)$(R)sysrefSync") {
     field(DESC, "SYSREF synchronization status")
     field(DTYP, "asynInt32")
-    field(INP,  "@asyn($(PORT), 0x2017, 0)")
+    field(INP,  "@asyn($(PORT), 0x201B, 0)")
     field(SCAN, "I/O Intr")
     field(TSE,  "-2")
 }
 record(longin, "$(P)$(R)rfADCstatus") {
     field(DESC, "RF ADC status (Per chan overvolt:clip)")
     field(DTYP, "asynInt32")
-    field(INP,  "@asyn($(PORT), 0x2018, 0)")
+    field(INP,  "@asyn($(PORT), 0x201C, 0)")
     field(SCAN, "I/O Intr")
     field(TSE,  "-2")
 }
 record(longin, "$(P)$(R)mgtSyncLost") {
     field(DESC, "Count MGT Rx synchroniziation losses")
     field(DTYP, "asynInt32")
-    field(INP,  "@asyn($(PORT), 0x2119, 0)")
+    field(INP,  "@asyn($(PORT), 0x211D, 0)")
     field(SCAN, "I/O Intr")
     field(TSE,  "-2")
 }
 record(longin, "$(P)$(R)mgtRxSlide") {
     field(DESC, "Count MGT Rx slide reqeusts")
     field(DTYP, "asynInt32")
-    field(INP,  "@asyn($(PORT), 0x2219, 0)")
+    field(INP,  "@asyn($(PORT), 0x221D, 0)")
     field(SCAN, "I/O Intr")
     field(TSE,  "-2")
 }

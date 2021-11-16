@@ -166,7 +166,7 @@ major 4
 minor 0
 release 0
 x 386
-y 169
+y 165
 w 170
 h 56
 
@@ -179,7 +179,7 @@ major 4
 minor 0
 release 0
 x 386
-y 209
+y 205
 w 170
 h 16
 
@@ -192,7 +192,7 @@ major 4
 minor 1
 release 1
 x 531
-y 209
+y 205
 w 25
 h 16
 font "helvetica-medium-r-14.0"
@@ -211,7 +211,7 @@ major 4
 minor 7
 release 0
 x 477
-y 209
+y 205
 w 50
 h 16
 controlPv "$(P)$(R)PL:temp"
@@ -237,7 +237,7 @@ major 4
 minor 1
 release 1
 x 386
-y 209
+y 205
 w 85
 h 16
 font "helvetica-medium-r-14.0"
@@ -261,7 +261,7 @@ major 4
 minor 0
 release 0
 x 386
-y 189
+y 185
 w 170
 h 16
 
@@ -274,7 +274,7 @@ major 4
 minor 1
 release 1
 x 531
-y 189
+y 185
 w 25
 h 16
 font "helvetica-medium-r-14.0"
@@ -293,7 +293,7 @@ major 4
 minor 7
 release 0
 x 477
-y 189
+y 185
 w 50
 h 16
 controlPv "$(P)$(R)PS:temp"
@@ -319,7 +319,7 @@ major 4
 minor 1
 release 1
 x 386
-y 189
+y 185
 w 85
 h 16
 font "helvetica-medium-r-14.0"
@@ -343,7 +343,7 @@ major 4
 minor 1
 release 1
 x 418
-y 169
+y 165
 w 126
 h 16
 font "helvetica-medium-r-14.0"
@@ -2128,7 +2128,7 @@ major 4
 minor 0
 release 0
 x 343
-y 238
+y 232
 w 217
 h 96
 
@@ -2141,7 +2141,7 @@ major 4
 minor 0
 release 0
 x 415
-y 238
+y 232
 w 134
 h 17
 
@@ -2154,7 +2154,7 @@ major 4
 minor 1
 release 1
 x 530
-y 238
+y 232
 w 22
 h 16
 font "helvetica-medium-r-14.0"
@@ -2174,7 +2174,7 @@ major 4
 minor 7
 release 0
 x 457
-y 238
+y 232
 w 70
 h 16
 controlPv "$(P)$(R)BeamCurrent"
@@ -2200,7 +2200,7 @@ major 4
 minor 1
 release 1
 x 415
-y 238
+y 232
 w 36
 h 16
 font "helvetica-medium-r-14.0"
@@ -2224,7 +2224,7 @@ major 4
 minor 0
 release 0
 x 393
-y 258
+y 252
 w 167
 h 16
 
@@ -2237,7 +2237,7 @@ major 4
 minor 1
 release 1
 x 393
-y 258
+y 252
 w 61
 h 16
 font "helvetica-medium-r-14.0"
@@ -2257,7 +2257,7 @@ major 4
 minor 7
 release 0
 x 457
-y 258
+y 252
 w 70
 h 16
 controlPv "$(P)$(R)ADC_AXI_CLK"
@@ -2283,7 +2283,7 @@ major 4
 minor 1
 release 1
 x 530
-y 258
+y 252
 w 30
 h 16
 font "helvetica-medium-r-14.0"
@@ -2307,7 +2307,7 @@ major 4
 minor 0
 release 0
 x 400
-y 278
+y 272
 w 149
 h 16
 
@@ -2320,7 +2320,7 @@ major 4
 minor 1
 release 1
 x 400
-y 278
+y 272
 w 54
 h 16
 font "helvetica-medium-r-14.0"
@@ -2340,7 +2340,7 @@ major 4
 minor 7
 release 0
 x 457
-y 278
+y 272
 w 92
 h 16
 controlPv "$(P)$(R)sysrefSync"
@@ -2370,7 +2370,7 @@ major 4
 minor 0
 release 0
 x 343
-y 298
+y 292
 w 184
 h 16
 
@@ -2383,7 +2383,7 @@ major 4
 minor 7
 release 0
 x 457
-y 298
+y 292
 w 70
 h 16
 controlPv "$(P)$(R)mgtSyncLost"
@@ -2409,7 +2409,7 @@ major 4
 minor 1
 release 1
 x 343
-y 298
+y 292
 w 111
 h 16
 font "helvetica-medium-r-14.0"
@@ -2433,7 +2433,7 @@ major 4
 minor 0
 release 0
 x 343
-y 318
+y 312
 w 184
 h 16
 
@@ -2446,7 +2446,7 @@ major 4
 minor 7
 release 0
 x 457
-y 318
+y 312
 w 70
 h 16
 controlPv "$(P)$(R)mgtRxSlide"
@@ -2472,7 +2472,7 @@ major 4
 minor 1
 release 1
 x 343
-y 318
+y 312
 w 111
 h 16
 font "helvetica-medium-r-14.0"
@@ -2620,314 +2620,6 @@ beginObjectProperties
 major 4
 minor 0
 release 0
-x 317
-y 348
-w 275
-h 126
-
-beginGroup
-
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 317
-y 355
-w 157
-h 16
-font "helvetica-medium-r-14.0"
-fontAlign "right"
-fgColor index 14
-bgColor index 19
-useDisplayBg
-value {
-  "Acquisition"
-}
-endObjectProperties
-
-# (Menu Button)
-object activeMenuButtonClass
-beginObjectProperties
-major 4
-minor 0
-release 0
-x 478
-y 348
-w 110
-h 25
-fgColor index 14
-bgColor index 31
-inconsistentColor index 21
-topShadowColor index 30
-botShadowColor index 32
-controlPv "$(P)$(R)acq:NoInterleave"
-font "helvetica-medium-r-14.0"
-endObjectProperties
-
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 531
-y 381
-w 60
-h 16
-font "helvetica-medium-r-14.0"
-fgColor index 14
-bgColor index 19
-useDisplayBg
-value {
-  "Samples"
-}
-endObjectProperties
-
-# (Text Control)
-object activeXTextDspClass
-beginObjectProperties
-major 4
-minor 7
-release 0
-x 478
-y 380
-w 50
-h 16
-controlPv "$(P)$(R)Trigger:Delay"
-font "helvetica-medium-r-14.0"
-fontAlign "right"
-fgColor index 14
-bgColor index 31
-editable
-autoHeight
-limitsFromDb
-nullColor index 7
-useHexPrefix
-newPos
-objType "controls"
-endObjectProperties
-
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 317
-y 381
-w 157
-h 17
-font "helvetica-medium-r-14.0"
-fontAlign "right"
-fgColor index 14
-bgColor index 19
-useDisplayBg
-value {
-  "Trigger Delay"
-}
-endObjectProperties
-
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 532
-y 406
-w 60
-h 16
-font "helvetica-medium-r-14.0"
-fgColor index 14
-bgColor index 19
-useDisplayBg
-value {
-  "Counts"
-}
-endObjectProperties
-
-# (Text Control)
-object activeXTextDspClass
-beginObjectProperties
-major 4
-minor 7
-release 0
-x 479
-y 405
-w 50
-h 16
-controlPv "$(P)$(R)Trigger:Level"
-font "helvetica-medium-r-14.0"
-fontAlign "right"
-fgColor index 14
-bgColor index 31
-editable
-autoHeight
-limitsFromDb
-nullColor index 7
-useHexPrefix
-newPos
-objType "controls"
-endObjectProperties
-
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 318
-y 406
-w 157
-h 17
-font "helvetica-medium-r-14.0"
-fontAlign "right"
-fgColor index 14
-bgColor index 19
-useDisplayBg
-value {
-  "Trigger Level"
-}
-endObjectProperties
-
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 531
-y 431
-w 60
-h 16
-font "helvetica-medium-r-14.0"
-fgColor index 14
-bgColor index 19
-useDisplayBg
-value {
-  "Passes"
-}
-endObjectProperties
-
-# (Text Control)
-object activeXTextDspClass
-beginObjectProperties
-major 4
-minor 7
-release 0
-x 478
-y 430
-w 50
-h 16
-controlPv "$(P)$(R)acq:PassCount"
-font "helvetica-medium-r-14.0"
-fontAlign "right"
-fgColor index 14
-bgColor index 31
-editable
-autoHeight
-limitsFromDb
-nullColor index 7
-useHexPrefix
-newPos
-objType "controls"
-endObjectProperties
-
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 317
-y 431
-w 157
-h 17
-font "helvetica-medium-r-14.0"
-fontAlign "right"
-fgColor index 14
-bgColor index 19
-useDisplayBg
-value {
-  "Average"
-}
-endObjectProperties
-
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 532
-y 457
-w 60
-h 16
-font "helvetica-medium-r-14.0"
-fgColor index 14
-bgColor index 19
-useDisplayBg
-value {
-  "PPM"
-}
-endObjectProperties
-
-# (Text Control)
-object activeXTextDspClass
-beginObjectProperties
-major 4
-minor 7
-release 0
-x 479
-y 456
-w 50
-h 16
-controlPv "$(P)$(R)SquelchPPM"
-font "helvetica-medium-r-14.0"
-fontAlign "right"
-fgColor index 14
-bgColor index 31
-editable
-autoHeight
-limitsFromDb
-nullColor index 7
-useHexPrefix
-newPos
-objType "controls"
-endObjectProperties
-
-# (Static Text)
-object activeXTextClass
-beginObjectProperties
-major 4
-minor 1
-release 1
-x 318
-y 457
-w 157
-h 17
-font "helvetica-medium-r-14.0"
-fontAlign "right"
-fgColor index 14
-bgColor index 19
-useDisplayBg
-value {
-  "Squelch Level"
-}
-endObjectProperties
-
-endGroup
-
-endObjectProperties
-
-# (Group)
-object activeGroupClass
-beginObjectProperties
-major 4
-minor 0
-release 0
 x 5
 y 596
 w 605
@@ -3016,6 +2708,394 @@ topShadowColor index 30
 botShadowColor index 32
 controlPv "$(P)$(R)acq:trig:negate"
 font "helvetica-medium-r-14.0"
+endObjectProperties
+
+endGroup
+
+endObjectProperties
+
+# (Menu Button)
+object activeMenuButtonClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 478
+y 338
+w 110
+h 25
+fgColor index 14
+bgColor index 31
+inconsistentColor index 21
+topShadowColor index 30
+botShadowColor index 32
+controlPv "$(P)$(R)acq:NoInterleave"
+font "helvetica-medium-r-14.0"
+endObjectProperties
+
+# (Group)
+object activeGroupClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 317
+y 345
+w 275
+h 140
+
+beginGroup
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 317
+y 345
+w 157
+h 16
+font "helvetica-medium-r-14.0"
+fontAlign "right"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "Acquisition"
+}
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 531
+y 370
+w 60
+h 16
+font "helvetica-medium-r-14.0"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "Samples"
+}
+endObjectProperties
+
+# (Text Control)
+object activeXTextDspClass
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 478
+y 369
+w 50
+h 16
+controlPv "$(P)$(R)Trigger:Delay"
+font "helvetica-medium-r-14.0"
+fontAlign "right"
+fgColor index 14
+bgColor index 31
+editable
+autoHeight
+limitsFromDb
+nullColor index 7
+useHexPrefix
+newPos
+objType "controls"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 317
+y 370
+w 157
+h 17
+font "helvetica-medium-r-14.0"
+fontAlign "right"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "Trigger Delay"
+}
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 532
+y 394
+w 60
+h 16
+font "helvetica-medium-r-14.0"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "Counts"
+}
+endObjectProperties
+
+# (Text Control)
+object activeXTextDspClass
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 479
+y 393
+w 50
+h 16
+controlPv "$(P)$(R)Trigger:Level"
+font "helvetica-medium-r-14.0"
+fontAlign "right"
+fgColor index 14
+bgColor index 31
+editable
+autoHeight
+limitsFromDb
+nullColor index 7
+useHexPrefix
+newPos
+objType "controls"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 318
+y 394
+w 157
+h 17
+font "helvetica-medium-r-14.0"
+fontAlign "right"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "Trigger Level"
+}
+endObjectProperties
+
+# (Group)
+object activeGroupClass
+beginObjectProperties
+major 4
+minor 0
+release 0
+x 317
+y 417
+w 274
+h 18
+
+beginGroup
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 531
+y 418
+w 60
+h 16
+font "helvetica-medium-r-14.0"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "Passes"
+}
+endObjectProperties
+
+# (Text Control)
+object activeXTextDspClass
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 478
+y 417
+w 50
+h 16
+controlPv "$(P)$(R)acq:PassCount"
+font "helvetica-medium-r-14.0"
+fontAlign "right"
+fgColor index 14
+bgColor index 31
+editable
+autoHeight
+limitsFromDb
+nullColor index 7
+useHexPrefix
+newPos
+objType "controls"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 317
+y 418
+w 157
+h 17
+font "helvetica-medium-r-14.0"
+fontAlign "right"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "Average"
+}
+endObjectProperties
+
+endGroup
+
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 532
+y 468
+w 60
+h 16
+font "helvetica-medium-r-14.0"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "Counts"
+}
+endObjectProperties
+
+# (Text Control)
+object activeXTextDspClass
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 479
+y 467
+w 50
+h 16
+controlPv "$(P)$(R)SquelchCounts"
+font "helvetica-medium-r-14.0"
+fontAlign "right"
+fgColor index 14
+bgColor index 31
+editable
+autoHeight
+limitsFromDb
+nullColor index 7
+useHexPrefix
+newPos
+objType "controls"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 318
+y 468
+w 157
+h 17
+font "helvetica-medium-r-14.0"
+fontAlign "right"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "Squelch Level"
+}
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 532
+y 443
+w 60
+h 16
+font "helvetica-medium-r-14.0"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "PPM"
+}
+endObjectProperties
+
+# (Text Control)
+object activeXTextDspClass
+beginObjectProperties
+major 4
+minor 7
+release 0
+x 479
+y 442
+w 50
+h 16
+controlPv "$(P)$(R)SquelchPPM"
+font "helvetica-medium-r-14.0"
+fontAlign "right"
+fgColor index 14
+bgColor index 31
+editable
+autoHeight
+limitsFromDb
+nullColor index 7
+useHexPrefix
+newPos
+objType "controls"
+endObjectProperties
+
+# (Static Text)
+object activeXTextClass
+beginObjectProperties
+major 4
+minor 1
+release 1
+x 318
+y 443
+w 157
+h 17
+font "helvetica-medium-r-14.0"
+fontAlign "right"
+fgColor index 14
+bgColor index 19
+useDisplayBg
+value {
+  "Squelch Level"
+}
 endObjectProperties
 
 endGroup

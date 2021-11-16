@@ -68,4 +68,12 @@ file "perSysmonChan.template"
  { \$(P),\$(R),\$(PORT)      "SFP:temp", 0x2315,"degrees C",   3.90625e-3,        0,   3,    0,   100,      5,     10,     65,     75, MAJOR, MINOR, MINOR, MAJOR, "EVR SFP temperature" }
  { \$(P),\$(R),\$(PORT)       "SFP:Vcc", 0x2215,      "V",           1e-4,        0,   4,    0,     5,    3.0,    3.2,    3.5,    3.9, MAJOR, MINOR, MINOR, MAJOR, "EVR SFP supply voltage" }
  { \$(P),\$(R),\$(PORT)   "SFP:RxPower", 0x2216,     "uW",            0.1,        0,   4,    0,  2000,     25,     40,   2000,   2100, MAJOR, MINOR, MINOR, MAJOR, "EVR SFP receiver power" }
+
+ { \$(P),\$(R),\$(PORT)      "U68:temp", 0x2117,"degrees C",          0.1,        0,   3,    0,   100,      5,     10,     70,     75, MAJOR, MINOR, MINOR, MAJOR, "Regulator U68 temperature" }
+ { \$(P),\$(R),\$(PORT)      "U70:temp", 0x2217,"degrees C",          0.1,        0,   3,    0,   100,      5,     10,     70,     75, MAJOR, MINOR, MINOR, MAJOR, "Regulator U70 temperature" }
+ { \$(P),\$(R),\$(PORT)      "U74:temp", 0x2118,"degrees C",          0.1,        0,   3,    0,   100,      5,     10,     70,     75, MAJOR, MINOR, MINOR, MAJOR, "Regulator U74 temperature" }
+ { \$(P),\$(R),\$(PORT)      "U75:temp", 0x2218,"degrees C",          0.1,        0,   3,    0,   100,      5,     10,     70,     75, MAJOR, MINOR, MINOR, MAJOR, "Regulator U75 temperature" }
+ { \$(P),\$(R),\$(PORT)      "U53:temp", 0x2119,"degrees C",          0.1,        0,   3,    0,   100,      5,     10,     70,     75, MAJOR, MINOR, MINOR, MAJOR, "Regulator U53 temperature" }
+ { \$(P),\$(R),\$(PORT)      "U55:temp", 0x2219,"degrees C",          0.1,        0,   3,    0,   100,      5,     10,     70,     75, MAJOR, MINOR, MINOR, MAJOR, "Regulator U55 temperature" }
+ { \$(P),\$(R),\$(PORT)      "U57:temp", 0x211A,"degrees C",          0.1,        0,   3,    0,   100,      5,     10,     70,     75, MAJOR, MINOR, MINOR, MAJOR, "Regulator U57 temperature" }
 }
