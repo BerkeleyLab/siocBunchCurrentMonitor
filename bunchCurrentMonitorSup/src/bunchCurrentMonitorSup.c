@@ -78,11 +78,6 @@
 #define TRIGGER_HYSTERESIS  256
 
 /*
- * Peak finding
- */
-#define MINIMUM_CUTOFF              5
-
-/*
  * Constrain index to value range
  */
 #define WRAP_SAMPLE_INDEX(ix) (((ix)+pdpvt->samplesPerPass)%pdpvt->samplesPerPass)
@@ -538,7 +533,6 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
         /*
          * Sum samples around peaks
          */
-        if (cutoff < MINIMUM_CUTOFF) cutoff = MINIMUM_CUTOFF;
         for (i = 0 ; i < pdpvt->bunchesPerTurn ; i++) {
             int ix, j;
             int b = (i + bucketOfPeak) % pdpvt->bunchesPerTurn;
@@ -565,6 +559,7 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
                 }
             }
             if ((abs(nominalCenter - actualCenter) < (searchHalfwidth-1))
+             && (peakValue >= pdpvt->absoluteSquelch)
              && (peakValue >= cutoff)) {
                 pdpvt->peakLocation[actualCenter] = 5000;
                 sum = peakValue;
