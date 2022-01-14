@@ -207,6 +207,7 @@ record(longout, "$(P)$(R)Trigger:Level") {
     field(DRVL, "-32768")
     field(DRVH, "32767")
     info(autosaveFields_pass0, "VAL")
+    info(archive,"MediumControlled")
 }
 record(longout, "$(P)$(R)Trigger:Delay") {
     field(DESC, "Trigger delay")
@@ -218,6 +219,7 @@ record(longout, "$(P)$(R)Trigger:Delay") {
     field(DRVL, "-$(SAMPLES_PER_TURN)")
     field(DRVH, "$(SAMPLES_PER_TURN)")
     info(autosaveFields_pass0, "VAL")
+    info(archive,"MediumControlled")
 }
 record(longout, "$(P)$(R)SquelchPPM") {
     field(DESC, "Ignore samples < this PPM of peak")
@@ -229,6 +231,7 @@ record(longout, "$(P)$(R)SquelchPPM") {
     field(DRVL, "0")
     field(DRVH, "1000000")
     info(autosaveFields_pass0, "VAL")
+    info(archive,"MediumControlled")
 }
 record(longout, "$(P)$(R)SquelchCounts") {
     field(DESC, "Ignore samples < this many ADC counts")
@@ -315,6 +318,7 @@ record(waveform, "$(P)$(R)BunchQ") {
     field(EGU,  "mA")
     field(SCAN, "I/O Intr")
     field(FLNK, "$(P)$(R)BunchQ_SI")
+    info(archive,"SlowControlled")
 }
 record(waveform, "$(P)$(R)BunchQdelta") {
     field(DESC, "Change in per-bunch charge")

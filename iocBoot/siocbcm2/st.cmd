@@ -46,6 +46,8 @@ asynSetTraceMask("BCM_CMD",-1,0x1)
 # Load record instances
 dbLoadRecords("db/bunchCurrentMonitorSup.db","P=$(P),R=$(R),BUNCHES_PER_TURN=$(BUNCHES_PER_TURN),SAMPLES_PER_TURN=$(SAMPLES_PER_TURN),PORT=BCM")
 dbLoadRecords("db/bcmCamCurrent.db","P=$(P),R=$(R)")
+dbLoadRecords("db/bcm.db", "P=SR:")
+dbLoadRecords("db/highest_current_bunch.db")
 iocshLoad("$(IOCSH_TOP)/als_default.iocsh")
 dbLoadRecords("db/asynRecord.db","P=$(IOC),R=:asyn,PORT=BCM,ADDR=0,OMAX=0,IMAX=0")
 

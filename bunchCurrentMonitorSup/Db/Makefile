@@ -19,4 +19,11 @@ DB += bunchCurrentMonitorSup.db
 include $(TOP)/configure/RULES
 #----------------------------------------
 #  ADD RULES AFTER THIS LINE
+install:
+	@if [ "`pwd | grep \"Db\/\"`" == "" ]; then \
+		echo "======> after installation"; \
+		addInfoTag.sh; \
+	else \
+		echo "======> before installation"; \
+	fi;
 

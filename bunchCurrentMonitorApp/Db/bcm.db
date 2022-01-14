@@ -1,0 +1,33 @@
+# This is a temporary db so G. Portmann can do testing with Matlab.
+# Once his algorithm is tested with the BCM we will modify this ioc
+# to implement the new functionality.
+# -- Mar 2017
+record(waveform, "$(P)BCM:BunchLifetime")
+{
+	field(DESC, "Lifetime waveform")
+	field(NELM, "328")
+	field(FTVL, "FLOAT")
+}
+record(waveform, "$(P)BCM:BunchPhase")
+{
+	field(DESC, "Phase waveform")
+	field(NELM, "328")
+	field(FTVL, "FLOAT")
+	info(archive,"SlowControlled")
+}
+record(ao, "$(P)BCM:AvgPhase")
+{
+	field(DESC, "Average phase over all bunches")
+	info(archive,"MediumControlled")
+}
+record(waveform, "$(P)BCM:BunchCurrent")
+{
+	field(DESC, "Corrected Bunch Current waveform")
+	field(NELM, "328")
+	field(FTVL, "FLOAT")
+}
+record(ao, "$(P)BCM:SROC")
+{
+	field(DESC, "SROC")
+	info(archive,"MediumControlled")
+}

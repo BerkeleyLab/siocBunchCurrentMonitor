@@ -82,10 +82,12 @@ record(ai, "$(P)$(R)Cam1:Current") {
   field(TSEL, "$(P)$(R)BunchQ.TIME")
   field(EGU,  "mA")
   field(PREC, "4")
+  info(archive,"SlowControlled")
 }
 record(ai, "$(P)$(R)Cam2:Current") {
   field(TSEL, "$(P)$(R)BunchQ.TIME")
   field(EGU,  "mA")
   field(PREC, "4")
+  info(archive,"SlowControlled")
 }
 

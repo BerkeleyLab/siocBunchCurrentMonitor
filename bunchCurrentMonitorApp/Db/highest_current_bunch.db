@@ -1,0 +1,17 @@
+record(compress,"SR:BCM:BunchQ:Max") {
+  #alias("highest_current_bunch") 
+  field(INP, "SR:BCM:BunchQ")
+  field(SCAN, "1 second")
+  field(ALG, "N to 1 High Value")
+  field(N, "328")
+  field(FLNK, "highest_current_bunch")
+}
+
+record(ai,"highest_current_bunch") {
+  field(INP, "SR:BCM:BunchQ:Max")
+  field(HIGH, "9")
+  field(HIHI, "10")
+  field(HSV, "MINOR")
+  field(HHSV, "MAJOR")
+}
+

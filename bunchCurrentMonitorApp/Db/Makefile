@@ -11,6 +11,8 @@ include $(TOP)/configure/CONFIG
 # Create and install (or just install) into <top>/db
 # databases, templates, substitutions like this
 DB += bcmCamCurrent.db
+DB += bcm.db  
+DB += highest_current_bunch.db
 DB_INSTALLS += $(ASYN)/db/asynRecord.db
 DB_INSTALLS += $(AUTOSAVE)/asApp/Db/save_restoreStatus.db
 DB_INSTALLS += $(RECCASTER)/db/reccaster.db
