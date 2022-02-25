@@ -1,3 +1,12 @@
+record(mbbi,"SR_mode_number") {
+  field(DESC, "ALS Machine mode")
+  field(ONVL, "1")
+  field(TWVL, "2")
+  field(ONST, "Multibunch")
+  field(TWST, "Two-bunch")
+  field(FLNK, "SR_mode_fanout PP")
+}
+
 record(compress,"SR:BCM:BunchQ:Max") {
   #alias("highest_current_bunch") 
   field(INP, "SR:BCM:BunchQ")
@@ -13,5 +22,31 @@ record(ai,"highest_current_bunch") {
   field(HIHI, "10")
   field(HSV, "MINOR")
   field(HHSV, "MAJOR")
+}
+
+record(fanout,"SR_mode_fanout") {
+  field(LNK1, "hcb:calchigh")
+  field(LNK2, "hcb:calchihi")
+  field(SELM, "Mask")
+  field(SELL, "3")
+}
+
+
+record(calcout,"hcb:calchigh") {
+  field(SCAN, "Passive")
+  field(OUT, "highest_current_bunch.HIGH")
+  field(INPA, "SR_mode_number")
+  field(INPB, 9)
+  field(INPC, 19)
+  field(CALC, "A<2?B:C")
+}
+
+record(calcout,"hcb:calchihi") {
+  field(SCAN, "Passive")
+  field(OUT, "highest_current_bunch.HIHI")
+  field(INPA, "SR_mode_number")
+  field(INPB, 10)
+  field(INPC, 20)
+  field(CALC, "A<2?B:C")
 }
 
