@@ -602,7 +602,10 @@ determineBunchCharges(drvPvt *pdpvt, asynUser *pasynUser)
          */
         epicsTimeGetCurrent(&now);
         elapsed = epicsTimeDiffInSeconds(&now, &pdpvt->whenCurrentUpdated);
-        if ((elapsed < 0) || (elapsed > 30) || (pdpvt->beamCurrent <= 1000000)) {
+        if ((elapsed < 0)
+         || (elapsed > 30)
+         || (pdpvt->beamCurrent <=   1000000)
+         || (pdpvt->beamCurrent > 1000000000)) {
                 scaleFactor = 1.0 / maxSum;
         }
         else {
