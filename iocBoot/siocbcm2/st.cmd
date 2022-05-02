@@ -23,7 +23,7 @@ epicsEnvSet("IOCSH_TOP","$(EPICS_BASE)/../modules/soft/iocsh")
 epicsEnvSet("ENGINEER", "wenorum")
 epicsEnvSet("LOCATION", "")
 epicsEnvSet("WIKI", "")
-epicsEnvSet("IOCNAME", "bcm2")
+epicsEnvSet("IOCNAME", "$(BCM_IOCNAME=bcm2)")
 
 ###############################################################################
 # Register all support components
@@ -46,7 +46,7 @@ asynSetTraceMask("BCM_CMD",-1,0x1)
 # Load record instances
 dbLoadRecords("db/bunchCurrentMonitorSup.db","P=$(P),R=$(R),BUNCHES_PER_TURN=$(BUNCHES_PER_TURN),SAMPLES_PER_TURN=$(SAMPLES_PER_TURN),PORT=BCM")
 dbLoadRecords("db/bcmCamCurrent.db","P=$(P),R=$(R)")
-dbLoadRecords("db/bcm.db", "P=SR:")
+dbLoadRecords("db/bcm.db", "P=$(P)")
 dbLoadRecords("db/highest_current_bunch.db")
 iocshLoad("$(IOCSH_TOP)/als_default.iocsh")
 dbLoadRecords("db/asynRecord.db","P=$(IOC),R=:asyn,PORT=BCM,ADDR=0,OMAX=0,IMAX=0")
