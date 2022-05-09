@@ -13,6 +13,7 @@ include $(TOP)/configure/CONFIG
 DB += bcmCamCurrent.db
 DB += bcm.db  
 DB += highest_current_bunch.db
+DB += bcmWatchDog.db
 DB_INSTALLS += $(ASYN)/db/asynRecord.db
 DB_INSTALLS += $(AUTOSAVE)/asApp/Db/save_restoreStatus.db
 DB_INSTALLS += $(RECCASTER)/db/reccaster.db

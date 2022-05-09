@@ -1,0 +1,140 @@
+#------------------------------------------------
+#    Over charge handling
+#------------------------------------------------
+
+record(ao, "$(P)$(R)OverChargeLimit"){
+    field(VAL ,"7")
+    field(DRVL,"0")
+    field(DRVH,"10")
+}
+
+record(bi, "$(P)$(R)OverChargeWatchDogActive"){
+    field(ZNAM,"Alg Off")
+    field(ONAM,"Alg On")
+    field(VAL,"1")
+}
+
+record(bi, "$(P)$(R)OverChargeFlag"){
+    field(INP,"$(P)$(R)OverCharge_")
+    field(ZNAM,"Charge below limit")
+    field(ONAM,"Over charge")
+    field(OSV, "MAJOR")
+}
+
+#This record is processed when over charge is detected
+record(aSub,"$(P)$(R)ProcessBcmWf_"){
+        field(INAM,"overChargeDetectInit")
+        field(SNAM,"overChargeDetectProcess")
+
+        field(INPA,"$(P)$(R)BunchQ CP") #waveform from BCM
+        field(FTA,"FLOAT")
+        field(NOA,"328") #328 bunches
+
+        field(INPB,"$(P)$(R)BunchQ.NELM") #Number of elem
+        field(FTB,"DOUBLE")
+        field(NOB,"1")
+
+        field(INPC,"$(P)$(R)OverChargeLimit") #Over charge Limit
+        field(FTC,"DOUBLE")
+        field(NOC,"1")
+
+        field(INPD,"0") #1 Debug on : 0 Debug off
+        field(FTD,"DOUBLE")
+        field(NOD,"1")
+
+        field(INPE,"$(P)$(R)OverChargeWatchDogActive") #1 on 0 off
+        field(FTE,"DOUBLE")
+        field(NOE,"1")
+
+        field(INPF,"3") #Number of turns to test the over charge 
+        field(FTF,"DOUBLE")
+        field(NOF,"1")
+
+        #field(OUTA,"$(P)$(R)OverChargeQ PP")
+        field(FTVA,"DOUBLE")
+        field(NOVA,"1")
+
+        #field(OUTB,"$(P)$(R)OverChargeBucketNr PP")
+        field(FTVB,"DOUBLE")
+        field(NOVB,"1")
+
+        #field(OUTC,"") #Activation Status 1 on, 0 off
+        field(FTVC,"DOUBLE")
+        field(NOVC,"1")
+
+        #field(OUTD,"")
+        field(FTVD,"DOUBLE")
+        field(NOVD,"1")
+
+        field(PREC,"5")
+        #field(TSEL,"BR2:HSD1:In2:WF.TIME")
+        field(FLNK,"$(P)$(R)OverCharge_")
+}
+
+record(calcout,"$(P)$(R)OverCharge_"){
+    field(DESC, "Detect over charge")
+    field(INPA, "$(P)$(R)ProcessBcmWf_.VALB") #Bucket number
+    #field(INPB, "$(P)$(R)OverChargeLimit")
+    field(CALC, "A>-1? 1:0")
+    field(DOPT, "Use CALC")
+    field(OOPT, "Transition To Non-zero")
+    field(OUT,  "$(P)$(R)OverChargeSeq_ PP")
+    field(FLNK, "$(P)$(R)OverChargeFlag")
+}
+
+# seq record should be executed as fast as possible if over charge is detected
+record(seq,"$(P)$(R)OverChargeSeq_"){
+             field(DOL1, "1")
+             field(DLY1, "0")
+             field(LNK1, "$(P)$(R)OverChargeFlagLatch PP")
+             field(FLNK, "$(P)$(R)OverChargeTime")
+}
+
+record(bi, "$(P)$(R)OverChargeFlagLatch"){
+    field(ZNAM,"Charge below limit")
+    field(ONAM,"Over charge")
+    field(OSV, "MAJOR")
+}
+
+record(stringin,"$(P)$(R)OverChargeTime"){
+    field(DTYP,"Soft Timestamp")
+    field(INP,"@%Y/%m/%d %H:%M:%S")  #@%b %d %Y %H:%M:%S")
+    field(FLNK,"$(P)$(R)OverChargeQ")
+}
+
+record(ai, "$(P)$(R)OverChargeQ"){
+    field(INP, "$(P)$(R)ProcessBcmWf_.VALA")
+    field(FLNK,"$(P)$(R)OverChargeBucketNr")
+}
+
+record(ai, "$(P)$(R)OverChargeBucketNr"){
+    field(INP, "$(P)$(R)ProcessBcmWf_.VALB")
+    field(FLNK,"$(P)$(R)OverChargeTripRF_")
+}
+
+#-------------- Trip RF ------------------
+
+record(bi, "$(P)$(R)OverChargeDebug"){
+    field(ZNAM,"RF Trip Enabled")
+    field(ONAM,"RF Trip Disabled")
+}
+
+record(calcout,"$(P)$(R)OverChargeTripRF_"){
+    field(DESC, "Detect over charge")
+    field(INPA, "$(P)$(R)OverChargeDebug") #Bucket number
+    #field(INPB, "$(P)$(R)OverChargeLimit")
+    field(CALC, "A<1? 1:0")
+    field(DOPT, "Use CALC")
+    field(OOPT, "Transition To Non-zero")
+    field(OUT,  "$(P)$(R)OverChargeSeqTripRF_ PP")
+}
+
+record(seq,"$(P)$(R)OverChargeSeqTripRF_"){
+             field(DOL1, "1")
+             field(DLY1, "0")
+             field(LNK1, "SRRF:HPA1:main:bRF1_RemoteXmitOFFBtn PP")
+             field(DOL2, "1")
+             field(DLY2, "0")
+             field(LNK2, "SRRF:HPA1:main:bRF2_RemoteXmitOFFBtn PP")
+}
+#-------  End of Over charge detection and handling ---------

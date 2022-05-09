@@ -4,7 +4,7 @@
 # Set up environment
 epicsEnvSet "P"                     "$(BCM_P=SR:)"
 epicsEnvSet "R"                     "$(BCM_R=BCM:)"
-epicsEnvSet "ADDRESS"               "$(BCM_ADDRESS=131.243.196.245)"
+epicsEnvSet "ADDRESS"               "$(BCM_ADDRESS=131.243.93.167)"
 epicsEnvSet "FIRST_BUNCH_NUMBER"    "$(BCM_FIRST_BUNCH_NUMBER=1)"
 epicsEnvSet "BUNCHES_PER_TURN"      "$(BCM_BUNCHES_PER_TURN=328)"
 epicsEnvSet "EVR_CLOCKS_PER_TURN"   "$(BCM_EVR_CLOCKS_PER_TURN=82)"
@@ -48,6 +48,7 @@ dbLoadRecords("db/bunchCurrentMonitorSup.db","P=$(P),R=$(R),BUNCHES_PER_TURN=$(B
 dbLoadRecords("db/bcmCamCurrent.db","P=$(P),R=$(R)")
 dbLoadRecords("db/bcm.db", "P=$(P)")
 dbLoadRecords("db/highest_current_bunch.db")
+dbLoadRecords("db/bcmWatchDog.db","P=$(P),R=$(R)")
 iocshLoad("$(IOCSH_TOP)/als_default.iocsh")
 dbLoadRecords("db/asynRecord.db","P=$(IOC),R=:asyn,PORT=BCM,ADDR=0,OMAX=0,IMAX=0")
 
