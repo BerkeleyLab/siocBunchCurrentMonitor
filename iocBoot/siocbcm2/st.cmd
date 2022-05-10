@@ -62,6 +62,10 @@ set_pass1_restoreFile("autosave.sav")
 save_restoreSet_status_prefix("$(IOC):")
 dbLoadRecords("db/save_restoreStatus.db", "P=$(IOC):")
 
+#############################################################################
+# Add MISC archive INFO tags
+dbLoadRecords("db/archive.db")
+
 ###############################################################################
 # Start IOC
 cd "${TOP}/iocBoot/${IOC}"

@@ -5,9 +5,9 @@ echo "updating ${FILE_DB} with info Tag"
 
 cd ../../db
 #get record name
-REC_NAMES="PL:temp PS:temp"
+REC_NAMES="PL:temp PS:temp U68:temp U70:temp U74:temp U75:temp U53:temp U55:temp U57:temp"
 #get archiving policy
-AA_POLICY="VerySlowControlled"
+AA_POLICY="VerySlow"
 
 
 for REC_NAME in $REC_NAMES;do

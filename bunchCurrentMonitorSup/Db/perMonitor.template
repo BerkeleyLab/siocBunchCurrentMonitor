@@ -176,6 +176,7 @@ record(bo, "$(P)$(R)acq:data:negate") {
     field(ZNAM, "Normal")
     field(ONAM, "Negate")
     info(autosaveFields_pass0, "VAL")
+    info(archive, "MediumControlled")
 }
 record(bo, "$(P)$(R)acq:trig:negate") {
     field(DESC, "Negate trigger channel")
@@ -184,6 +185,7 @@ record(bo, "$(P)$(R)acq:trig:negate") {
     field(ZNAM, "Normal")
     field(ONAM, "Negate")
     info(autosaveFields_pass0, "VAL")
+    info(archive, "MediumControlled")
 }
 record(bo, "$(P)$(R)acq:ignoreCalibration") {
     field(DESC, "Ignore calibration readings")
@@ -243,6 +245,7 @@ record(longout, "$(P)$(R)SquelchCounts") {
     field(DRVL, "0")
     field(DRVH, "65535")
     info(autosaveFields_pass0, "VAL")
+    info(archive, "MediumControlled")
 }
 
 #

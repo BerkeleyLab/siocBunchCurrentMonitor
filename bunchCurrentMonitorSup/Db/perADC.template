@@ -12,6 +12,7 @@ record(ao, "$(P)$(R)In$(I):gain") {
     field(DRVL, "-6")
     field(DRVH, "26")
     info(autosaveFields_pass0, "VAL")
+    info(archive, "MediumControlled")
 }
 record(mbbo, "$(P)$(R)In$(I):coupling") {
     field(DESC, "In coupling")
@@ -26,6 +27,7 @@ record(mbbo, "$(P)$(R)In$(I):coupling") {
     field(THVL, "3")
     field(THST, "Training")
     info(autosaveFields_pass0, "VAL")
+    info(archive, "MediumControlled")
 }
 # Push values on (re)connect
 record(fanout, "$(P)$(R)In$(I):reconn_") {
