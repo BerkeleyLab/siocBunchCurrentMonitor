@@ -125,7 +125,7 @@ record(calcout,"$(P)$(R)OverChargeTripRF_"){
     #field(INPB, "$(P)$(R)OverChargeLimit")
     field(CALC, "A<1? 1:0")
     field(DOPT, "Use CALC")
-    field(OOPT, "Transition To Non-zero")
+    field(OOPT, "When Non-zero")
     field(OUT,  "$(P)$(R)OverChargeSeqTripRF_ PP")
 }
 
