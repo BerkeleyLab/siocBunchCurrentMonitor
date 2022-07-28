@@ -9,5 +9,7 @@ envPaths
 nbproject
 *.conf
 *.obj
-
-
+*tags
+PVenv/
+PVnames/
+configure/RELEASE.local
