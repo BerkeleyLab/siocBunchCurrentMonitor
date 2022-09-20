@@ -96,8 +96,15 @@ record(bi, "$(P)$(R)OverChargeFlagLatch"){
     field(ZNAM,"Charge below limit")
     field(ONAM,"Over charge")
     field(OSV, "MAJOR")
-    field(PINI,"YES")
     info(archive, "FastControlled")
+}
+
+#This record is to Initialise (process OverChargeFlagLatch)
+record(seq,"$(P)$(R)OverChargeSeqInit_"){
+    field(PINI, "YES")
+    field(DOL1, "0")
+    field(DLY1, "1")
+    field(LNK1, "$(P)$(R)OverChargeFlagLatch PP")
 }
 
 record(stringin,"$(P)$(R)OverChargeTime"){
