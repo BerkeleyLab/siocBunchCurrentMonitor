@@ -19,6 +19,7 @@ record(bi, "$(P)$(R)OverChargeFlag"){
     field(ZNAM,"Charge below limit")
     field(ONAM,"Over charge")
     field(OSV, "MAJOR")
+    field(PINI,"YES")
 }
 
 #This record is processed when over charge is detected
@@ -94,6 +95,7 @@ record(bi, "$(P)$(R)OverChargeFlagLatch"){
     field(ZNAM,"Charge below limit")
     field(ONAM,"Over charge")
     field(OSV, "MAJOR")
+    field(PINI,"YES")
 }
 
 record(stringin,"$(P)$(R)OverChargeTime"){
