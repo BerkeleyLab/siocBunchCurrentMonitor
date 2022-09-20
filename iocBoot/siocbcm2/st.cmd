@@ -21,7 +21,7 @@ epicsEnvSet "AUTOSAVE_PATH" "$(BCM_AUTOSAVE_PATH=/vxboot/ioc_data/$(IOC)/autosav
 epicsEnvSet("DB_TOP", "$(TOP)/db")
 epicsEnvSet("IOCSH_TOP","$(EPICS_BASE)/../modules/soft/iocsh")
 epicsEnvSet("ENGINEER", "wenorum")
-epicsEnvSet("LOCATION", "")
+epicsEnvSet("LOCATION", "SoftIOC")
 epicsEnvSet("WIKI", "")
 epicsEnvSet("IOCNAME", "$(BCM_IOCNAME=bcm2)")
 
