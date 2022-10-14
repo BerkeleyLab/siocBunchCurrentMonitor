@@ -16,7 +16,9 @@ DB += highest_current_bunch.db
 DB += bcmWatchDog.db
 DB_INSTALLS += $(ASYN)/db/asynRecord.db
 DB_INSTALLS += $(AUTOSAVE)/db/save_restoreStatus.db
-DB_INSTALLS += $(RECCASTER)/db/reccaster.db
+ifneq ($(RECCASTER),)
+    DB_INSTALLS += $(RECCASTER)/db/reccaster.db
+endif
 DB_INSTALLS += $(devIocStats)/db/ioc_stats.db
 
 #----------------------------------------------------

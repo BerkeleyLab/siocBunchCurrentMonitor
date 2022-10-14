@@ -20,7 +20,6 @@ bunchCurrentMonitor_DBD += bunchCurrentMonitorSup.dbd
 bunchCurrentMonitor_DBD += drvAsynIPPort.dbd
 bunchCurrentMonitor_DBD += asyn.dbd
 bunchCurrentMonitor_DBD += asSupport.dbd
-bunchCurrentMonitor_DBD += reccaster.dbd
 bunchCurrentMonitor_DBD += devIocStats.dbd
 bunchCurrentMonitor_DBD += bcmCamCurrent.dbd
 bunchCurrentMonitor_DBD += aSubOverChargeDetect.dbd
@@ -29,8 +28,12 @@ bunchCurrentMonitor_DBD += aSubOverChargeDetect.dbd
 bunchCurrentMonitor_LIBS += bunchCurrentMonitorSup
 bunchCurrentMonitor_LIBS += asyn
 bunchCurrentMonitor_LIBS += autosave
-bunchCurrentMonitor_LIBS += reccaster 
-bunchCurrentMonitor_LIBS += devIocStats 
+bunchCurrentMonitor_LIBS += devIocStats
+
+ifneq ($(RECCASTER),)
+    bunchCurrentMonitor_DBD += reccaster.dbd
+    bunchCurrentMonitor_LIBS += reccaster
+endif
 
 # bunchCurrentMonitor_registerRecordDeviceDriver.cpp derives from bunchCurrentMonitor.dbd
 bunchCurrentMonitor_SRCS += bunchCurrentMonitor_registerRecordDeviceDriver.cpp
