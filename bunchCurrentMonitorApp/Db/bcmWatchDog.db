@@ -5,7 +5,7 @@
 record(ao, "$(P)$(R)OverChargeLimit"){
     field(VAL ,"7")
     field(DRVL,"0")
-    field(DRVH,"10")
+    field(DRVH,"20")
 }
 
 record(bi, "$(P)$(R)OverChargeWatchDogActive"){
