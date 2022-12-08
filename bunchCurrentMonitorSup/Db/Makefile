@@ -23,7 +23,7 @@ include $(TOP)/configure/RULES
 install:
 	@if [ "`pwd | grep \"Db\/\"`" == "" ]; then \
 		echo "======> after installation"; \
-		addInfoTag.sh; \
+		./addInfoTag.sh; \
 	else \
 		echo "======> before installation"; \
 	fi;
