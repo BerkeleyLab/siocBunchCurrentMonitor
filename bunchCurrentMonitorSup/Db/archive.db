@@ -1,3 +1,0 @@
-record(ai, "SR:BCM:ADC_AXI_CLK") {
-  info(archive, "SlowControlled")
-}
