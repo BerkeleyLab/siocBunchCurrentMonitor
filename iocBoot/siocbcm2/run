@@ -1,0 +1,2 @@
+#!/bin/sh
+screen -m -S siocbcm2 -L ./st.screen
