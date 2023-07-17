@@ -1,29 +1,40 @@
 #ifndef _HIGH_SPEED_DIGITIZER_PROTOCOL_
 #define _HIGH_SPEED_DIGITIZER_PROTOCOL_
 
-#include <stdint.h>
+#if defined(PLATFORM_ZYNQMP) || defined(PLATFORM_VERSAL)
+# include <stdint.h>
+  typedef uint8_t  epicsUInt8;
+  typedef int8_t   epicsInt8;
+  typedef uint16_t epicsUInt16;
+  typedef int16_t  epicsInt16;
+  typedef uint32_t epicsUInt32;
+  typedef int32_t  epicsInt32;
+#else
+# include <epicsTypes.h>
+#endif
 
 #define HSD_PROTOCOL_UDP_PORT        50005
-#define HSD_PROTOCOL_MAGIC           0xBD008426
-#define HSD_PROTOCOL_MAGIC_SWAPPED   0x268400BD
+#define HSD_PROTOCOL_PUBLISHER_UDP_PORT 50006
+#define HSD_PROTOCOL_MAGIC           0xBD008427
+#define HSD_PROTOCOL_MAGIC_SWAPPED   0x278400BD
 #define HSD_PROTOCOL_ARG_CAPACITY    350
 
 struct hsdPacket {
-    uint32_t    magic;
-    uint32_t    nonce;
-    uint32_t    command;
-    uint32_t    args[HSD_PROTOCOL_ARG_CAPACITY];
+    epicsUInt32    magic;
+    epicsUInt32    nonce;
+    epicsUInt32    command;
+    epicsUInt32    args[HSD_PROTOCOL_ARG_CAPACITY];
 };
 
 #define HSD_PROTOCOL_SIZE_TO_ARG_COUNT(s) (HSD_PROTOCOL_ARG_CAPACITY - \
-                    ((sizeof(struct hsdPacket)-(s))/sizeof(uint32_t)))
+                    ((sizeof(struct hsdPacket)-(s))/sizeof(epicsUInt32)))
 #define HSD_PROTOCOL_ARG_COUNT_TO_SIZE(a) (sizeof(struct hsdPacket) - \
-                        ((HSD_PROTOCOL_ARG_CAPACITY - (a)) * sizeof(uint32_t)))
+                        ((HSD_PROTOCOL_ARG_CAPACITY - (a)) * sizeof(epicsUInt32)))
 #define HSD_PROTOCOL_ARG_COUNT_TO_U32_COUNT(a) \
-                    ((sizeof(struct hsdPacket) / sizeof(uint32_t)) - \
+                    ((sizeof(struct hsdPacket) / sizeof(epicsUInt32)) - \
                                             (HSD_PROTOCOL_ARG_CAPACITY - (a)))
 #define HSD_PROTOCOL_U32_COUNT_TO_ARG_COUNT(u) (HSD_PROTOCOL_ARG_CAPACITY - \
-                    (((sizeof(struct hsdPacket)/sizeof(uint32_t)))-(u)))
+                    (((sizeof(struct hsdPacket)/sizeof(epicsUInt32)))-(u)))
 
 #define HSD_PROTOCOL_CMD_MASK_HI             0xF000
 #define HSD_PROTOCOL_CMD_MASK_LO             0x0F80
@@ -36,6 +47,7 @@ struct hsdPacket {
 # define HSD_PROTOCOL_CMD_LONGIN_IDX_ACQ_STATUS          0x03
 # define HSD_PROTOCOL_CMD_LONGIN_IDX_DFE_SERIAL_NUMBER   0x04
 # define HSD_PROTOCOL_CMD_LONGIN_IDX_AFE_SERIAL_NUMBER   0x05
+# define HSD_PROTOCOL_CMD_LONGIN_IDX_RFADC_SAMPLING_CLK  0x06
 
 #define HSD_PROTOCOL_CMD_HI_LONGOUT          0x1000
 # define HSD_PROTOCOL_CMD_LONGOUT_LO_NO_VALUE        0x0000
