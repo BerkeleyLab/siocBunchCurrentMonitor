@@ -439,7 +439,7 @@ pushWaveforms(drvPvt *pdpvt, asynStatus status)
     while (pnode) {
         asynInt32Interrupt *int32Interrupt = pnode->drvPvt;
         int ahi, alo, idx;
-        uint32_t v;
+        epicsUInt32 v;
         pnode = (interruptNode *)ellNext(&pnode->node);
         ahi = int32Interrupt->addr & HSD_PROTOCOL_CMD_MASK_HI;
         alo = int32Interrupt->addr & HSD_PROTOCOL_CMD_MASK_LO;
@@ -655,7 +655,7 @@ setTimestamp(drvPvt *pdpvt, int isValid,
             ts->nsec = x;
         }
         else {
-            uint64_t n = x;
+            epicsUInt64 n = x;
             ts->secPastEpoch += n / 1000000000;
             ts->nsec = n % 1000000000;
         }
