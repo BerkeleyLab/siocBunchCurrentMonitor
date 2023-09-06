@@ -7,9 +7,9 @@ record(mbbi,"SR_mode_number") {
   field(FLNK, "SR_mode_fanout PP")
 }
 
-record(compress,"SR:BCM:BunchQ:Max") {
+record(compress,"$(P)$(R)BunchQ:Max") {
   #alias("highest_current_bunch") 
-  field(INP, "SR:BCM:BunchQ")
+  field(INP, "$(P)$(R)BunchQ")
   field(SCAN, "1 second")
   field(ALG, "N to 1 High Value")
   field(N, "328")
@@ -17,7 +17,7 @@ record(compress,"SR:BCM:BunchQ:Max") {
 }
 
 record(ai,"highest_current_bunch") {
-  field(INP, "SR:BCM:BunchQ:Max")
+  field(INP, "$(P)$(R)BunchQ:Max")
   field(HIGH, "9")
   field(HIHI, "10")
   field(HSV, "MINOR")
