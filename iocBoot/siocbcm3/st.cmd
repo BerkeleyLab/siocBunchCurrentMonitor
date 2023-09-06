@@ -71,7 +71,8 @@ iocInit
 # Autosave/restore
 makeAutosaveFileFromDbInfo("$(AUTOSAVE_PATH)/autosave.req", "autosaveFields_pass0")
 create_monitor_set("autosave.req", 300, "")
-
+#epicsThreadSleep 20
+dbpf "$(P)$(R)OverChargeWatchDogActive" 0
 ###############################################################################
 # Update IOC data
 dbl >"/vxboot/PVnames/$(IOC)"
