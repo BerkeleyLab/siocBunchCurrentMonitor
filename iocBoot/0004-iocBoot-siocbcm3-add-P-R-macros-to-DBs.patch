@@ -1,0 +1,36 @@
+From 76b770b49e29a38f49ec6ac8e3c0252c450e5d12 Mon Sep 17 00:00:00 2001
+From: Lucas Russo <lerwys@gmail.com>
+Date: Wed, 6 Sep 2023 13:38:56 -0700
+Subject: [PATCH 4/5] iocBoot/siocbcm3: add P/R macros to DBs
+
+---
+ iocBoot/siocbcm3/st.cmd | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/iocBoot/siocbcm3/st.cmd b/iocBoot/siocbcm3/st.cmd
+index 2409231..fad4f1c 100755
+--- a/iocBoot/siocbcm3/st.cmd
++++ b/iocBoot/siocbcm3/st.cmd
+@@ -23,7 +23,7 @@ epicsEnvSet("IOCSH_TOP","$(EPICS_BASE)/../modules/soft/iocsh")
+ epicsEnvSet("ENGINEER", "wenorum")
+ epicsEnvSet("LOCATION", "SoftIOC")
+ epicsEnvSet("WIKI", "")
+-epicsEnvSet("IOCNAME", "$(BCM_IOCNAME=bcm2)")
++epicsEnvSet("IOCNAME", "$(BCM_IOCNAME=bcm3)")
+ 
+ ###############################################################################
+ # Register all support components
+@@ -46,8 +46,8 @@ asynSetTraceMask("BCM_CMD",-1,0x1)
+ # Load record instances
+ dbLoadRecords("db/bunchCurrentMonitorSup.db","P=$(P),R=$(R),BUNCHES_PER_TURN=$(BUNCHES_PER_TURN),SAMPLES_PER_TURN=$(SAMPLES_PER_TURN),PORT=BCM")
+ dbLoadRecords("db/bcmCamCurrent.db","P=$(P),R=$(R)")
+-dbLoadRecords("db/bcm.db", "P=$(P)")
+-dbLoadRecords("db/highest_current_bunch.db")
++dbLoadRecords("db/bcm.db","P=$(P),R=$(R)")
++dbLoadRecords("db/highest_current_bunch.db","P=$(P),R=$(R)")
+ dbLoadRecords("db/bcmWatchDog.db","P=$(P),R=$(R)")
+ iocshLoad("$(IOCSH_TOP)/als_default.iocsh")
+ dbLoadRecords("db/asynRecord.db","P=$(IOC),R=:asyn,PORT=BCM,ADDR=0,OMAX=0,IMAX=0")
+-- 
+1.8.3.1
+

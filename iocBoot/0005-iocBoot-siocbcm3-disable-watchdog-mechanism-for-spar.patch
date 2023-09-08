@@ -1,0 +1,27 @@
+From 80b9a70fabbe2af3e23be3b45757ddab611a7bf9 Mon Sep 17 00:00:00 2001
+From: Lucas Russo <lerwys@gmail.com>
+Date: Wed, 6 Sep 2023 13:39:04 -0700
+Subject: [PATCH 5/5] iocBoot/siocbcm3: disable watchdog mechanism for spare
+ BCM
+
+---
+ iocBoot/siocbcm3/st.cmd | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/iocBoot/siocbcm3/st.cmd b/iocBoot/siocbcm3/st.cmd
+index fad4f1c..ad9c8e7 100755
+--- a/iocBoot/siocbcm3/st.cmd
++++ b/iocBoot/siocbcm3/st.cmd
+@@ -71,7 +71,8 @@ iocInit
+ # Autosave/restore
+ makeAutosaveFileFromDbInfo("$(AUTOSAVE_PATH)/autosave.req", "autosaveFields_pass0")
+ create_monitor_set("autosave.req", 300, "")
+-
++#epicsThreadSleep 20
++dbpf "$(P)$(R)OverChargeWatchDogActive" 0
+ ###############################################################################
+ # Update IOC data
+ dbl >"/vxboot/PVnames/$(IOC)"
+-- 
+1.8.3.1
+
