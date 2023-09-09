@@ -1,4 +1,5 @@
-#!../../bin/linux-x86_64/bunchCurrentMonitor
+#!../../bin/RL8-x86_64/bunchCurrentMonitor
+##!../../bin/linux-x86_64/bunchCurrentMonitor
 
 ###############################################################################
 # Set up environment
@@ -48,7 +49,7 @@ dbLoadRecords("db/bunchCurrentMonitorSup.db","P=$(P),R=$(R),BUNCHES_PER_TURN=$(B
 dbLoadRecords("db/bcmCamCurrent.db","P=$(P),R=$(R)")
 dbLoadRecords("db/bcm.db","P=$(P),R=$(R)")
 dbLoadRecords("db/highest_current_bunch.db","P=$(P),R=$(R)")
-dbLoadRecords("db/bcmWatchDog.db","P=$(P),R=$(R)")
+#dbLoadRecords("db/bcmWatchDog.db","P=$(P),R=$(R)")
 iocshLoad("$(IOCSH_TOP)/als_default.iocsh")
 dbLoadRecords("db/asynRecord.db","P=$(IOC),R=:asyn,PORT=BCM,ADDR=0,OMAX=0,IMAX=0")
 

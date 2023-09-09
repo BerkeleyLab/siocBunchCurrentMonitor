@@ -1,4 +1,6 @@
 #!../../bin/linux-x86_64/bunchCurrentMonitor
+##!../../bin/RL8-x86_64/bunchCurrentMonitor
+##!../../bin/linux-x86_64/bunchCurrentMonitor
 
 ###############################################################################
 # Set up environment

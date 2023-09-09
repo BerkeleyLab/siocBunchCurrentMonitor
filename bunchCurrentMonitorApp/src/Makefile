@@ -23,12 +23,14 @@ bunchCurrentMonitor_DBD += asSupport.dbd
 bunchCurrentMonitor_DBD += devIocStats.dbd
 bunchCurrentMonitor_DBD += bcmCamCurrent.dbd
 bunchCurrentMonitor_DBD += aSubOverChargeDetect.dbd
+bunchCurrentMonitor_DBD += caPutLog.dbd
 
 # Add all the support libraries needed by this IOC
 bunchCurrentMonitor_LIBS += bunchCurrentMonitorSup
 bunchCurrentMonitor_LIBS += asyn
 bunchCurrentMonitor_LIBS += autosave
 bunchCurrentMonitor_LIBS += devIocStats
+bunchCurrentMonitor_LIBS += caPutLog
 
 ifneq ($(RECCASTER),)
     bunchCurrentMonitor_DBD += reccaster.dbd
@@ -45,6 +47,13 @@ bunchCurrentMonitor_SRCS_vxWorks += -nil-
 
 # Add support from base/src/vxWorks if needed
 #bunchCurrentMonitor_OBJS_vxWorks += $(EPICS_BASE_BIN)/vxComLibrary
+
+ifdef EPICS_QSRV_MAJOR_VERSION
+    bunchCurrentMonitor_LIBS += qsrv
+    bunchCurrentMonitor_LIBS += $(EPICS_BASE_PVA_CORE_LIBS)
+    bunchCurrentMonitor_DBD += PVAServerRegister.dbd
+    bunchCurrentMonitor_DBD += qsrv.dbd
+endif
 
 # Finally link to the EPICS Base libraries
 bunchCurrentMonitor_LIBS += $(EPICS_BASE_IOC_LIBS)

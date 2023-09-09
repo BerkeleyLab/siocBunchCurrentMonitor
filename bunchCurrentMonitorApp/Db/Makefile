@@ -19,7 +19,7 @@ DB_INSTALLS += $(AUTOSAVE)/db/save_restoreStatus.db
 ifneq ($(RECCASTER),)
     DB_INSTALLS += $(RECCASTER)/db/reccaster.db
 endif
-DB_INSTALLS += $(devIocStats)/db/ioc_stats.db
+DB_INSTALLS += $(IOCSTATS)/db/ioc_stats.db
 
 #----------------------------------------------------
 # If <anyname>.db template is not named <anyname>*.template add

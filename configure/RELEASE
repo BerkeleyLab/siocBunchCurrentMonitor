@@ -24,11 +24,13 @@
 
 # Variables and paths to dependent modules:
 
-ASYN       = /usr/local/epics/R3.15.4/modules/soft/synApps_5_8/support/asyn4-30
-AUTOSAVE   = /usr/local/epics/R3.15.4/modules/soft/autosave/R5-8
-RECCASTER  = /usr/local/epics/R3.15.4/modules/soft/recsync/client
-devIocStats= /usr/local/epics/R3.15.4/modules/soft/iocStatsALS
-EPICS_BASE = /usr/local/epics/R3.15.4/base
+ASYN       = /usr/local/epics/R7.0.7/modules/soft/synApps/support/asyn-R4-42
+AUTOSAVE   = /usr/local/epics/R7.0.7/modules/soft/synApps/support/autosave-R5-10-2
+RECCASTER  = /usr/local/epics/R7.0.7/modules/soft/recsync/client
+IOCSTATS   = /usr/local/epics/R7.0.7/modules/soft/iocStatsALS
+CAPUTLOG   = /usr/local/epics/R7.0.7/modules/soft/caPutLog
+IOCSH_TOP  = /usr/local/epics/R7.0.7/modules/soft/iocsh
+EPICS_BASE = /usr/local/epics/R7.0.7/base
 
 # These allow developers to override the RELEASE variable settings
 # without having to modify the configure/RELEASE file itself.
