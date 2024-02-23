@@ -30,6 +30,7 @@ RECCASTER  = /usr/local/epics/R7.0.7/modules/soft/recsync/client
 IOCSTATS   = /usr/local/epics/R7.0.7/modules/soft/iocStatsALS
 CAPUTLOG   = /usr/local/epics/R7.0.7/modules/soft/caPutLog
 IOCSH_TOP  = /usr/local/epics/R7.0.7/modules/soft/iocsh
+CALC       = /usr/local/epics/R7.0.7/modules/soft/synApps/support/calc-R3-7-4
 EPICS_BASE = /usr/local/epics/R7.0.7/base
 
 # These allow developers to override the RELEASE variable settings

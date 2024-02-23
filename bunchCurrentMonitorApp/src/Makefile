@@ -50,9 +50,11 @@ bunchCurrentMonitor_SRCS_vxWorks += -nil-
 
 ifdef EPICS_QSRV_MAJOR_VERSION
     bunchCurrentMonitor_LIBS += qsrv
+bunchCurrentMonitor_LIBS += calc
     bunchCurrentMonitor_LIBS += $(EPICS_BASE_PVA_CORE_LIBS)
     bunchCurrentMonitor_DBD += PVAServerRegister.dbd
     bunchCurrentMonitor_DBD += qsrv.dbd
+bunchCurrentMonitor_DBD += calc.dbd
 endif
 
 # Finally link to the EPICS Base libraries
