@@ -77,3 +77,9 @@ file "perSysmonChan.template"
  { \$(P),\$(R),\$(PORT)      "U55:temp", 0x2219,"degrees C",          0.1,        0,   3,    0,   100,      5,     10,     70,     75, MAJOR, MINOR, MINOR, MAJOR, "Regulator U55 temperature" }
  { \$(P),\$(R),\$(PORT)      "U57:temp", 0x211A,"degrees C",          0.1,        0,   3,    0,   100,      5,     10,     70,     75, MAJOR, MINOR, MINOR, MAJOR, "Regulator U57 temperature" }
 }
+
+file "archive.template"
+{ pattern
+{ P,  R,  NAME,   ARCH }
+ { \$(P),\$(R), "Board:12V:V", "Slow" }
+}

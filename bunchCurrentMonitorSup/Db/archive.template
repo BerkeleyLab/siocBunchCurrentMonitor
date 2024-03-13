@@ -1,0 +1,3 @@
+record(ai, "$(P)$(R)$(NAME)") {
+    info(archive, "$(ARCH)")
+}
