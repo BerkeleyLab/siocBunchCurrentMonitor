@@ -5,7 +5,7 @@
 # Set up environment
 epicsEnvSet "P"                     "$(BCM_P=SR:)"
 epicsEnvSet "R"                     "$(BCM_R=BCM2:)"
-epicsEnvSet "ADDRESS"               "$(BCM_ADDRESS=131.243.93.168)"
+epicsEnvSet "ADDRESS"               "$(BCM_ADDRESS=131.243.93.167)"
 epicsEnvSet "FIRST_BUNCH_NUMBER"    "$(BCM_FIRST_BUNCH_NUMBER=1)"
 epicsEnvSet "BUNCHES_PER_TURN"      "$(BCM_BUNCHES_PER_TURN=328)"
 epicsEnvSet "EVR_CLOCKS_PER_TURN"   "$(BCM_EVR_CLOCKS_PER_TURN=82)"
