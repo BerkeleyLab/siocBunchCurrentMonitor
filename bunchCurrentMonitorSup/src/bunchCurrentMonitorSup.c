@@ -638,27 +638,21 @@ applyOffset(int rawValue, int offset, int negate)
  */
 static void
 setTimestamp(drvPvt *pdpvt, int isValid,
-              epicsUInt32 posixXeconds, epicsUInt32 ticks, epicsTimeStamp *ts)
+              epicsUInt32 posixSeconds, epicsUInt32 fraction, epicsTimeStamp *ts)
 {
-    double x;
     epicsTimeStamp iocTime;
 
     epicsTimeGetCurrent(&iocTime);
-    if (isValid && (posixXeconds != 0)
-     && ((x = ticks * pdpvt->evr_nsPerTick) < 3.5e9)) {
+    if (isValid && (posixSeconds != 0)) {
         int diff;
-        if (posixXeconds > POSIX_TIME_AT_EPICS_EPOCH)
-            ts->secPastEpoch = posixXeconds - POSIX_TIME_AT_EPICS_EPOCH;
+
+        if (posixSeconds > POSIX_TIME_AT_EPICS_EPOCH)
+            ts->secPastEpoch = posixSeconds - POSIX_TIME_AT_EPICS_EPOCH;
         else
-            ts->secPastEpoch = posixXeconds;
-        if (x < 1e9) {
-            ts->nsec = x;
-        }
-        else {
-            epicsUInt64 n = x;
-            ts->secPastEpoch += n / 1000000000;
-            ts->nsec = n % 1000000000;
-        }
+            ts->secPastEpoch = posixSeconds;
+
+        ts->nsec = fraction / 4.294967296;
+
         diff = ts->secPastEpoch - iocTime.secPastEpoch;
         if (abs(diff) > 5) {
             if (!pdpvt->timeDifferenceWarned) {
@@ -682,7 +676,10 @@ setTimestamp(drvPvt *pdpvt, int isValid,
     else {
         if (!pdpvt->timeDifferenceWarned) {
             asynPrint(pdpvt->cmdLink.pasynUserOctet, ASYN_TRACE_ERROR,
-                     "%s: FPGA time bad -- using IOC time.\n", pdpvt->portName);
+                     "%s: FPGA time bad(%lu:%lu) -- using IOC time.\n",
+                     pdpvt->portName,
+                     (unsigned long)posixSeconds,
+                     (unsigned long)fraction);
             pdpvt->timeDifferenceWarned = 1;
         }
         *ts = iocTime;
