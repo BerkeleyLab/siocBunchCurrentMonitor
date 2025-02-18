@@ -129,7 +129,6 @@ typedef struct drvPvt {
     int             interleaveStride;
     int             evrTriggerCode;
     int             evrInjectionCode;
-    int             evr_nsPerTick;
 
     /*
      * Local state
@@ -1378,7 +1377,7 @@ bunchCurrentMonitorConfigure(
           const char *portName, const char *hostName, int priority,
           int firstBunchNumber, int bunchesPerTurn, int samplesPerPass,
           int evrTicksPerTurn, int interleaveStride, int evrTriggerCode,
-          int evrInjectionCode, double evrTicksPerSecond)
+          int evrInjectionCode)
 {
     drvPvt *pdpvt;
     asynStandardInterfaces *pInterfaces;
@@ -1397,7 +1396,6 @@ bunchCurrentMonitorConfigure(
     pdpvt->interleaveStride = interleaveStride;
     pdpvt->evrTriggerCode = evrTriggerCode;
     pdpvt->evrInjectionCode = evrInjectionCode;
-    pdpvt->evr_nsPerTick = 1.0e9 / evrTicksPerSecond;
     if ((samplesPerPass < 10)
      || (samplesPerPass > (1<<17))
      || (interleaveStride < 1)
@@ -1507,20 +1505,19 @@ static const iocshArg bcmConfigArg6 = { "evrTicksPerTurn",iocshArgInt};
 static const iocshArg bcmConfigArg7 = { "interleaveStride",iocshArgInt};
 static const iocshArg bcmConfigArg8 = { "triggerEventCode",iocshArgInt};
 static const iocshArg bcmConfigArg9 = { "injectionEventCode",iocshArgInt};
-static const iocshArg bcmConfigArg10= { "evrTicksPerSecond",iocshArgDouble};
 static const iocshArg *bcmConfigArgs[] = {
                     &bcmConfigArg0, &bcmConfigArg1, &bcmConfigArg2,
                     &bcmConfigArg3, &bcmConfigArg4, &bcmConfigArg5,
                     &bcmConfigArg6, &bcmConfigArg7, &bcmConfigArg8,
-                    &bcmConfigArg9, &bcmConfigArg10 };
+                    &bcmConfigArg9 };
 static const iocshFuncDef bcmConfigFuncDef =
-      {"bunchCurrentMonitorConfigure", 11, bcmConfigArgs};
+      {"bunchCurrentMonitorConfigure", 10, bcmConfigArgs};
 static void bcmConfigCallFunc(const iocshArgBuf *args)
 {
     bunchCurrentMonitorConfigure(args[0].sval, args[1].sval, args[2].ival,
               args[3].ival, args[4].ival, args[5].ival,
               args[6].ival, args[7].ival, args[8].ival,
-              args[9].ival, args[10].dval);
+              args[9].ival);
 }
 
 static void
