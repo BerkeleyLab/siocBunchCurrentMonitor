@@ -1,0 +1,3 @@
+include:
+  - project: accelerator-controls/environment/ci
+    file: ioc.yml

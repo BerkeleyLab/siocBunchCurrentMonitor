@@ -51,6 +51,8 @@ dbLoadRecords("db/bcmCamCurrent.db","P=$(P),R=$(R)")
 dbLoadRecords("db/bcm.db","P=$(P),R=$(R)")
 dbLoadRecords("db/highest_current_bunch.db","P=$(P),R=$(R)")
 dbLoadRecords("db/bcmWatchDog.db","P=$(P),R=$(R)")
+###############################################################################
+# Load support records
 iocshLoad("$(IOCSH_TOP)/als_default.iocsh")
 dbLoadRecords("db/asynRecord.db","P=$(IOC),R=:asyn,PORT=BCM,ADDR=0,OMAX=0,IMAX=0")
 
@@ -68,6 +70,15 @@ dbLoadRecords("db/save_restoreStatus.db", "P=$(IOC):")
 # Start IOC
 cd "${TOP}/iocBoot/${IOC}"
 iocInit
+
+###############################################################################
+# Configure some modules after iocInit
+iocshLoad("$(IOCSH_TOP)/als_after_iocInit.iocsh")
+
+###############################################################################
+# Update IOC data
+dbl > /vxboot/PVnames/${IOCNAME}
+epicsEnvShow > /vxboot/PVenv/${IOCNAME}.softioc
 
 ###############################################################################
 # Autosave/restore
