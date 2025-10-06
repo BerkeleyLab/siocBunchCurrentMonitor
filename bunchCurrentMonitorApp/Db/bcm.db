@@ -30,4 +30,5 @@ record(ao, "$(P)$(R)SROC")
 {
 	field(DESC, "SROC")
 	info(archive,"MediumControlled")
+        field(ASG, "NOCAPUTLOG")
 }
