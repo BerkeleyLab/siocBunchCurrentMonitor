@@ -1,5 +1,5 @@
 #
-# Cam current 
+# Cam current
 #   A      float array    ADC values
 #   B      double         Cam 1 scale factor (ESLO)
 #   C      double         Cam 2 scale factor (ESLO)
@@ -38,7 +38,7 @@ record(longout, "$(P)$(R)Cam1:BucketNumber") {
     field(DRVL, "1")
     field(DRVH, "328")
     field(PINI, "YES")
-	field(VAL, "154")
+    field(VAL, "154")
 }
 record(longout, "$(P)$(R)Cam2:BucketNumber") {
     field(EGU,  "Bucket")
@@ -47,7 +47,7 @@ record(longout, "$(P)$(R)Cam2:BucketNumber") {
     field(DRVL, "1")
     field(DRVH, "328")
     field(PINI, "YES")
-	field(VAL, "308")
+    field(VAL, "308")
 }
 
 #
@@ -90,4 +90,3 @@ record(ai, "$(P)$(R)Cam2:Current") {
   field(PREC, "4")
   info(archive,"SlowControlled")
 }
-

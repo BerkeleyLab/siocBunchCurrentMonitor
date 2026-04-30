@@ -8,7 +8,7 @@ record(mbbi,"SR_mode_number") {
 }
 
 record(compress,"$(P)$(R)BunchQ:Max") {
-  #alias("highest_current_bunch") 
+  #alias("highest_current_bunch")
   field(INP, "$(P)$(R)BunchQ")
   field(SCAN, "1 second")
   field(ALG, "N to 1 High Value")
@@ -49,4 +49,3 @@ record(calcout,"hcb:calchihi") {
   field(INPC, 20)
   field(CALC, "A<2?B:C")
 }
-
