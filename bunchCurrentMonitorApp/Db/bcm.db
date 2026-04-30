@@ -4,31 +4,34 @@
 # -- Mar 2017
 record(waveform, "$(P)$(R)BunchLifetime")
 {
-	field(DESC, "Lifetime waveform")
-	field(NELM, "328")
-	field(FTVL, "FLOAT")
+    field(DESC, "Lifetime waveform")
+    field(NELM, "328")
+    field(FTVL, "FLOAT")
 }
 record(waveform, "$(P)$(R)BunchPhase")
 {
-	field(DESC, "Phase waveform")
-	field(NELM, "328")
-	field(FTVL, "FLOAT")
-	info(archive,"SlowControlled")
+    field(DESC, "Phase waveform")
+    field(NELM, "328")
+    field(FTVL, "FLOAT")
+    field(ASG, "NOCAPUTLOG")
+    info(archive,"SlowControlled")
 }
 record(ao, "$(P)$(R)AvgPhase")
 {
-	field(DESC, "Average phase over all bunches")
-	info(archive,"MediumControlled")
+    field(DESC, "Average phase over all bunches")
+    field(ASG, "NOCAPUTLOG")
+    info(archive,"MediumControlled")
 }
 record(waveform, "$(P)$(R)BunchCurrent")
 {
-	field(DESC, "Corrected Bunch Current waveform")
-	field(NELM, "328")
-	field(FTVL, "FLOAT")
+    field(DESC, "Corrected Bunch Current waveform")
+    field(NELM, "328")
+    field(FTVL, "FLOAT")
+    field(ASG, "NOCAPUTLOG")
 }
 record(ao, "$(P)$(R)SROC")
 {
-	field(DESC, "SROC")
-	info(archive,"MediumControlled")
-        field(ASG, "NOCAPUTLOG")
+    field(DESC, "SROC")
+    field(ASG, "NOCAPUTLOG")
+    info(archive,"MediumControlled")
 }
