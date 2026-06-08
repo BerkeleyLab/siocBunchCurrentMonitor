@@ -13,7 +13,6 @@ epicsEnvSet "SAMPLES_PER_TURN"      "$(BCM_SAMPLES_PER_TURN=26240)"
 epicsEnvSet "INTERLEAVE_STRIDE"     "$(BCM_INTERLEAVE_STRIDE=11)"
 epicsEnvSet "EVENT_TRIGGER"         "$(BCM_EVENT_TRIGGER=70)"
 epicsEnvSet "EVENT_INJECTION"       "$(BCM_EVENT_INJECTION=68)"
-epicsEnvSet "NOMINAL_EVR_TICK_RATE" "$(BCM_NOMINAL_EVR_TICK_RATE=124.91e6)"
 < envPaths
 epicsEnvSet "EPICS_CA_MAX_ARRAY_BYTES" "270000"
 epicsEnvSet "IOCSH_PS1" "$(IOC)> "
@@ -40,7 +39,7 @@ bunchCurrentMonitor_registerRecordDeviceDriver pdbbase
 # firstBunch, bunchesPerTurn, samplesPerTurn,
 # evrTicksPerTurn, interleaveStride, triggerEventCode,
 # injectionEventCode, evrTicksPerSecond
-bunchCurrentMonitorConfigure("BCM"), "$(ADDRESS)", 0, "$(FIRST_BUNCH_NUMBER)", "$(BUNCHES_PER_TURN)", "$(SAMPLES_PER_TURN)",  "$(EVR_CLOCKS_PER_TURN)", "$(INTERLEAVE_STRIDE)", "$(EVENT_TRIGGER)", "$(EVENT_INJECTION)", "$(NOMINAL_EVR_TICK_RATE)")
+bunchCurrentMonitorConfigure("BCM"), "$(ADDRESS)", 0, "$(FIRST_BUNCH_NUMBER)", "$(BUNCHES_PER_TURN)", "$(SAMPLES_PER_TURN)",  "$(EVR_CLOCKS_PER_TURN)", "$(INTERLEAVE_STRIDE)", "$(EVENT_TRIGGER)", "$(EVENT_INJECTION)")
 asynSetTraceIOMask("BCM_CMD",-1,0x4)
 asynSetTraceMask("BCM_CMD",-1,0x1)
 
