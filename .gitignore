@@ -12,5 +12,6 @@ nbproject
 *tags
 PVenv/
 PVnames/
-configure/RELEASE.local
+configure/*.local
 screenlog.0
+.iocsh_history

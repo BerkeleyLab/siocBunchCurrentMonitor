@@ -1,0 +1,3 @@
+#!/bin/bash
+cd /vxboot/siocbcm2/boot/iocBoot/siocbcm-test
+exec ./st.cmd

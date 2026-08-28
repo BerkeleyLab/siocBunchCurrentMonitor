@@ -1,0 +1,3 @@
+logfile /vxboot/ioc_data/siocbcm2/screen/bcm2_screenlog.%n
+logtstamp on
+logtstamp after 60

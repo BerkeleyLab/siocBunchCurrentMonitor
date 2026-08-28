@@ -24,16 +24,18 @@
 
 # Variables and paths to dependent modules:
 
-ASYN       = /usr/local/epics/R7.0.7/modules/soft/synApps/support/asyn-R4-42
-AUTOSAVE   = /usr/local/epics/R7.0.7/modules/soft/synApps/support/autosave-R5-10-2
-RECCASTER  = /usr/local/epics/R7.0.7/modules/soft/recsync/client
-IOCSTATS   = /usr/local/epics/R7.0.7/modules/soft/iocStatsALS
-CAPUTLOG   = /usr/local/epics/R7.0.7/modules/soft/caPutLog
-IOCSH_TOP  = /usr/local/epics/R7.0.7/modules/soft/iocsh
-CALC       = /usr/local/epics/R7.0.7/modules/soft/synApps/support/calc-R3-7-4
-SEQ        = /usr/local/epics/R7.0.7/modules/soft/synApps/support/seq-2-2-9
-SSCAN      = /usr/local/epics/R7.0.7/modules/soft/synApps/support/sscan-R2-11-5
-EPICS_BASE = /usr/local/epics/R7.0.7/base
+EPICS      = /usr/local/epics/R7.0.10
+
+ASYN       = $(EPICS)/modules/soft/synApps/support/asyn-R4-44-2
+AUTOSAVE   = $(EPICS)/modules/soft/synApps/support/autosave-R5-11
+RECCASTER  = $(EPICS)/modules/soft/recsync/client
+IOCSTATS   = $(EPICS)/modules/soft/iocStatsALS
+CAPUTLOG   = $(EPICS)/modules/soft/caPutLog
+IOCSH_TOP  = $(EPICS)/modules/soft/iocsh
+CALC       = $(EPICS)/modules/soft/synApps/support/calc-R3-7-5
+SEQ        = $(EPICS)/modules/soft/synApps/support/seq-R2-2-9
+SSCAN      = $(EPICS)/modules/soft/synApps/support/sscan-R2-11-6
+EPICS_BASE = $(EPICS)/base
 
 # These allow developers to override the RELEASE variable settings
 # without having to modify the configure/RELEASE file itself.
