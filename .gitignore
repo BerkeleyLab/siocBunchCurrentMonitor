@@ -1,17 +1,32 @@
-bin/
-lib/
-db/
-dbd/
-include/
+# Install directories
+/bin/
+/cfg/
+/db/
+/dbd/
+/html/
+/include/
+/lib/
+/templates/
+
+# Local configuration files
+/configure/*.local
+
+# iocBoot generated files
+/iocBoot/*ioc*/cdCommands
+/iocBoot/*ioc*/dllPath.bat
+/iocBoot/*ioc*/envPaths
+/iocBoot/*ioc*/relPaths.sh
+
+# iocsh
+.iocsh_history
+
+# Build directories
 O.*/
-envPaths
-*.pyc
-nbproject
-*.conf
-*.obj
+
+# Common files created by other tools
+.DS_Store
+
 *tags
 PVenv/
 PVnames/
-configure/*.local
 screenlog.0
-.iocsh_history
