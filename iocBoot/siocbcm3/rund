@@ -1,2 +1,2 @@
 #!/bin/sh
-screen -d -m -S siocbcm3 -L ./st.screen
+screen -d -m -S siocbcm3 -c ./screenrc -L ./st.screen
