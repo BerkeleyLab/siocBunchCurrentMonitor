@@ -1,3 +1,3 @@
-# siocbcm2
+# Bunch current monitor IOC
 
-Beam current monitor
+Bunch current monitor IOC
